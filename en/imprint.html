@@ -1,0 +1,181 @@
+<!doctype html>
+<!-- made by tools/make-english.py from the German page: do not edit here -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Imprint &amp; Privacy — ow</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
+<!-- icon in the browser tab and on phone home screens -->
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="/images/favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="/images/favicon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+<!-- preview card when the link is shared (WhatsApp, iMessage, LinkedIn …) -->
+<!-- the same page in both languages, for search engines -->
+<link rel="alternate" hreflang="de" href="https://nachmitternacht.de/imprint.html">
+<link rel="alternate" hreflang="en" href="https://nachmitternacht.de/en/imprint.html">
+<link rel="alternate" hreflang="x-default" href="https://nachmitternacht.de/imprint.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ow">
+<meta property="og:title" content="Imprint & Privacy — ow">
+<meta property="og:description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
+<meta property="og:url" content="https://nachmitternacht.de/en/imprint.html">
+<meta property="og:image" content="https://nachmitternacht.de/images/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- the main font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
+<link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<script src="../night.js?v=9"></script>
+<!-- TEMPORARY until launch: password screen -->
+<script src="../gate.js?v=3"></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #151515;
+    --muted: #6b6b68;
+    --line: #e4e4e4;
+    --gutter: clamp(16px, 2.6vw, 40px);
+    --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--fg); font: 500 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  /* lower case as on the other pages; the legal text itself keeps its capitals */
+  .top, .label, footer { text-transform: lowercase; }
+  footer { font-weight: 400; }
+
+  /* Same header as the start page */
+  .top { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: baseline; padding: 22px var(--gutter) 14px; background: var(--bg); }
+  /* logo: the short form of the ow sign, drawn right in the page so it takes the text colour (also in images/ow-short.svg; o above w: images/ow.svg) */
+  .logo { line-height: 0; }
+  .logo svg { display: block; height: 24px; width: auto; }
+  .nav { display: flex; gap: 15px; font-size: 14px; }
+  /* language: the current one in the text colour, the other one is the link */
+  .lang { color: var(--muted); white-space: nowrap; }
+  .lang b { font-weight: inherit; color: var(--fg); }
+
+  main { padding: 0 var(--gutter); }
+
+
+  /* Sections built like the shop: a small label, then full-width rows between fine lines */
+  /* like About / Contact / Shop on the start page: each section fills (at least) one screen, content centred */
+  section { min-height: 100vh; padding: 76px 0 32px; display: flex; flex-direction: column; justify-content: center; }
+  .label { font-size: 15px; margin-bottom: 1.4em; }
+  .rows { list-style: none; }
+  .rows li { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gutter); padding: 11px 0; border-top: 1px solid var(--line); }
+  .rows li:last-child { border-bottom: 1px solid var(--line); }
+  .rows .term { font-size: 14px; }
+  .rows .term small { display: block; font-size: 13px; color: var(--muted); }
+  .rows .def { font-size: 14px; line-height: 1.5; max-width: 52rem; }
+  .rows .def p + p { margin-top: .7em; }
+  .rows .def .muted { color: var(--muted); }
+  .todo { color: var(--muted); } /* placeholders still to be filled in */
+
+  /* Hover on clickable text: a slight zoom, like the rest of the site */
+  .nav a, .logo, footer a, .def a { display: inline-block; }
+  .nav a, .logo, footer a, .def a { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .nav a:hover, .logo:hover, footer a:hover, .def a:hover { transform: scale(1.02); }
+  .logo, .def a { transform-origin: left center; }
+  footer a { transform-origin: right center; }
+  .def a { border-bottom: 1px solid var(--line); }
+
+  footer { margin-top: 0; padding: 20px var(--gutter) 28px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  /* social links: their own line above copyright and imprint, with the same ↗ as "Checkout via Gumroad" */
+  footer .social { flex-basis: 100%; display: flex; gap: 22px; }
+  /* ↗ drawn as a small line arrow, as tall as the capitals (the font has no ↗, phones would show an emoji) */
+  footer .social a::after {
+    content: ""; display: inline-block; width: .65em; height: .65em; margin-left: .3em; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat; }
+  footer .social a { transform-origin: left center; }
+
+  @media (max-width: 760px) {
+    .top { flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+    .logo svg { height: 22px; }
+    .nav { gap: 10px; line-height: 1; }
+    .rows li { grid-template-columns: 1fr; gap: 6px; }
+  }
+
+  /* soft cross-fade between pages (browsers without support simply switch); the header stays in place */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+  .top { view-transition-name: top; }
+  /* images fade in once loaded instead of appearing line by line */
+  img.fade { opacity: 0; transition: opacity .8s ease; }
+  img.fade.loaded { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="index.html"><svg viewBox="0 0 1018.53 416" role="img" aria-label="ow"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg></a>
+  <nav class="nav">
+    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="index.html#shop">Shop</a>
+    <span class="lang"><a href="../imprint.html" hreflang="de" lang="de" aria-label="Deutsch">de</a> / <b>en</b></span>
+  </nav>
+</header>
+
+<main>
+  <!-- Grey text in [brackets] are placeholders that still need your real details -->
+  <section id="imprint-section" aria-labelledby="imprint">
+    <p class="label" id="imprint">Imprint</p>
+    <ul class="rows">
+      <li><span class="term">Provider<small>Information according to § 5 DDG</small></span>
+        <div class="def"><p>Oskar Werts<br>ow<br>Von-Buol-Str. 28<br>91054 Erlangen<br>Germany</p></div></li>
+      <li><span class="term">Contact</span>
+        <div class="def"><p>Email: <a href="mailto:nachmitternacht.visuals@gmail.com">nachmitternacht.visuals@gmail.com</a><br>Contact form: <a href="index.html#contact">nachmitternacht.de/#contact</a></p></div></li>
+      <li><span class="term">Business identification number<small>Wirtschafts-Identifikationsnummer, § 139c AO</small></span>
+        <div class="def"><p>DE465738852-00001</p></div></li>
+      <li><span class="term">Responsible for content<small>§ 18 (2) MStV</small></span>
+        <div class="def"><p>Oskar Werts, address as above</p></div></li>
+      <li><span class="term">Consumer dispute resolution</span>
+        <div class="def"><p>I am neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.</p></div></li>
+      <li><span class="term">Liability for content</span>
+        <div class="def"><p>The contents of this website were created with great care. However, no guarantee can be given for their accuracy, completeness or timeliness. As a service provider I am responsible for my own content on these pages in accordance with general law (§ 7 (1) DDG).</p></div></li>
+      <li><span class="term">Liability for links</span>
+        <div class="def"><p>This website contains links to external websites (e.g. Gumroad), whose content I have no influence on. The respective provider is always responsible for the content of linked pages. If I become aware of any legal infringements, such links will be removed immediately.</p></div></li>
+      <li><span class="term">Copyright</span>
+        <div class="def"><p>All images, visualisations and texts on this website are © Oskar Werts (ow) and protected by German copyright law. Any use, reproduction or distribution requires prior written permission.</p></div></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <p class="label" id="privacy">Privacy</p>
+    <ul class="rows">
+      <li><span class="term">Controller<small>Art. 4 (7) GDPR</small></span>
+        <div class="def"><p>The person named in the imprint above is responsible for processing personal data on this website.</p></div></li>
+      <li><span class="term">Hosting &amp; server logs</span>
+        <div class="def"><p>This website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you visit it, GitHub automatically stores technical data such as your IP address, date and time, the page requested and your browser type. This is necessary to deliver the site securely and is based on Art. 6 (1) (f) GDPR.</p>
+          <p>Data may be transferred to the USA. GitHub is certified under the EU–US Data Privacy Framework. For details see GitHub's privacy statement.</p></div></li>
+      <li><span class="term">Contact form &amp; email</span>
+        <div class="def"><p>If you get in touch, the details you provide (name, email, project stage, message) are processed only to answer your enquiry (Art. 6 (1) (b) GDPR) and are deleted once they are no longer needed.</p>
+          <p>The contact form is delivered by Formspree (Formspree, Inc., USA), which forwards your message to my email inbox (Google Gmail). Data may therefore be transferred to the USA; this is based on the providers' standard contractual clauses and, where applicable, the EU–US Data Privacy Framework.</p></div></li>
+      <li><span class="term">Fonts</span>
+        <div class="def"><p>The font Inter Tight is served directly from this website. No connection to external font services (such as Google Fonts) is made, and no data is passed on.</p></div></li>
+      <li><span class="term">Shop</span>
+        <div class="def"><p>The shop is run on Gumroad (Gumroad, Inc., USA). No data is transferred to Gumroad until you click a shop link. From then on, Gumroad's own privacy policy applies.</p></div></li>
+      <li><span class="term">Cookies &amp; tracking</span>
+        <div class="def"><p>This website sets no cookies and uses no analytics or tracking tools. If you switch on night mode, this setting is stored only in your browser and is not transmitted.</p></div></li>
+      <li><span class="term">Your rights</span>
+        <div class="def"><p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR), and to lodge a complaint with a data protection supervisory authority. Just send an email to the address above.</p></div></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <nav class="social" aria-label="Social media">
+    <a href="https://www.instagram.com/nach.mitternacht/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
+  </nav>
+  <span>© 2026 ow</span>
+  <a href="imprint.html">Imprint &amp; Privacy</a>
+</footer>
+
+<script src="../cursor.js?v=8"></script>
+</body>
+</html>

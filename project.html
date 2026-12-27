@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project — ow</title>
+<title>Projekt — ow</title>
 <meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
-<meta name="description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
+<meta name="description" content="ow ist ein kleines Studio für Architekturvisualisierung — gern für Sie da, wo auch immer Sie sind.">
 <!-- icon in the browser tab and on phone home screens -->
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" href="/images/favicon-32.png?v=3" sizes="32x32" type="image/png">
@@ -14,8 +14,8 @@
 <!-- preview card when the link is shared (WhatsApp, iMessage, LinkedIn …) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ow">
-<meta property="og:title" content="ow — visualising architecture">
-<meta property="og:description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
+<meta property="og:title" content="ow — Architekturbilder">
+<meta property="og:description" content="ow ist ein kleines Studio für Architekturvisualisierung — gern für Sie da, wo auch immer Sie sind.">
 <meta property="og:url" content="https://nachmitternacht.de/project.html">
 <meta property="og:image" content="https://nachmitternacht.de/images/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -24,9 +24,9 @@
 <!-- the main font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<script src="night.js?v=8"></script>
+<script src="night.js?v=9"></script>
 <!-- TEMPORARY until launch: password screen -->
-<script src="gate.js?v=2"></script>
+<script src="gate.js?v=3"></script>
 <style>
   :root {
     --bg: #ffffff;
@@ -51,6 +51,9 @@
   .logo { line-height: 0; }
   .logo svg { display: block; height: 24px; width: auto; }
   .nav { display: flex; gap: 15px; font-size: 14px; }
+  /* language: the current one in the text colour, the other one is the link */
+  .lang { color: var(--muted); white-space: nowrap; }
+  .lang b { font-weight: inherit; color: var(--fg); }
 
 
   /* Project: info column on the left (stays in view), images on the right */
@@ -161,28 +164,30 @@
 <header class="top">
   <a class="logo" href="index.html"><svg viewBox="0 0 1018.53 416" role="img" aria-label="ow"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg></a>
   <nav class="nav">
-    <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="index.html#shop">Shop</a>
+    <a href="index.html#work">Arbeiten</a><a href="index.html#about">Studio</a><a href="index.html#contact">Kontakt</a><a href="index.html#shop">Shop</a>
+    <span class="lang"><b>de</b> / <a href="en/project.html" hreflang="en" lang="en" aria-label="English">en</a></span>
   </nav>
 </header>
+<script>document.querySelector(".lang a").search = location.search;</script>
 
 <main id="main"></main>
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image in full screen">
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild im Vollbild">
   <img alt="">
-  <button class="close" type="button">Close</button>
+  <button class="close" type="button">Schließen</button>
 </div>
 
 <footer>
-  <nav class="social" aria-label="Social media">
+  <nav class="social" aria-label="Soziale Medien">
     <a href="https://www.instagram.com/nach.mitternacht/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
     <a href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
   </nav>
   <span>© 2026 ow</span>
-  <a href="imprint.html">Imprint &amp; Privacy</a>
+  <a href="imprint.html">Impressum &amp; Datenschutz</a>
 </footer>
 
 <script src="images/sizes.js?v=1"></script>
-<script src="projects.js?v=5"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="projects.js?v=6"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
   // Soft page end: when scrolling down reaches the bottom ("next project"), the page does one
   // small bounce instead of stopping dead. Triggered once per arrival, not on every wheel tick.
@@ -209,7 +214,7 @@
 
   if (i < 0) {
     main.innerHTML = `<section class="project"><div class="info">
-      <h1>Not found</h1><a class="back" href="index.html#work">← All projects</a></div></section>`;
+      <h1>Projekt nicht gefunden</h1><a class="back" href="index.html#work">← Alle Projekte</a></div></section>`;
   } else {
     const p = PROJECTS[i];
     const next = PROJECTS[(i + 1) % PROJECTS.length];
@@ -220,22 +225,22 @@
     // real photos are shown uncropped; placeholder projects get their preview format first, then further images
     const shots = p.photos
       ? p.photos.map((src, k) => {
-          const img = picture(src, `class="photo fade" style="--r:${p.ratios[k]}" alt="${p.title}, image ${k + 1}" decoding="async"${k ? ' loading="lazy"' : ""}`);
+          const img = picture(src, `class="photo fade" style="--r:${p.ratios[k]}" alt="${p.title}, Bild ${k + 1}" decoding="async"${k ? ' loading="lazy"' : ""}`);
           const evening = p.evening && p.evening[k];
           // with an evening version: day shown first, the evening image loads quietly underneath (not lazily: it is invisible, so the browser would never fetch it) until the moon is clicked
           return evening ? `<div class="daynight">
-              <div class="stack">${img}${picture(evening, `class="photo" style="--r:${p.ratios[k]}" alt="${p.title}, image ${k + 1}, evening" decoding="async" fetchpriority="low" aria-hidden="true"`)}</div>
-              <button class="toggle" type="button" aria-label="Show the evening scene">
+              <div class="stack">${img}${picture(evening, `class="photo" style="--r:${p.ratios[k]}" alt="${p.title}, Bild ${k + 1}, abends" decoding="async" fetchpriority="low" aria-hidden="true"`)}</div>
+              <button class="toggle" type="button" aria-label="Abendansicht zeigen">
                 <svg class="moon" viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg>
                 <svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>
               </button></div>` : img;
         }).join("")
       : [p.shape, ...p.images].map((shape, k) =>
-          `<div class="ph ${shape}" role="img" aria-label="Placeholder: ${p.title}, image ${k + 1}"
+          `<div class="ph ${shape}" role="img" aria-label="Placeholder: ${p.title}, Bild ${k + 1}"
              style="background:${paintPlaceholder(p.colors, i + k * 3)}"><span>Image ${k + 1}</span></div>`).join("");
 
     // only the details that are filled in
-    const details = [["Category", p.category], ["Services", (p.services || []).join("<br>")], ["Location", p.location], ["Year", p.year]]
+    const details = [["Leistungen", (p.services || []).join("<br>")], ["Ort", p.location], ["Jahr", p.year]]
       .filter(([, value]) => value)
       .map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`).join("");
 
@@ -246,18 +251,18 @@
           <h1>${p.title}</h1>
           ${details ? `<dl class="details">${details}</dl>` : ""}
           ${p.text ? `<p class="text">${p.text}</p>` : ""}
-          <a class="back" href="index.html#work">← All projects</a>
+          <a class="back" href="index.html#work">← Alle Projekte</a>
         </div>
         <div class="images">${shots}</div>
       </section>
 
       <section class="next">
         <a class="to-prev" href="project.html?p=${prev.slug}">
-          <span class="label">Previous project</span>
+          <span class="label">Vorheriges Projekt</span>
           <span class="name">← ${prev.title}</span>
         </a>
         <a class="to-next" href="project.html?p=${next.slug}">
-          <span class="label">Next project</span>
+          <span class="label">Nächstes Projekt</span>
           <span class="name">${next.title} →</span>
         </a>
       </section>`;
@@ -269,7 +274,7 @@
       const button = box.querySelector(".toggle"), [day, evening] = box.querySelectorAll(".photo");
       const set = on => {
         box.classList.toggle("is-evening", on);
-        button.setAttribute("aria-label", on ? "Show the day scene" : "Show the evening scene");
+        button.setAttribute("aria-label", on ? "Tagesansicht zeigen" : "Abendansicht zeigen");
         day.toggleAttribute("aria-hidden", on);
         evening.toggleAttribute("aria-hidden", !on);
       };

@@ -1,21 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ow — visualising architecture</title>
+<title>ow — Architekturbilder</title>
 <meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
-<meta name="description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
+<meta name="description" content="ow ist ein kleines Studio für Architekturvisualisierung — gern für Sie da, wo auch immer Sie sind.">
 <!-- icon in the browser tab and on phone home screens -->
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" href="/images/favicon-32.png?v=3" sizes="32x32" type="image/png">
 <link rel="icon" href="/images/favicon-192.png?v=3" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
 <!-- preview card when the link is shared (WhatsApp, iMessage, LinkedIn …) -->
+<!-- the same page in both languages, for search engines -->
+<link rel="alternate" hreflang="de" href="https://nachmitternacht.de/">
+<link rel="alternate" hreflang="en" href="https://nachmitternacht.de/en/">
+<link rel="alternate" hreflang="x-default" href="https://nachmitternacht.de/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ow">
-<meta property="og:title" content="ow — visualising architecture">
-<meta property="og:description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
+<meta property="og:title" content="ow — Architekturbilder">
+<meta property="og:description" content="ow ist ein kleines Studio für Architekturvisualisierung — gern für Sie da, wo auch immer Sie sind.">
 <meta property="og:url" content="https://nachmitternacht.de/">
 <meta property="og:image" content="https://nachmitternacht.de/images/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -24,9 +28,9 @@
 <!-- the main font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<script src="night.js?v=8"></script>
+<script src="night.js?v=9"></script>
 <!-- TEMPORARY until launch: password screen -->
-<script src="gate.js?v=2"></script>
+<script src="gate.js?v=3"></script>
 <style>
   :root {
     --bg: #ffffff;
@@ -52,6 +56,9 @@
   .logo { line-height: 0; }
   .logo svg { display: block; height: 24px; width: auto; }
   .nav { display: flex; gap: 15px; font-size: 14px; }
+  /* language: the current one in the text colour, the other one is the link */
+  .lang { color: var(--muted); white-space: nowrap; }
+  .lang b { font-weight: inherit; color: var(--fg); }
 
   section { scroll-margin-top: 70px; }
   main > section:not(.hero) { padding-left: var(--gutter); padding-right: var(--gutter); }
@@ -209,7 +216,8 @@
 <header class="top">
   <a class="logo" href="#"><svg viewBox="0 0 1018.53 416" role="img" aria-label="ow"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg></a>
   <nav class="nav">
-    <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#shop">Shop</a>
+    <a href="#work">Arbeiten</a><a href="#about">Studio</a><a href="#contact">Kontakt</a><a href="#shop">Shop</a>
+    <span class="lang"><b>de</b> / <a href="en/" hreflang="en" lang="en" aria-label="English">en</a></span>
   </nav>
 </header>
 
@@ -217,53 +225,53 @@
   <!-- Start screen: title block centered, short note bottom left, scroll hint bottom right -->
   <section class="hero">
     <div class="hero-text">
-      <h1 class="title">Visualising architecture</h1>
-      <p class="intro">A small studio for architectural visualisation, working closely with architects, designers and planners. Light, material and weather are layered with care, until each image feels quiet, considered and&nbsp;atmospheric.</p>
+      <h1 class="title">Architekturbilder</h1>
+      <p class="intro">Ein kleines Studio für Architektur&shy;visualisierung, das eng mit Architekten, Designern und Planern zusammen&shy;arbeitet. Licht, Material und Wetter werden mit Sorgfalt geschichtet, bis jedes Bild ruhig, durchdacht und&nbsp;atmosphärisch&nbsp;wirkt.</p>
     </div>
-    <p class="based">Happy to work with you, wherever you are.</p>
+    <p class="based">Gern für Sie da, wo auch immer Sie sind.</p>
     <a class="scroll" href="#work">( Scroll )</a>
   </section>
 
-  <section id="work" class="works" aria-label="Selected work"></section>
+  <section id="work" class="works" aria-label="Ausgewählte Arbeiten"></section>
 
-  <section id="index-section" class="block" aria-label="Project index">
+  <section id="index-section" class="block" aria-label="Projektindex">
     <p class="label">Index</p>
     <ul class="index" id="index"></ul>
   </section>
 
   <section id="about" class="block screen about">
-    <p class="label">About</p>
+    <p class="label">Studio</p>
     <div class="lead">
-      <p>ow is a small studio for architectural visualisation. The two letters stand for Oskar Werts.</p>
-      <p>Every project gets the time and attention it needs, until every detail is right.</p>
-      <p>A visualisation here is more than a quick render. It starts with understanding the project, then slowly building a visual language, layer by layer, that tells the design exactly as it was meant.</p>
+      <p>ow ist ein kleines Studio für Architekturvisualisierung. Die zwei Buchstaben stehen für Oskar Werts.</p>
+      <p>Jedes Projekt bekommt die Zeit und Aufmerksamkeit, die es braucht, bis jedes Detail stimmt.</p>
+      <p>Eine Visualisierung ist hier mehr als ein schnelles Rendering. Sie beginnt damit, das Projekt zu verstehen, und baut dann Schicht für Schicht eine Bildsprache auf, die den Entwurf genau so erzählt, wie er gemeint ist.</p>
     </div>
   </section>
 
   <section id="contact" class="block screen">
-    <p class="label">Contact</p>
+    <p class="label">Kontakt</p>
     <div class="contact">
       <div class="lead">
-        <p>Tell me about your project — stage, deadline, number of views. I usually reply within two working days.</p>
-        <p class="small">Happy to work with you, wherever you are — in English or German.</p>
+        <p>Erzählen Sie mir von Ihrem Projekt — Projektphase, Termin, Anzahl der Ansichten. Ich antworte in der Regel innerhalb von zwei Werktagen.</p>
+        <p class="small">Gern für Sie da, wo auch immer Sie sind — auf Deutsch oder Englisch.</p>
       </div>
       <!-- Messages are delivered by Formspree to the Gmail address of the account (form xwllrgdw on formspree.io) -->
       <form id="form" action="https://formspree.io/f/xwllrgdw" method="POST">
-        <input type="hidden" name="_subject" value="New enquiry via nachmitternacht.de">
+        <input type="hidden" name="_subject" value="Neue Anfrage über nachmitternacht.de">
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <label>Name<input name="name" required autocomplete="name"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <div class="field" role="group" aria-label="Project stage">Project stage
+        <label>E-Mail<input name="email" type="email" required autocomplete="email"></label>
+        <div class="field" role="group" aria-label="Projektphase">Projektphase
           <select name="stage">
-            <option>Competition</option>
-            <option>Planning</option>
-            <option>Marketing</option>
-            <option>Other</option>
+            <option>Wettbewerb</option>
+            <option>Planung</option>
+            <option>Vermarktung</option>
+            <option>Sonstiges</option>
           </select>
         </div>
-        <label>Message<textarea name="message" rows="1" required></textarea></label>
-        <button type="submit">Send →</button>
-        <p class="privacy">Your details are only used to answer your enquiry — see <a href="imprint.html#privacy">Privacy</a>.</p>
+        <label>Nachricht<textarea name="message" rows="1" required></textarea></label>
+        <button type="submit">Senden →</button>
+        <p class="privacy">Ihre Angaben werden nur zur Beantwortung Ihrer Anfrage verwendet — siehe <a href="imprint.html#privacy">Datenschutz</a>.</p>
         <p class="note" id="note" role="status"></p>
       </form>
     </div>
@@ -272,36 +280,36 @@
   <section id="shop" class="block screen">
     <p class="label">Shop</p>
     <div class="lead" style="margin-bottom: 2em">
-      <p>Tools from my own workflow — brushes, textures and overlays for Photoshop.</p>
+      <p>Werkzeuge aus meinem eigenen Workflow — Pinsel, Texturen und Overlays für Photoshop.</p>
     </div>
     <ul class="products">
       <li><a href="https://nachmitternacht.gumroad.com/" target="_blank" rel="noopener">
         <span class="name">Essentials Kit Vol. 01</span>
-        <span class="desc">Brushes · Textures · Overlays</span>
-        <span class="go">€9 →</span></a></li>
+        <span class="desc">Pinsel · Texturen · Overlays</span>
+        <span class="go">9 € →</span></a></li>
       <li><a href="https://nachmitternacht.gumroad.com/" target="_blank" rel="noopener">
-        <span class="name">Free Sample</span>
-        <span class="desc">A taste of Vol. 01</span>
-        <span class="go">Pay what you want →</span></a></li>
+        <span class="name">Gratis-Probe</span>
+        <span class="desc">Ein Vorgeschmack auf Vol. 01</span>
+        <span class="go">Preis frei wählbar →</span></a></li>
     </ul>
-    <p class="small" style="margin-top: 1em">Checkout via <a class="ext" href="https://nachmitternacht.gumroad.com/" target="_blank" rel="noopener">Gumroad</a></p>
+    <p class="small" style="margin-top: 1em">Bezahlung über <a class="ext" href="https://nachmitternacht.gumroad.com/" target="_blank" rel="noopener">Gumroad</a></p>
   </section>
 </main>
 
 <footer>
-  <nav class="social" aria-label="Social media">
+  <nav class="social" aria-label="Soziale Medien">
     <a href="https://www.instagram.com/nach.mitternacht/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
     <a href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
   </nav>
   <span>© 2026 ow</span>
-  <a href="imprint.html">Imprint &amp; Privacy</a>
+  <a href="imprint.html">Impressum &amp; Datenschutz</a>
 </footer>
 
 <div class="peek" id="peek" aria-hidden="true"></div>
 
 <script src="images/sizes.js?v=1"></script>
-<script src="projects.js?v=5"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="projects.js?v=6"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script src="cursor.js?v=8"></script>
 <script>
   // Gallery and index are built from projects.js; each entry links to its project page
@@ -439,15 +447,15 @@
     e.preventDefault();
     const button = form.querySelector("button");
     button.disabled = true;
-    note.textContent = "Sending …";
+    note.textContent = "Wird gesendet …";
     try {
       const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(res.status);
       form.reset();
       fitMessage(); show();
-      note.textContent = "Thank you — your message is on its way. I'll get back to you soon.";
+      note.textContent = "Vielen Dank — Ihre Nachricht ist unterwegs. Ich melde mich bald bei Ihnen.";
     } catch {
-      note.textContent = "Something went wrong. Please write to nachmitternacht.visuals@gmail.com instead.";
+      note.textContent = "Da ist etwas schiefgelaufen. Bitte schreiben Sie direkt an nachmitternacht.visuals@gmail.com.";
     } finally {
       button.disabled = false;
     }

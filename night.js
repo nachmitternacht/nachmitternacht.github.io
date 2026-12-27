@@ -1,7 +1,7 @@
 // Night mode: a small moon in the menu turns the whole site dark; a sun turns it back.
-// The choice is remembered in this browser. Loaded in <head> so a dark page never flashes white first.
+// Every first visit starts in the light version, whatever the device is set to; the choice is then remembered in this browser. Loaded in <head> so a dark page never flashes white first.
 (() => {
-  const KEY = "nm-night", root = document.documentElement;
+  const KEY = "ow-night", root = document.documentElement;
   const saved = () => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } };
   if (saved()) root.classList.add("night");
 
@@ -42,7 +42,9 @@
     button.innerHTML = `
       <svg class="moon" viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg>
       <svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>`;
-    const label = () => document.querySelectorAll(".night-toggle").forEach(b => b.setAttribute("aria-label", root.classList.contains("night") ? "Switch to day mode" : "Switch to night mode"));
+    const label = () => document.querySelectorAll(".night-toggle").forEach(b => b.setAttribute("aria-label", root.lang === "en"
+      ? (root.classList.contains("night") ? "Switch to day mode" : "Switch to night mode")
+      : (root.classList.contains("night") ? "Zum hellen Modus wechseln" : "Zum dunklen Modus wechseln")));
     label();
     const flip = () => {
       const on = root.classList.toggle("night");

@@ -11,6 +11,9 @@
 
   // hide the page straight away so nothing flashes before the screen appears
   const root = document.documentElement;
+  const [intro, word, enter, wrong] = root.lang === "en"
+    ? ["This website is still being set up.", "Password", "Enter →", "Wrong password."]
+    : ["Diese Website wird noch eingerichtet.", "Passwort", "Weiter →", "Falsches Passwort."];
   root.classList.add("locked");
   const style = document.createElement("style");
   style.textContent = `
@@ -39,10 +42,10 @@
     gate.className = "gate";
     gate.innerHTML = `
       <svg viewBox="0 0 1018.53 416" role="img" aria-label="ow"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg>
-      <p>This website is still being set up.</p>
+      <p>${intro}</p>
       <form>
-        <input type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus>
-        <button type="submit">Enter →</button>
+        <input type="password" placeholder="${word}" aria-label="${word}" autocomplete="current-password" autofocus>
+        <button type="submit">${enter}</button>
       </form>
       <p class="wrong" role="status"></p>`;
     document.body.appendChild(gate);
@@ -54,7 +57,7 @@
         gate.remove();
         root.classList.remove("locked");
       } else {
-        gate.querySelector(".wrong").textContent = "Wrong password.";
+        gate.querySelector(".wrong").textContent = wrong;
         input.select();
       }
     });
