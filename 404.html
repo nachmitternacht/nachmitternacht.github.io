@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found — nach.mitternacht</title>
+<title>Page not found — ow</title>
 <meta name="robots" content="noindex">
 <!-- GitHub Pages shows this page for any address that doesn't exist, so all links start at the site root (/) -->
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" href="/images/favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="icon" href="/images/favicon-192.png?v=2" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="/images/favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="/images/favicon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
 <!-- the main font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<script src="/night.js?v=7"></script>
+<script src="/night.js?v=8"></script>
 <style>
   :root {
     --bg: #ffffff;
     --fg: #151515;
-    --muted: #9a9a9a;
+    --muted: #6b6b68;
     --line: #e4e4e4;
     --gutter: clamp(16px, 2.6vw, 40px);
     --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
@@ -26,16 +26,21 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--fg); font: 500 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
+  /* everything is written in lower case, as in the ow identity (what visitors type stays as typed) */
+  body { text-transform: lowercase; }
+  button { text-transform: inherit; }
+  /* small details are set lighter than titles and text */
+  p, .back { font-weight: 400; }
 
   /* Same header as the other pages */
   .top { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: baseline; padding: 22px var(--gutter) 14px; background: var(--bg); }
   .logo { line-height: 0; }
-  .logo img { width: 193px; height: auto; transform: translateY(3px); } /* sits a touch lower, in line with the menu */
+  .logo svg { display: block; height: 24px; width: auto; }
   .nav { display: flex; gap: 15px; font-size: 14px; }
 
   /* centred like the start screen */
   main { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 80px var(--gutter); text-align: center; }
-  h1 { font-size: 20px; font-weight: 560; letter-spacing: .32em; margin-right: -.32em; text-transform: uppercase; }
+  h1 { font-size: 40px; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
   p { color: var(--muted); }
   .back { margin-top: 10px; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 
@@ -45,9 +50,9 @@
 
   @media (max-width: 720px) {
     .top { flex-wrap: wrap; gap: 6px; align-items: flex-end; }
-    .logo img { width: 140px; }
+    .logo svg { height: 22px; }
     .nav { gap: 10px; line-height: 1; }
-    h1 { font-size: 16px; letter-spacing: .24em; margin-right: -.24em; }
+    h1 { font-size: 34px; }
   }
   @view-transition { navigation: auto; }
   .top { view-transition-name: top; }
@@ -56,7 +61,7 @@
 <body>
 
 <header class="top">
-  <a class="logo" href="/"><img src="/images/logo-bergamot-medium.png" alt="nach.mitternacht" width="193" height="32"></a>
+  <a class="logo" href="/"><svg viewBox="0 0 1018.53 416" role="img" aria-label="ow"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg></a>
   <nav class="nav">
     <a href="/#work">Work</a><a href="/#about">About</a><a href="/#contact">Contact</a><a href="/#shop">Shop</a>
   </nav>
@@ -64,7 +69,7 @@
 
 <main>
   <h1>Page not found</h1>
-  <p>This page got lost somewhere after midnight.</p>
+  <p>This page doesn't exist, or it has moved.</p>
   <a class="back" href="/">← Back to the start</a>
 </main>
 

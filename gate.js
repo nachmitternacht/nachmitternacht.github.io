@@ -16,10 +16,11 @@
   style.textContent = `
     html.locked body > :not(.gate):not(.cursor-dot) { visibility: hidden; }
     html.locked { overflow: hidden; }
+    .gate, .gate button, .gate input::placeholder { text-transform: lowercase; }
     .gate { position: fixed; inset: 0; z-index: 900; display: grid; place-content: center; justify-items: center; gap: 28px;
             background: #fff; color: #151515; font: 500 14px/1.5 "Inter Tight", "Helvetica Neue", Arial, sans-serif; text-align: center; padding: 24px; }
-    .gate img { width: 193px; height: auto; }
-    .gate p { color: #9a9a9a; }
+    .gate svg { height: 40px; width: auto; }
+    .gate p { color: #6b6b68; }
     .gate form { display: flex; gap: 14px; align-items: baseline; }
     .gate input { font: inherit; color: #151515; background: transparent; border: 0; border-bottom: 1px solid #e4e4e4;
                   padding: 6px 0; width: 180px; outline: none; border-radius: 0; transition: border-color .2s; }
@@ -37,7 +38,7 @@
     const gate = document.createElement("div");
     gate.className = "gate";
     gate.innerHTML = `
-      <img src="images/logo-bergamot-medium.png" alt="nach.mitternacht">
+      <svg viewBox="0 0 1018.53 416" role="img" aria-label="ow"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg>
       <p>This website is still being set up.</p>
       <form>
         <input type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autofocus>

@@ -1,4 +1,4 @@
-// "After midnight" mode: a small moon in the menu turns the whole site dark; a sun turns it back.
+// Night mode: a small moon in the menu turns the whole site dark; a sun turns it back.
 // The choice is remembered in this browser. Loaded in <head> so a dark page never flashes white first.
 (() => {
   const KEY = "nm-night", root = document.documentElement;
@@ -10,15 +10,12 @@
     /* registered, so the browser can fade these values themselves: one value changes, and everything that uses it follows in step */
     @property --bg { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
     @property --fg { syntax: "<color>"; inherits: true; initial-value: #151515; }
-    @property --muted { syntax: "<color>"; inherits: true; initial-value: #9a9a9a; }
+    @property --muted { syntax: "<color>"; inherits: true; initial-value: #6b6b68; }
     @property --line { syntax: "<color>"; inherits: true; initial-value: #e4e4e4; }
-    @property --dark { syntax: "<number>"; inherits: true; initial-value: 0; }
-    html.night { --bg: #121211; --fg: #e8e5de; --muted: #7f7c76; --line: #2c2b28; --dark: 1; color-scheme: dark; }
-    /* the hand-lettered logo and note are black images: shown light at night */
-    .logo img, .hand-note { filter: invert(calc(var(--dark) * .91)); }
+    html.night { --bg: #121211; --fg: #e8e5de; --muted: #7f7c76; --line: #2c2b28; color-scheme: dark; }
     /* switching: only these shared values fade, so the whole page changes as one, and no element fades on its own */
     /* the curve is symmetric and steep in the middle: text and background pass through the same grey there, so that moment has to be short or the text seems to vanish and arrive late */
-    html.night-fade { transition: --bg .7s cubic-bezier(.6, 0, .4, 1), --fg .7s cubic-bezier(.6, 0, .4, 1), --muted .7s cubic-bezier(.6, 0, .4, 1), --line .7s cubic-bezier(.6, 0, .4, 1), --dark .7s cubic-bezier(.6, 0, .4, 1); }
+    html.night-fade { transition: --bg .7s cubic-bezier(.6, 0, .4, 1), --fg .7s cubic-bezier(.6, 0, .4, 1), --muted .7s cubic-bezier(.6, 0, .4, 1), --line .7s cubic-bezier(.6, 0, .4, 1); }
     html.night-fade *, html.night-fade *::before, html.night-fade *::after { transition: none !important; }
     /* the evening scene of the Corner Café fades in the same rhythm */
     html.night-fade .daynight .stack .photo + .photo { transition: opacity .7s cubic-bezier(.6, 0, .4, 1) !important; }

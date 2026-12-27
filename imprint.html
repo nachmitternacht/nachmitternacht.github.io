@@ -3,35 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Imprint &amp; Privacy — nach.mitternacht</title>
+<title>Imprint &amp; Privacy — ow</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="nach.mitternacht is a small studio for architectural visualisation, based in Germany — happy to work with you, wherever you are.">
+<meta name="description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
 <!-- icon in the browser tab and on phone home screens -->
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
-<link rel="icon" href="/images/favicon-32.png?v=2" sizes="32x32" type="image/png">
-<link rel="icon" href="/images/favicon-192.png?v=2" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="/images/favicon-32.png?v=3" sizes="32x32" type="image/png">
+<link rel="icon" href="/images/favicon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
 <!-- preview card when the link is shared (WhatsApp, iMessage, LinkedIn …) -->
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="nach.mitternacht">
-<meta property="og:title" content="Imprint & Privacy — nach.mitternacht">
-<meta property="og:description" content="nach.mitternacht is a small studio for architectural visualisation, based in Germany — happy to work with you, wherever you are.">
+<meta property="og:site_name" content="ow">
+<meta property="og:title" content="Imprint & Privacy — ow">
+<meta property="og:description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
 <meta property="og:url" content="https://nachmitternacht.de/imprint.html">
-<meta property="og:image" content="https://nachmitternacht.de/images/share.jpg">
+<meta property="og:image" content="https://nachmitternacht.de/images/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- the main font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<script src="night.js?v=7"></script>
+<script src="night.js?v=8"></script>
 <!-- TEMPORARY until launch: password screen -->
-<script src="gate.js"></script>
+<script src="gate.js?v=2"></script>
 <style>
   :root {
     --bg: #ffffff;
     --fg: #151515;
-    --muted: #9a9a9a;
+    --muted: #6b6b68;
     --line: #e4e4e4;
     --gutter: clamp(16px, 2.6vw, 40px);
     --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
@@ -39,12 +39,15 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--fg); font: 500 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
+  /* lower case as on the other pages; the legal text itself keeps its capitals */
+  .top, .label, footer { text-transform: lowercase; }
+  footer { font-weight: 400; }
 
   /* Same header as the start page */
   .top { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: baseline; padding: 22px var(--gutter) 14px; background: var(--bg); }
-  /* logo set in Bergamot (images/logo-bergamot-medium.png); the crayon version is kept as images/logo.png */
+  /* logo: the short form of the ow sign, drawn right in the page so it takes the text colour (also in images/ow-short.svg; o above w: images/ow.svg) */
   .logo { line-height: 0; }
-  .logo img { width: 193px; height: auto; transform: translateY(3px); } /* sits a touch lower, in line with the menu */
+  .logo svg { display: block; height: 24px; width: auto; }
   .nav { display: flex; gap: 15px; font-size: 14px; }
 
   main { padding: 0 var(--gutter); }
@@ -83,9 +86,8 @@
   footer .social a { transform-origin: left center; }
 
   @media (max-width: 760px) {
-    /* smaller logo, its bottom in line with the bottom of the menu words */
     .top { flex-wrap: wrap; gap: 6px; align-items: flex-end; }
-    .logo img { width: 140px; }
+    .logo svg { height: 22px; }
     .nav { gap: 10px; line-height: 1; }
     .rows li { grid-template-columns: 1fr; gap: 6px; }
   }
@@ -102,7 +104,7 @@
 <body>
 
 <header class="top">
-  <a class="logo" href="index.html"><img src="images/logo-bergamot-medium.png" alt="nach.mitternacht" width="193" height="32"></a>
+  <a class="logo" href="index.html"><svg viewBox="0 0 1018.53 416" role="img" aria-label="ow"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg></a>
   <nav class="nav">
     <a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a><a href="index.html#shop">Shop</a>
   </nav>
@@ -114,7 +116,7 @@
     <p class="label" id="imprint">Imprint</p>
     <ul class="rows">
       <li><span class="term">Provider<small>Information according to § 5 DDG</small></span>
-        <div class="def"><p>Oskar Werts<br>nach.mitternacht<br>Von-Buol-Str. 28<br>91054 Erlangen<br>Germany</p></div></li>
+        <div class="def"><p>Oskar Werts<br>ow<br>Von-Buol-Str. 28<br>91054 Erlangen<br>Germany</p></div></li>
       <li><span class="term">Contact</span>
         <div class="def"><p>Email: <a href="mailto:nachmitternacht.visuals@gmail.com">nachmitternacht.visuals@gmail.com</a><br>Contact form: <a href="index.html#contact">nachmitternacht.de/#contact</a></p></div></li>
       <li><span class="term">Business identification number<small>Wirtschafts-Identifikationsnummer, § 139c AO</small></span>
@@ -128,7 +130,7 @@
       <li><span class="term">Liability for links</span>
         <div class="def"><p>This website contains links to external websites (e.g. Gumroad), whose content I have no influence on. The respective provider is always responsible for the content of linked pages. If I become aware of any legal infringements, such links will be removed immediately.</p></div></li>
       <li><span class="term">Copyright</span>
-        <div class="def"><p>All images, visualisations and texts on this website are © nach.mitternacht and protected by German copyright law. Any use, reproduction or distribution requires prior written permission.</p></div></li>
+        <div class="def"><p>All images, visualisations and texts on this website are © Oskar Werts (ow) and protected by German copyright law. Any use, reproduction or distribution requires prior written permission.</p></div></li>
     </ul>
   </section>
 
@@ -161,7 +163,7 @@
     <a href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
     <a href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
   </nav>
-  <span>© 2026 nach.mitternacht · Based in Germany</span>
+  <span>© 2026 ow</span>
   <a href="imprint.html">Imprint &amp; Privacy</a>
 </footer>
 
