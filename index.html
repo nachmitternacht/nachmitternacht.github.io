@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ow — Architekturbilder</title>
 <meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
-<meta name="description" content="ow ist ein kleines Studio für Architekturvisualisierung — gern für Sie da, wo auch immer Sie sind.">
+<meta name="description" content="ow ist ein kleines Studio für Architekturvisualisierung — offen für Projekte, ganz gleich wo.">
 <!-- icon in the browser tab and on phone home screens -->
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
 <link rel="icon" href="/images/favicon-32.png?v=3" sizes="32x32" type="image/png">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ow">
 <meta property="og:title" content="ow — Architekturbilder">
-<meta property="og:description" content="ow ist ein kleines Studio für Architekturvisualisierung — gern für Sie da, wo auch immer Sie sind.">
+<meta property="og:description" content="ow ist ein kleines Studio für Architekturvisualisierung — offen für Projekte, ganz gleich wo.">
 <meta property="og:url" content="https://nachmitternacht.de/">
 <meta property="og:image" content="https://nachmitternacht.de/images/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -228,7 +228,7 @@
       <h1 class="title">Architekturbilder</h1>
       <p class="intro">Ein kleines Studio für Architektur&shy;visualisierung, das eng mit Architekten, Designern und Planern zusammen&shy;arbeitet. Licht, Material und Wetter werden mit Sorgfalt geschichtet, bis jedes Bild ruhig, durchdacht und&nbsp;atmosphärisch&nbsp;wirkt.</p>
     </div>
-    <p class="based">Gern für Sie da, wo auch immer Sie sind.</p>
+    <p class="based">Offen für Projekte, ganz gleich wo.</p>
     <a class="scroll" href="#work">( Scroll )</a>
   </section>
 
@@ -252,8 +252,8 @@
     <p class="label">Kontakt</p>
     <div class="contact">
       <div class="lead">
-        <p>Erzählen Sie mir von Ihrem Projekt — Projektphase, Termin, Anzahl der Ansichten. Ich antworte in der Regel innerhalb von zwei Werktagen.</p>
-        <p class="small">Gern für Sie da, wo auch immer Sie sind — auf Deutsch oder Englisch.</p>
+        <p>Worum geht es? Projektphase, Termin und Anzahl der Ansichten helfen mir für den Anfang. Ich antworte in der Regel innerhalb von zwei Werktagen.</p>
+        <p class="small">Offen für Projekte, ganz gleich wo — auf Deutsch oder Englisch.</p>
       </div>
       <!-- Messages are delivered by Formspree to the Gmail address of the account (form xwllrgdw on formspree.io) -->
       <form id="form" action="https://formspree.io/f/xwllrgdw" method="POST">
@@ -271,7 +271,7 @@
         </div>
         <label>Nachricht<textarea name="message" rows="1" required></textarea></label>
         <button type="submit">Senden →</button>
-        <p class="privacy">Ihre Angaben werden nur zur Beantwortung Ihrer Anfrage verwendet — siehe <a href="imprint.html#privacy">Datenschutz</a>.</p>
+        <p class="privacy">Alle Angaben werden nur zur Beantwortung der Anfrage verwendet — siehe <a href="imprint.html#privacy">Datenschutz</a>.</p>
         <p class="note" id="note" role="status"></p>
       </form>
     </div>
@@ -453,9 +453,9 @@
       if (!res.ok) throw new Error(res.status);
       form.reset();
       fitMessage(); show();
-      note.textContent = "Vielen Dank — Ihre Nachricht ist unterwegs. Ich melde mich bald bei Ihnen.";
+      note.textContent = "Vielen Dank — die Nachricht ist unterwegs. Ich melde mich bald.";
     } catch {
-      note.textContent = "Da ist etwas schiefgelaufen. Bitte schreiben Sie direkt an nachmitternacht.visuals@gmail.com.";
+      note.textContent = "Da ist etwas schiefgelaufen. Bitte direkt an nachmitternacht.visuals@gmail.com schreiben.";
     } finally {
       button.disabled = false;
     }
