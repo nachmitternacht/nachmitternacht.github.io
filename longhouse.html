@@ -92,13 +92,28 @@
   .daynight.is-evening .sun { display: block; }
   .daynight + * { margin-top: 0 !important; } .daynight ~ .facts, .daynight ~ .text { margin-top: 6px !important; }
 
-  /* Full screen: a click on an image shows it as large as the screen allows, on the page colour; a click or Esc closes it */
+  /* Full screen: a click on an image shows it as large as the screen allows, on the page colour; a click or Esc closes it.
+     With several images: arrows at both sides (on upright phones and tablets below the image), arrow keys, swiping */
   .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px;
               background: var(--bg); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
   .lightbox.open { opacity: 1; visibility: visible; transition: opacity .35s ease; }
-  .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
-  .night .lightbox img.drawing { filter: invert(1); mix-blend-mode: screen; }
+  .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; transition: opacity .2s ease; }
+  .lightbox.changing img { opacity: 0; }
+  .night .lightbox img.drawing { filter: invert(1) brightness(2.2); mix-blend-mode: screen; }
   .lightbox .close { position: absolute; top: 20px; right: var(--gutter); font-size: 14px; }
+  .lightbox .count { position: absolute; top: 20px; left: var(--gutter); font-size: 14px; line-height: 1.45; font-weight: 400; color: var(--muted); }
+  .lightbox .step { position: absolute; top: 64px; bottom: 64px; width: 84px; display: flex; align-items: center; color: var(--muted); transition: color .3s; }
+  .lightbox .step:hover, .lightbox .step:focus-visible { color: var(--fg); }
+  .lightbox .step svg { width: 26px; height: auto; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .lightbox .back { left: 0; padding-left: var(--gutter); } .lightbox .back svg { transform: scaleX(-1); }
+  .lightbox .on { right: 0; padding-right: var(--gutter); justify-content: flex-end; }
+  .lightbox .on:hover svg { transform: translateX(4px); } .lightbox .back:hover svg { transform: translateX(-4px) scaleX(-1); }
+  .lightbox:not(.several) :is(.count, .step) { display: none; }
+  .lightbox.several { padding: 24px 96px; }
+  @media (max-width: 1000px) and (orientation: portrait) {
+    .lightbox.several { padding: 64px var(--gutter) 84px; }
+    .lightbox .step { top: auto; bottom: 0; width: 50%; height: 84px; }
+  }
   html.lightbox-open { overflow: hidden; }
 
   @media (max-width: 1000px) {
@@ -165,6 +180,9 @@
 <script src="cursor.js?v=9"></script>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild im Vollbild">
   <img alt="">
+  <p class="count" aria-live="polite"></p>
+  <button class="step back" type="button" aria-label="Vorheriges Bild"><svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M0 31h76M48 3l29 28-29 28"/></svg></button>
+  <button class="step on" type="button" aria-label="Nächstes Bild"><svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M0 31h76M48 3l29 28-29 28"/></svg></button>
   <button class="close" type="button">Schließen</button>
 </div>
 <script src="images/sizes.js?v=2"></script>
@@ -261,22 +279,53 @@
 
     // full screen: the image that is showing (with a day/evening pair, the one currently visible), in its full size
     const box = document.getElementById("lightbox"), big = box.querySelector("img");
-    let from; // the image it was opened from: the keyboard continues there afterwards
+    // all images in the order of the page, then the drawings; a day/evening pair counts as one
+    const all = [...main.querySelectorAll(".photo")].filter(img => !img.matches(".stack .photo + .photo"));
+    const visible = photo => {
+      const pair = photo.closest(".daynight");
+      return pair ? pair.querySelectorAll(".photo")[pair.classList.contains("is-evening") ? 1 : 0] : photo;
+    };
+    let at = 0, first = 0, turn = 0;
+    box.classList.toggle("several", all.length > 1);
+    const put = photo => {
+      big.src = photo.getAttribute("src");
+      big.alt = photo.alt;
+      big.classList.toggle("drawing", photo.classList.contains("drawing"));
+      box.querySelector(".count").textContent = `${at + 1} / ${all.length}`;
+      // the images on both sides are fetched already, so that they appear at once
+      if (all.length > 1) [1, all.length - 1].forEach(n => { new Image().src = visible(all[(at + n) % all.length]).getAttribute("src"); });
+    };
     const close = () => {
       box.classList.remove("open");
       document.documentElement.classList.remove("lightbox-open");
-      if (from) from.focus({ preventScroll: true });
+      // the page and the keyboard continue at the image that was seen last
+      const plan = [...plans].indexOf(all[at]);
+      if (plan >= 0 && names[plan]) names[plan].click();
+      const photo = visible(all[at]), { top, bottom } = photo.getBoundingClientRect();
+      if (at !== first && (top < 0 || bottom > innerHeight)) photo.scrollIntoView({ block: "center", behavior: "instant" });
+      photo.focus({ preventScroll: true });
     };
     const open = photo => {
-      const pair = photo.closest(".daynight");
-      const shown = pair ? pair.querySelectorAll(".photo")[pair.classList.contains("is-evening") ? 1 : 0] : photo;
-      from = shown;
-      big.src = shown.getAttribute("src");
-      big.alt = shown.alt;
-      big.classList.toggle("drawing", photo.classList.contains("drawing"));
+      at = first = all.findIndex(img => visible(img) === visible(photo));
+      turn++;
+      box.classList.remove("changing");
+      put(visible(photo));
       document.documentElement.classList.add("lightbox-open");
       box.classList.add("open");
       box.querySelector(".close").focus({ preventScroll: true });
+    };
+    // to the next image or back; after the last one it starts again. The old image fades out, the new one comes once it is loaded
+    const step = by => {
+      if (all.length < 2) return;
+      at = (at + by + all.length) % all.length;
+      const photo = visible(all[at]), id = ++turn, img = new Image();
+      box.classList.add("changing");
+      img.src = photo.getAttribute("src");
+      Promise.all([img.decode().catch(() => {}), new Promise(done => setTimeout(done, 200))]).then(() => {
+        if (id !== turn) return; // already one further
+        put(photo);
+        big.decode().catch(() => {}).then(() => { if (id === turn) box.classList.remove("changing"); });
+      });
     };
     main.addEventListener("click", e => { const photo = e.target.closest(".photo"); if (photo) open(photo); });
     main.addEventListener("keydown", e => {
@@ -284,10 +333,35 @@
       e.preventDefault();
       open(e.target);
     });
-    // "close" is the only thing to reach while an image is open
-    box.addEventListener("keydown", e => { if (e.key === "Tab") e.preventDefault(); });
-    box.addEventListener("click", close);
-    addEventListener("keydown", e => { if (e.key === "Escape" && box.classList.contains("open")) close(); });
+    // Tab stays among the buttons of the full screen while an image is open
+    box.addEventListener("keydown", e => {
+      if (e.key !== "Tab") return;
+      e.preventDefault();
+      const buttons = [...box.querySelectorAll("button")].filter(b => b.offsetWidth), now = buttons.indexOf(document.activeElement);
+      buttons[(now + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
+    });
+    box.addEventListener("click", e => {
+      const arrow = e.target.closest(".step");
+      arrow ? step(arrow.matches(".on") ? 1 : -1) : close();
+    });
+    addEventListener("keydown", e => {
+      if (!box.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
+    });
+    // swiping with one finger; not while the image is enlarged with two fingers, then the finger moves the image
+    let touch = null;
+    box.addEventListener("touchstart", e => {
+      const zoomed = window.visualViewport && visualViewport.scale > 1.05;
+      touch = e.touches.length === 1 && !zoomed ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    box.addEventListener("touchend", e => {
+      if (!touch) return;
+      const x = e.changedTouches[0].clientX - touch.x, y = e.changedTouches[0].clientY - touch.y;
+      touch = null;
+      if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) step(x < 0 ? 1 : -1);
+    });
   }
 </script>
 </body>
