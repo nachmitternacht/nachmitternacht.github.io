@@ -28,16 +28,15 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../style.css?v=10">
+<link rel="stylesheet" href="../style.css?v=11">
 <script src="../lang.js?v=1"></script>
 <script src="../night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
 <script src="../gate.js?v=5"></script>
 <style>
-  main { padding: calc(var(--head) + 1.2vw) var(--gutter) 0; }
-  h1 { font-size: 10.4vw; white-space: nowrap; margin-left: -.01em; }
+  main { padding: 0 var(--gutter); }
   /* the ow of the sign, as high as the small letters of the title */
-  h1 svg { height: .555em; width: auto; vertical-align: -.008em; margin-right: .02em; }
+  h1 svg { height: .555em; width: auto; vertical-align: -.008em; margin: 0 -.035em 0 .03em; } /* closer to the plus: the slanted w leaves room there */
   .shop { display: grid; grid-template-columns: 24.5vw 24.5vw 1fr; column-gap: 1.4vw; margin-top: 2.6vw; }
   .tile { display: grid; place-items: center; aspect-ratio: 5 / 6; background: var(--tile); overflow: hidden; }
   .tile img { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
@@ -48,8 +47,6 @@
   .about p:first-child { font-size: clamp(17px, 1.6vw, 25px); line-height: 1.35; max-width: 21em; }
   .about .small { line-height: 1; margin-bottom: -.135em; }
   @media (max-width: 1000px) {
-    main { padding-top: calc(var(--head) + 3vw); }
-    h1 { font-size: 16.6vw; }
     .shop { grid-template-columns: 1fr 1fr; column-gap: 2.4vw; margin-top: 6vw; }
     .about { grid-column: 1 / -1; height: auto; padding: 44px 0 20px; gap: 26px; }
   }
@@ -69,7 +66,7 @@
 </header>
 
 <main>
-  <h1 class="big" aria-label="ow+Material"><svg viewBox="0 0 1018.53 416" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg>+Material</h1>
+  <h1 class="big title" aria-label="ow+Material"><svg viewBox="0 0 1018.53 416" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg>+Material</h1>
   <div class="shop">
     <a href="https://nachmitternacht.gumroad.com/" target="_blank" rel="noopener">
       <div class="tile"><img src="../images/material/essentials.webp" width="1200" height="1440" alt=""></div>

@@ -27,23 +27,23 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script src="lang.js?v=1"></script>
 <script src="night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
 <script src="gate.js?v=5"></script>
 <style>
-  main { padding: calc(var(--head) + 9.5vw) var(--gutter) 0; }
-  .text { font-size: 3.15vw; line-height: 1.26; letter-spacing: -.025em; max-width: 19.8em; }
+  main { padding: 0 var(--gutter); }
+  .text { font-size: 2.6vw; line-height: 1.28; letter-spacing: -.025em; max-width: 19.8em; margin-top: 3.4vw; }
   /* below the statement: what, how, and what is needed */
-  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; max-width: 1080px; margin: 6vw 0 0; padding-bottom: 48px; font-size: 16px; line-height: 1.45; }
+  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; max-width: 1080px; margin: 4.6vw 0 0; padding-bottom: 48px; font-size: 16px; line-height: 1.45; }
   .about h2 { font-size: inherit; font-weight: 400; color: var(--muted); margin: 0 0 8px; }
   .about p { margin: 0; max-width: 21em; text-wrap: pretty; }
   .about .ask { grid-column: 1 / -1; }
   .about .ask a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-  @media (max-width: 1000px) { .text { font-size: 5.1vw; } }
+  @media (max-width: 1000px) { .text { font-size: 4.4vw; margin-top: 5vw; } }
   @media (max-width: 720px) {
-    main { padding-top: calc(var(--head) + 56px); } .text { font-size: 7.1vw; }
+    .text { font-size: 6.4vw; margin-top: 26px; }
     .about { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; }
   }
 </style>
@@ -58,7 +58,8 @@
 </header>
 
 <main>
-  <h1 class="big text">Unter ow gestalte ich Architekturbilder. Jedes Bild bekommt eine Stimmung, die zum Entwurf passt, und lässt Raum für die eigene Vorstellung.</h1>
+  <h1 class="big title">Info</h1>
+  <p class="big text">Unter ow gestalte ich Architekturbilder. Jedes Bild bekommt eine Stimmung, die zum Entwurf passt, und lässt Raum für die eigene Vorstellung.</p>
   <div class="about">
     <section><h2>Was</h2><p>Außen- und Innenansichten für dein Projekt, ob Wettbewerb, Planung oder Vermarktung.</p></section>
     <section><h2>Ablauf</h2><p>Ich arbeite mit 3D-Modellen, auf Wunsch auch rein in 2D. Aus Perspektive und Komposition im Renderprogramm wird in Photoshop Schicht für Schicht das fertige Bild.</p></section>

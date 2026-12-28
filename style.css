@@ -23,8 +23,15 @@ ul { list-style: none; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
 
-/* large titles */
+/* large titles. .title: the title of material, info and contact, as large and as high up as the project names on the start page */
 .big { font-weight: 500; letter-spacing: -.035em; line-height: 1.04; }
+.title { font-size: 8.35vw; white-space: nowrap; margin-left: -.04em; }
+main:has(> .title), main:has(.ask > .title) { padding-top: calc(var(--head) + 3vw); }
+@media (max-width: 1000px) { .title { font-size: 12.7vw; } }
+@media (max-width: 720px) { main:has(> .title), main:has(.ask > .title) { padding-top: calc(var(--head) + 24px); } }
+@media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  .title { font-size: 8.35vw; } main:has(> .title), main:has(.ask > .title) { padding-top: calc(var(--head) + 10px); }
+}
 .small { font-size: 13px; font-weight: 400; color: var(--muted); }
 
 /* ---------- Header: sign (o above w) left, menu in the middle, language and night mode right ---------- */
@@ -33,7 +40,7 @@ ul { list-style: none; }
 .sign { justify-self: start; display: grid; position: relative; }
 .sign::before { content: ""; position: absolute; inset: -10px -14px; } /* larger area for a finger */
 .sign > * { grid-area: 1 / 1; }
-.sign svg { display: block; height: 32px; width: auto; }
+.sign svg { display: block; height: 30px; width: auto; }
 .nav { display: flex; gap: 24px; }
 .nav a { color: var(--muted); transition: color .3s; }
 .nav a, .lang a { position: relative; }
@@ -48,11 +55,11 @@ ul { list-style: none; }
 .lang b { font-weight: 500; color: var(--fg); }
 .menu-button { display: none; justify-self: end; font-weight: 400; padding: 12px 0 12px 20px; margin: -12px 0; }
 
-/* the owowow line: the first ow in the text colour, the rest light */
-.owow { position: relative; height: 23px; overflow: hidden; flex: none; }
+/* the owowow line: the first ow in the text colour, the rest light; its w is as high as the w of the sign at the top left (30px x 400/868) */
+.owow { position: relative; height: 14.4px; overflow: hidden; flex: none; }
 .owow::before, .owow::after { content: ""; position: absolute; inset: 0; background: var(--faint);
-  -webkit-mask: url(images/ow-tile.svg?v=2) 0 0 / auto 23px repeat-x; mask: url(images/ow-tile.svg?v=2) 0 0 / auto 23px repeat-x; }
-.owow::after { right: auto; width: 58px; background: var(--fg); }
+  -webkit-mask: url(images/ow-tile.svg?v=2) 0 0 / auto 14.4px repeat-x; mask: url(images/ow-tile.svg?v=2) 0 0 / auto 14.4px repeat-x; }
+.owow::after { right: auto; width: 36px; background: var(--fg); }
 
 /* handwritten notes: transparent pictures (made by tools/make-note.py), used as a stencil so they take the text colour */
 .hand { display: block; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
