@@ -213,7 +213,7 @@ for name, pairs in PAGES.items():
     if n != 1: sys.exit(f"{name}: language switch not found")
     # shared files are one folder up
     s = re.sub(r'(src|href)="(images|fonts)/', r'\1="../\2/', s)
-    s = re.sub(r'src="(night|gate|cursor|projects|site)\.js', r'src="../\1.js', s)
+    s = re.sub(r'src="(lang|night|gate|cursor|projects|site)\.js', r'src="../\1.js', s)
     s = s.replace('href="style.css', 'href="../style.css')
     s = s.replace('og:url" content="https://nachmitternacht.de/', 'og:url" content="https://nachmitternacht.de/en/')
     s = s.replace("<!doctype html>", "<!doctype html>\n<!-- made by tools/make-english.py from the German page: do not edit here -->", 1)
