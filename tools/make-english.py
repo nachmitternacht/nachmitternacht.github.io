@@ -4,6 +4,7 @@
 # Never edit the files in en/ by hand, they are overwritten. Each line below is (German text, English text);
 # the script stops with a message if a German text can no longer be found, so nothing stays untranslated unnoticed.
 # (Project texts are not here: both languages are in projects.js.)
+# The site is set in lower case; <span class="cap">I</span> keeps the English "I" a capital.
 import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -55,13 +56,13 @@ PAGES = {
 ],
 'info.html': [
   ('Unter ow gestalte ich Architekturbilder. Jedes Bild bekommt eine Stimmung, die zum Entwurf passt, und lässt Raum für die eigene Vorstellung.',
-   'Under the name ow I visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.'),
-  ('<h2>Was</h2><p>Außen- und Innenansichten, die zeigen, wie es sich dort einmal anfühlt. Für Wettbewerb, Planung und Vermarktung.',
-   '<h2>What</h2><p>Exterior and interior views that show what it will feel like to be there. For competitions, planning and marketing.'),
-  ('<h2>Ablauf</h2><p>Zuerst der Blickwinkel, als einfacher Entwurf. Dann Licht, Material und Stimmung. Zum Schluss die Nachbearbeitung von Hand.',
-   '<h2>Process</h2><p>First the point of view, as a simple draft. Then light, material and mood. Finally the finishing by hand.'),
+   'Under the name ow <span class="cap">I</span> visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.'),
+  ('<h2>Was</h2><p>Außen- und Innenansichten von Orten, die es noch nicht gibt. Für Wettbewerb, Planung und Vermarktung.',
+   '<h2>What</h2><p>Exterior and interior views of places that do not exist yet. For competitions, planning and marketing.'),
+  ('<h2>Ablauf</h2><p>Ich arbeite meist mit einem 3D-Modell, auf Wunsch auch rein in 2D. Zuerst entstehen Perspektive und Komposition im Renderprogramm, danach das Bild in Photoshop, Schicht für Schicht. Zwei Feedbackschleifen sind eingeplant: eine zur Perspektive, eine zum fast fertigen Bild.',
+   '<h2>Process</h2><p><span class="cap">I</span> usually work with a 3D model, or purely in 2D if you prefer. Perspective and composition come first, in the rendering software, then the image itself in Photoshop, layer by layer. Two rounds of feedback are planned in: one on the perspective, one on the nearly finished image.'),
   ('<h2>Unterlagen</h2><p>Pläne oder ein 3D-Modell, dazu Fotos vom Ort und Angaben zu den Materialien. Für den Anfang reicht eine Skizze.',
-   '<h2>What I need</h2><p>Plans or a 3D model, with photos of the site and notes on materials. A sketch is enough to begin with.'),
+   '<h2>What <span class="cap">I</span> need</h2><p>Plans or a 3D model, with photos of the site and notes on materials. A sketch is enough to begin with.'),
   ('>Projekt anfragen</a>',
    '>Start a project</a>'),
 ],
@@ -71,11 +72,11 @@ PAGES = {
   ('Worum geht es?',
    'What is it about?'),
   ('Schreib kurz, was du planst.<br>Ich antworte meist innerhalb von zwei Werktagen.',
-   'Tell me briefly what you are planning.<br>I usually reply within two working days.'),
+   'Tell me briefly what you are planning.<br><span class="cap">I</span> usually reply within two working days.'),
   ('<p class="big">Vielen Dank.</p>',
    '<p class="big">Thank you.</p>'),
   ('Die Nachricht ist unterwegs.<br>Ich melde mich bald.',
-   'Your message is on its way.<br>I\'ll get back to you soon.'),
+   'Your message is on its way.<br><span class="cap">I</span>\'ll get back to you soon.'),
   ('Alle Angaben werden nur zur Beantwortung der Anfrage verwendet — siehe <a href="privacy.html">Datenschutz</a>.',
    'Your details are only used to answer your enquiry — see <a href="privacy.html">Privacy</a>.'),
   ('value="Neue Anfrage über nachmitternacht.de"',
@@ -99,7 +100,7 @@ PAGES = {
   ('"Wird gesendet …"',
    '"Sending …"'),
   ('"Vielen Dank — die Nachricht ist unterwegs. Ich melde mich bald."',
-   '"Thank you — your message is on its way. I\'ll get back to you soon."'),
+   '"Thank you — your message is on its way. <span class=\'cap\'>I</span>\'ll get back to you soon."'),
   ('"Da ist etwas schiefgelaufen. Bitte direkt an nachmitternacht.visuals@gmail.com schreiben."',
    '"Something went wrong. Please write to nachmitternacht.visuals@gmail.com instead."'),
 ],

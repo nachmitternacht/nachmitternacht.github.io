@@ -28,7 +28,7 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../style.css?v=7">
+<link rel="stylesheet" href="../style.css?v=8">
 <script src="../lang.js?v=1"></script>
 <script src="../night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
@@ -93,12 +93,12 @@
   <div class="intro">
     <div class="ask">
       <h1 class="big">What is it about?</h1>
-      <p class="lead">Tell me briefly what you are planning.<br>I usually reply within two working days.</p>
+      <p class="lead">Tell me briefly what you are planning.<br><span class="cap">I</span> usually reply within two working days.</p>
     </div>
     <!-- takes the place of the title once the message is sent (hidden from screen readers, they get the line below the form) -->
     <div class="thanks" aria-hidden="true">
       <p class="big">Thank you.</p>
-      <p class="lead">Your message is on its way.<br>I'll get back to you soon.</p>
+      <p class="lead">Your message is on its way.<br><span class="cap">I</span>'ll get back to you soon.</p>
     </div>
   </div>
     <!-- Messages are delivered by Formspree to the Gmail address of the account (form xwllrgdw on formspree.io) -->
@@ -188,7 +188,7 @@
       form.reset();
       fitMessage(); show();
       main.classList.add("sent");
-      note.textContent = "Thank you — your message is on its way. I'll get back to you soon.";
+      note.innerHTML = "Thank you — your message is on its way. <span class='cap'>I</span>'ll get back to you soon.";
     } catch {
       note.textContent = "Something went wrong. Please write to nachmitternacht.visuals@gmail.com instead.";
     } finally {

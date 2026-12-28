@@ -27,7 +27,7 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <script src="lang.js?v=1"></script>
 <script src="night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
@@ -187,7 +187,7 @@
       form.reset();
       fitMessage(); show();
       main.classList.add("sent");
-      note.textContent = "Vielen Dank — die Nachricht ist unterwegs. Ich melde mich bald.";
+      note.innerHTML = "Vielen Dank — die Nachricht ist unterwegs. Ich melde mich bald.";
     } catch {
       note.textContent = "Da ist etwas schiefgelaufen. Bitte direkt an nachmitternacht.visuals@gmail.com schreiben.";
     } finally {

@@ -17,6 +17,7 @@ body { background: var(--bg); color: var(--fg); font: 500 15px/1.45 var(--sans);
        min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; display: flex; flex-direction: column; }
 a { color: inherit; text-decoration: none; }
+.cap { text-transform: none; }   /* the English "I" stays a capital */
 button { font: inherit; color: inherit; text-transform: inherit; background: none; border: 0; }
 ul { list-style: none; }
 [hidden] { display: none !important; }
