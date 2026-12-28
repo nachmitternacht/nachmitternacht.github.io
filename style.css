@@ -31,7 +31,7 @@ ul { list-style: none; }
        display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; font-size: 14px; line-height: 20px; font-weight: 400; }
 .sign { justify-self: start; display: grid; }
 .sign > * { grid-area: 1 / 1; }
-.sign svg { display: block; height: 44px; width: auto; }
+.sign svg { display: block; height: 38px; width: auto; }
 .nav { display: flex; gap: 24px; }
 .nav a { color: var(--muted); transition: color .3s; }
 .nav a:hover, .nav a[aria-current] { color: var(--fg); }
