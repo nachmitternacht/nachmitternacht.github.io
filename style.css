@@ -83,6 +83,15 @@ html.menu-open { overflow: hidden; }
   .menu .foot .social { grid-column: 1 / -1; }
 }
 
+/* phone held sideways: little height, so the header gets lower and the open menu fits without scrolling. The pages have their own rules under the same condition */
+@media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+  :root { --head: 62px; }
+  .top { padding-top: 12px; }
+  .menu { padding: 66px 0 10px; }
+  .menu .links { font-size: 30px; }
+  .menu .foot { padding: 14px var(--gutter) 14px; }
+}
+
 /* soft cross-fade between pages (browsers without support simply switch); the header stays in place */
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }

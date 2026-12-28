@@ -27,7 +27,7 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=4">
 <script src="night.js?v=10"></script>
 <!-- TEMPORARY until launch: password screen -->
 <script src="gate.js?v=5"></script>
@@ -65,6 +65,7 @@
     h1 { font-size: 10.5vw; margin-bottom: .4em; }
   }
   @media (max-width: 720px) { main { padding-top: calc(var(--head) + 22px); } h1 { font-size: 12.6vw; } }
+  @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) { main { padding-top: calc(var(--head) + 14px); } h1 { font-size: 8vw; } }
 </style>
 </head>
 <body>
@@ -112,7 +113,7 @@
   <span class="legal"><a href="imprint.html">Impressum</a> und <a href="privacy.html">Datenschutz</a></span>
 </footer>
 
-<script src="site.js?v=1"></script>
+<script src="site.js?v=3"></script>
 <script src="cursor.js?v=9"></script>
 <script>
   // Contact form: sent in the background to Formspree, so the visitor stays on the page and only the note below changes
@@ -122,6 +123,7 @@
   const message = form.querySelector("textarea");
   const fitMessage = () => { message.style.height = "auto"; message.style.height = message.scrollHeight + 1 + "px"; };
   message.addEventListener("input", fitMessage);
+  addEventListener("resize", fitMessage); // turning the device wraps the text differently
 
   // Project stage: the hidden <select> is shown as a button with a list in the site's style
   const select = form.querySelector("select");

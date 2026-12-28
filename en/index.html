@@ -28,7 +28,7 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../style.css?v=2">
+<link rel="stylesheet" href="../style.css?v=4">
 <script src="../night.js?v=10"></script>
 <!-- TEMPORARY until launch: password screen -->
 <script src="../gate.js?v=5"></script>
@@ -69,8 +69,16 @@
     .hero .down { bottom: 30px; } .hero .down span { display: none; }
     .names { padding-top: calc(var(--head) + 24px); }
   }
+  /* phone held sideways: letters and title share the low screen without touching (--h: 1% of the visible height) */
+  @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+    .hero { --h: 1vh; --o: calc(var(--h) * 56); min-height: 270px; }
+    .hero h1 { font-size: calc(var(--h) * 20); max-width: none; hyphens: none; bottom: 14px; }
+    .hero .down { bottom: 22px; }
+    .names { font-size: 8.35vw; padding-top: calc(var(--head) + 10px); }
+    @supports (height: 1svh) { .hero { --h: 1svh; } }
+  }
   /* no pointer that could hover: no preview, the names stand alone */
-  @media (hover: none) { .preview img { display: none; } }
+  @media (hover: none) { .preview { min-height: 0; margin: 0; } .preview img { display: none; } }
 </style>
 </head>
 <body>
@@ -105,7 +113,7 @@
   <span class="legal"><a href="imprint.html">Imprint</a> and <a href="privacy.html">Privacy</a></span>
 </footer>
 
-<script src="../site.js?v=1"></script>
+<script src="../site.js?v=3"></script>
 <script src="../cursor.js?v=9"></script>
 <script src="../images/sizes.js?v=1"></script>
 <script src="../projects.js?v=7"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
