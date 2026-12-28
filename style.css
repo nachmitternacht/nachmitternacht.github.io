@@ -29,9 +29,10 @@ ul { list-style: none; }
 /* ---------- Header: sign (o above w) left, menu in the middle, language and night mode right ---------- */
 .top { position: fixed; inset: 0 0 auto 0; z-index: 10; height: var(--head); padding: 20px var(--gutter) 0; background: var(--bg);
        display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; font-size: 14px; line-height: 20px; font-weight: 400; }
-.sign { justify-self: start; display: grid; }
+.sign { justify-self: start; display: grid; position: relative; }
+.sign::before { content: ""; position: absolute; inset: -10px -14px; } /* larger area for a finger */
 .sign > * { grid-area: 1 / 1; }
-.sign svg { display: block; height: 38px; width: auto; }
+.sign svg { display: block; height: 32px; width: auto; }
 .nav { display: flex; gap: 24px; }
 .nav a { color: var(--muted); transition: color .3s; }
 .nav a, .lang a { position: relative; }
