@@ -58,7 +58,7 @@ main:has(> .title), main:has(.ask > .title) { padding-top: calc(var(--head) + 3v
 /* the owowow line: the first ow in the text colour, the rest light; its w is as high as the w of the sign at the top left (30px x 400/868) */
 .owow { position: relative; height: 14.4px; overflow: hidden; flex: none; }
 .owow::before, .owow::after { content: ""; position: absolute; inset: 0; background: var(--faint);
-  -webkit-mask: url(images/ow-tile.svg?v=2) 0 0 / auto 14.4px repeat-x; mask: url(images/ow-tile.svg?v=2) 0 0 / auto 14.4px repeat-x; }
+  -webkit-mask: url(images/ow-tile.svg?v=3) 0 0 / auto 14.4px repeat-x; mask: url(images/ow-tile.svg?v=3) 0 0 / auto 14.4px repeat-x; }
 .owow::after { right: auto; width: 36px; background: var(--fg); }
 
 /* handwritten notes: transparent pictures (made by tools/make-note.py), used as a stencil so they take the text colour */
