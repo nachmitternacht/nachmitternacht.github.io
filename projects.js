@@ -2,7 +2,8 @@
 //   de / en: the texts in both languages (type: what kind of building it is, shown above the year)
 //           alts: what each photo shows, in one sentence (for Google and for people who have the page read to them)
 //   photos: the images; the first one opens the project page. Landscape: large title above the full-width image.
-//           Square or portrait: title and text on the left, image on the right.
+//           Square or portrait: title and text on the left, image on the right. The further ones arrange themselves by format (project.html).
+//   keepOrder: (optional) true: the further images stay exactly in the order given here
 //   share: (optional) which part of the first photo the preview of a shared link shows, 0 top … 1 bottom (tools/make-project-pages.py)
 //   ratios: width / height of each photo, so the page can reserve the space before the image has loaded
 //   evening: (optional) an evening version of each photo; the project page shows a small moon / sun to switch between them

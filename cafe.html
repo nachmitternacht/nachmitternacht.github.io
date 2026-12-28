@@ -55,9 +55,15 @@
   .split .text { max-width: 26em; }
   .split .facts { align-self: end; margin-top: 30px; }
 
-  /* further images: two side by side, the right one smaller and lower */
-  .more { margin-top: 7.5vw; display: grid; grid-template-columns: 47% 37%; justify-content: space-between; align-items: end; row-gap: var(--gutter); }
-  .more .shot:nth-of-type(odd):last-of-type { grid-column: 1; }
+  /* further images, in rows according to their format (see "rows" in the script): square and portrait ones in pairs, one larger, one smaller,
+     flush at the bottom, every other pair the other way round; landscape ones and a single one alone. No image gets taller than the screen */
+  .more { --tall: calc(100vh - var(--head) - 34px); margin-top: 7.5vw; display: grid; row-gap: 5vw; }
+  .row { display: flex; justify-content: space-between; align-items: flex-end; }
+  .row .shot { width: min(47%, calc(var(--tall) * var(--r))); }
+  .row.pair .shot:last-child, .row.pair.turned .shot:first-child { width: min(37%, calc(var(--tall) * var(--r))); }
+  .row.pair.turned .shot:last-child { width: min(47%, calc(var(--tall) * var(--r))); }
+  .row.across .shot { width: min(100%, calc(var(--tall) * var(--r))); }
+  .row.right { justify-content: flex-end; }
 
   /* drawings: names left, drawing right. The white of the drawing disappears into the page, at night it is turned round */
   .drawings { margin-top: 9vw; display: grid; grid-template-columns: 1fr 72%; column-gap: var(--gutter); align-items: start; }
@@ -105,7 +111,9 @@
     .next { font-size: min(13vw, calc(170vw / var(--n))); margin-top: 16vw; }
   }
   @media (max-width: 720px) {
-    .split, .wide, .more, .drawings { grid-template-columns: 1fr; }
+    .split, .wide, .drawings { grid-template-columns: 1fr; }
+    .row { display: grid; row-gap: 16px; }
+    .row .shot.shot.shot.shot { width: 100%; }
     .wide .text, .split .text { font-size: 16px; margin-top: 18px; }
     .daynight ~ .text { margin-top: 18px !important; }
     .more { margin-top: 64px; row-gap: 16px; }
@@ -121,7 +129,10 @@
     .split .facts { order: 2; margin-top: 18px; align-self: end; }
     .wide { grid-template-columns: 1fr 1fr; }
     .wide h1 { font-size: min(9vw, calc(140vw / var(--n))); }
-    .more { grid-template-columns: 47% 37%; margin-top: 48px; }
+    .more { margin-top: 48px; }
+    .row { display: flex; }
+    .row .shot.shot.shot.shot { width: min(47%, calc(var(--tall) * var(--r))); }
+    .row.across .shot.shot.shot.shot { width: min(100%, calc(var(--tall) * var(--r))); }
     .drawings { grid-template-columns: 1fr 72%; margin-top: 56px; }
     .next { font-size: min(9.4vw, calc(170vw / var(--n))); margin: 56px 0 32px -.04em; }
   }
@@ -157,7 +168,7 @@
   <button class="close" type="button">Schließen</button>
 </div>
 <script src="images/sizes.js?v=2"></script>
-<script src="projects.js?v=11"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="projects.js?v=12"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
   // → as large as the title, in the weight of the letters (the font files on this site have no such arrow)
   const ARROW = `<svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9"><path d="M0 31h74M46 3l29 28-29 28"/></svg>`;
@@ -189,7 +200,20 @@
             <svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>
           </button></div>` : `<div class="shot ${cls}" ${style}>${img}</div>`;
     };
-    const more = p.photos.slice(1).map((src, k) => `<div>${shot(k + 1, "47vw")}</div>`).join("");
+    // The further images arrange themselves by format: a square or portrait image waits for the next one of its kind, so both
+    // stand side by side, and a landscape image in between follows after them. With keepOrder in projects.js nothing changes places.
+    const rows = [], tall = k => p.ratios[k] <= 1.2, rest = p.photos.map((_, k) => k).slice(1);
+    while (rest.length) {
+      const k = rest.shift();
+      if (!tall(k)) { rows.push([k]); continue; }
+      const mate = p.keepOrder ? (rest.length && tall(rest[0]) ? 0 : -1) : rest.findIndex(tall);
+      rows.push(mate < 0 ? [k] : [k, ...rest.splice(mate, 1)]);
+    }
+    let pairs = 0;
+    const more = rows.map(row => {
+      const kind = row.length > 1 ? (pairs++ % 2 ? "pair turned" : "pair") : tall(row[0]) ? (pairs % 2 || wide ? "right" : "") : "across";
+      return `<div class="row ${kind}">${row.map(k => shot(k, kind === "across" ? "95vw" : "47vw")).join("")}</div>`;
+    }).join("");
     const drawings = p.drawings || [];
 
     main.innerHTML = `
