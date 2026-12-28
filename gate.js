@@ -3,7 +3,7 @@
 // Note: this only keeps casual visitors out. The site's code is public on GitHub, so it is not real protection.
 (() => {
   // SHA-256 of the password (the password itself is not stored in the code)
-  const HASH = "7de898b2d44947f6ee4fd186ef4dfa5bd2103ece9e33b9886351e134cb64fc29";
+  const HASH = "94bce2228e683795b5b4f2942f34995ed64a573a92123706b64246160f6eefe3";
   const KEY = "nm-unlocked";
 
   const unlocked = () => { try { return localStorage.getItem(KEY) === HASH; } catch { return false; } };
