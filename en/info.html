@@ -34,33 +34,35 @@
 <!-- TEMPORARY until launch: password screen -->
 <script src="../gate.js?v=5"></script>
 <style>
-  main { padding: 0 var(--gutter); }
-  .text { font-size: 2.6vw; line-height: 1.28; letter-spacing: -.025em; max-width: 19.8em; margin-top: 3.4vw; }
+  main { padding: calc(var(--head) + 3vw) var(--gutter) 0; }
+  /* the statement is the title here: smaller than the titles of the other pages, but it starts at the same height */
+  .text { font-size: 3.6vw; line-height: 1.22; letter-spacing: -.03em; max-width: 19.8em; margin-left: -.03em; }
+  @media (max-width: 1000px) { .text { text-wrap: balance; } }
   /* below the statement: what, how, and what is needed */
-  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; max-width: 1080px; margin: 4.6vw 0 0; padding-bottom: 48px; font-size: 16px; line-height: 1.45; }
+  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; max-width: 1080px; margin: 8vw 0 0; padding-bottom: 48px; font-size: 16px; line-height: 1.45; }
   .about h2 { font-size: inherit; font-weight: 400; color: var(--muted); margin: 0 0 8px; }
   .about p { margin: 0; max-width: 21em; text-wrap: pretty; }
   .about .ask { grid-column: 1 / -1; }
   .about .ask a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-  @media (max-width: 1000px) { .text { font-size: 4.4vw; margin-top: 5vw; } }
+  @media (max-width: 1000px) { .text { font-size: 5.1vw; } }
   @media (max-width: 720px) {
-    .text { font-size: 6.4vw; margin-top: 26px; }
+    main { padding-top: calc(var(--head) + 24px); } .text { font-size: 7.4vw; }
     .about { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; }
   }
+  @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) { main { padding-top: calc(var(--head) + 10px); } .text { font-size: 4vw; } }
 </style>
 </head>
 <body>
 
 <header class="top">
   <a class="sign" href="index.html" aria-label="ow, to the start page"><svg viewBox="0 0 592 868" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M88 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM193 208a103 103 0 1 0 206 0a103 103 0 1 0 -206 0ZM0.00 468.00L109.00 468.00L181.00 670.82L253.00 468.00L339.00 468.00L411.00 670.82L483.00 468.00L592.00 468.00L450.00 868.00L372.00 868.00L296.00 653.92L220.00 868.00L142.00 868.00Z"/></svg></a>
-  <nav class="nav"><a href="index.html#projects">Projects</a><a href="material.html">Material</a><a href="info.html" aria-current="page">Info</a><a href="contact.html">Contact</a></nav>
+  <nav class="nav"><a href="index.html#projects">Projects</a><a href="material.html">Material</a><a href="contact.html">Contact</a><a href="info.html" aria-current="page">Info</a></nav>
   <div class="tools"><span class="lang"><a href="../info.html" hreflang="de" lang="de" aria-label="Deutsch">de</a> / <b>en</b></span></div>
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
 <main>
-  <h1 class="big title">Info</h1>
-  <p class="big text">Under the name ow <span class="cap">I</span> visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.</p>
+  <h1 class="big text">Under the name ow <span class="cap">I</span> visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.</h1>
   <div class="about">
     <section><h2>What</h2><p>Exterior and interior views for your project, be it a competition, planning or marketing.</p></section>
     <section><h2>Process</h2><p><span class="cap">I</span> work with 3D models, or purely in 2D if you prefer. Perspective and composition take shape in the rendering software and grow into the finished image in Photoshop, layer by layer.</p></section>
