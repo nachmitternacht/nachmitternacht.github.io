@@ -78,8 +78,17 @@
     .names { font-size: 8.35vw; padding-top: calc(var(--head) + 10px); }
     @supports (height: 1svh) { .hero { --h: 1svh; } }
   }
-  /* no pointer that could hover: no preview, the names stand alone */
-  @media (hover: none) { .preview { min-height: 0; margin: 0; } .preview img { display: none; } }
+  /* phones and tablets have no pointer that could hover: instead of the preview all projects follow below the names as large images */
+  .list { display: none; }
+  @media (hover: none), (max-width: 720px), (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+    .preview { display: none; }
+    .list { display: grid; gap: 44px var(--gutter); align-items: start; padding: 64px var(--gutter) 56px; }
+    .list a { display: block; }
+    .list img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); }
+    .list p { display: flex; justify-content: space-between; margin-top: 10px; font-size: 16px; }
+    .list p span { color: var(--muted); font-weight: 400; }
+  }
+  @media (min-width: 721px) { .list { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -101,6 +110,7 @@
   <section class="projects" id="projects" aria-label="All projects">
     <p class="names big" id="names"></p>
     <div class="preview" id="preview" aria-hidden="true"></div>
+    <div class="list" id="list"></div>
   </section>
 </main>
 
@@ -138,6 +148,11 @@
     names.addEventListener("mouseleave", hide);
     names.addEventListener("focusout", hide);
   });
+
+  // phones and tablets: the projects as images (hidden on computers, where "lazy" keeps them from loading)
+  const list = document.getElementById("list");
+  list.innerHTML = PROJECTS.map(p => `<a href="project.html?p=${p.slug}" style="--r:${p.ratios[0]}">${picture(p.photos[0], `class="fade" alt="${p.title}: ${p.alts[0]}" loading="lazy" decoding="async"`, "48vw").replace("(max-width: 1000px)", "(max-width: 720px)")}<p>${p.title} <span>${p.type}</span></p></a>`).join("");
+  fadeIn(list);
 
   // header: name on the start screen, sign and "projects" below it
   const projects = document.getElementById("projects"), link = document.querySelector(".top .nav a");
