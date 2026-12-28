@@ -23,12 +23,11 @@ def share(p):
     cut = min(h, round(w * 630 / 1200)); wide = min(w, round(cut * 1200 / 630))
     x, y = (w - wide) // 2, round((h - cut) * p.get("share", .5))
     im = im.crop((x, y, x + wide, y + cut)).resize((1200, 630), Image.LANCZOS)
-    # the sign, same geometry as images/ow-short.svg
+    # the small bold sign, same geometry as images/icon.svg
     big = 4; k = 65 / 868 * big
-    sign = Image.new("L", (round(546.53 * k), round(868 * k)), 0); d = ImageDraw.Draw(sign)
-    for r, fill in (208, 255), (143.2, 0): d.ellipse([(273.27 - r) * k, (208 - r) * k, (273.27 + r) * k, (208 + r) * k], fill=fill)
-    d.polygon([(a * k, b * k) for a, b in [(112.48, 868), (0, 468), (66.53, 468), (148.91, 775.33), (244.75, 468), (304.16, 468), (399.21, 775.33),
-              (482.38, 468), (546.53, 468), (433.27, 868), (368.32, 868), (273.27, 560.67), (178.22, 868)]], fill=255)
+    sign = Image.new("L", (round(592 * k), round(868 * k)), 0); d = ImageDraw.Draw(sign)
+    for r, fill in (208, 255), (103, 0): d.ellipse([(296 - r) * k, (208 - r) * k, (296 + r) * k, (208 + r) * k], fill=fill)
+    d.polygon([(a * k, b * k) for a, b in [(0.00, 468.00), (109.00, 468.00), (181.00, 670.82), (253.00, 468.00), (339.00, 468.00), (411.00, 670.82), (483.00, 468.00), (592.00, 468.00), (450.00, 868.00), (372.00, 868.00), (296.00, 653.92), (220.00, 868.00), (142.00, 868.00)]], fill=255)
     sign = sign.resize((sign.width // big, sign.height // big), Image.LANCZOS)
     at = (1160 - sign.width, 590 - sign.height)
     light = im.crop((at[0], at[1], 1160, 590)).convert("L").resize((1, 1), Image.BOX).getpixel((0, 0))
