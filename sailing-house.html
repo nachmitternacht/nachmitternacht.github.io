@@ -1,0 +1,276 @@
+<!doctype html>
+<!-- made by tools/make-project-pages.py from project.html: do not edit here -->
+<html lang="de" data-project="sailing-house">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bootshaus — ow</title>
+<meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
+<meta name="description" content="Ein langes, dunkles Holzhaus am Ufer eines stillen Sees, in dem die Boote liegen und von dem aus sie ablegen. Nebel, windzerzaustes Gras und ein tiefer Himmel lassen das Gebäude beinahe in der Landschaft verschwinden.">
+<link rel="canonical" href="https://nachmitternacht.de/sailing-house.html">
+<link rel="alternate" hreflang="de" href="https://nachmitternacht.de/sailing-house.html">
+<link rel="alternate" hreflang="en" href="https://nachmitternacht.de/en/sailing-house.html">
+<link rel="alternate" hreflang="x-default" href="https://nachmitternacht.de/sailing-house.html">
+<!-- icon in the browser tab and on phone home screens; the svg turns light in a dark browser -->
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="/images/icon.svg?v=1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+<!-- preview card when the link is shared (WhatsApp, iMessage, LinkedIn …) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ow">
+<meta property="og:title" content="Bootshaus — ow">
+<meta property="og:description" content="Ein langes, dunkles Holzhaus am Ufer eines stillen Sees, in dem die Boote liegen und von dem aus sie ablegen. Nebel, windzerzaustes Gras und ein tiefer Himmel lassen das Gebäude beinahe in der Landschaft verschwinden.">
+<meta property="og:url" content="https://nachmitternacht.de/sailing-house.html">
+<meta property="og:image" content="https://nachmitternacht.de/images/sailing-house/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=7">
+<script src="lang.js?v=1"></script>
+<script src="night.js?v=11"></script>
+<!-- TEMPORARY until launch: password screen -->
+<script src="gate.js?v=5"></script>
+<style>
+  main { padding: var(--head) var(--gutter) 0; }
+  /* Title: as large as the screen allows, long names get smaller so they stay on one line (--n: number of letters) */
+  h1 { margin-left: -.04em; }
+  .shot img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gutter); font-size: 14px; font-weight: 400; line-height: 1.5; align-content: start; }
+  .text { font-size: 17px; line-height: 1.45; }
+
+  /* landscape image: large title above, image across the full width, details and text below */
+  .wide { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); }
+  .wide h1, .wide .lead { grid-column: 1 / -1; }
+  .wide h1 { font-size: min(14vw, calc(176vw / var(--n))); padding-bottom: .16em; }
+  .wide .facts, .wide .text { margin-top: 26px; }
+  .wide .text { max-width: 34em; }
+
+  /* square or portrait image: title and text left, image right, never taller than the screen */
+  .split { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; column-gap: 4vw; }
+  .split .lead { grid-column: 2; grid-row: 1 / 4; width: min(57vw, calc((100vh - var(--head) - 34px) * var(--r))); }
+  .split h1 { font-size: min(7.6vw, calc(70vw / var(--n))); padding: 7vw 0 .38em; }
+  .split .text { max-width: 26em; }
+  .split .facts { align-self: end; margin-top: 30px; }
+
+  /* further images: two side by side, the right one smaller and lower, with room for a handwritten note above it */
+  .more { margin-top: 7.5vw; display: grid; grid-template-columns: 47% 37%; justify-content: space-between; align-items: end; row-gap: var(--gutter); }
+  .more .shot:nth-of-type(odd):last-of-type { grid-column: 1; }
+  .hand { width: min(100%, 300px); margin: 0 0 clamp(20px, 3vw, 48px); transform: rotate(-3deg); }
+
+  /* drawings: names left, drawing right. The white of the drawing disappears into the page, at night it is turned round */
+  .drawings { margin-top: 9vw; display: grid; grid-template-columns: 1fr 72%; column-gap: var(--gutter); align-items: start; }
+  .drawings ul { font-size: 14px; line-height: 1.8; }
+  .drawings li button { font-weight: 400; color: var(--muted); transition: color .3s; }
+  .drawings li button::before { content: "+"; display: inline-block; width: 1em; opacity: 0; }
+  .drawings li button[aria-pressed="true"] { color: var(--fg); font-weight: 500; }
+  .drawings li button[aria-pressed="true"]::before { opacity: 1; }
+  .drawings img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); mix-blend-mode: multiply; filter: invert(1) brightness(1.7) invert(1); } /* the filter makes the fine lines a little stronger */
+  .drawings img[hidden] { display: none; }
+  .night .drawings img { filter: invert(1) brightness(2.2); mix-blend-mode: screen; }
+
+  .next { align-self: flex-start; margin: 11vw 0 5vw -.04em; font-size: min(9.4vw, calc(176vw / var(--n))); white-space: nowrap; }
+  .next svg { width: .82em; height: auto; vertical-align: -.02em; margin-left: .06em; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .next:hover svg { transform: translateX(.12em); }
+
+  /* Day / evening: both versions lie on top of each other and cross-fade; a small moon (or sun) below the image switches them */
+  .daynight .stack { position: relative; }
+  .daynight .stack .photo + .photo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .daynight.is-evening .stack .photo + .photo { opacity: 1; }
+  .daynight .toggle { position: relative; display: block; margin: 12px 0 0 auto; width: 16px; height: 16px; color: var(--muted); line-height: 0; transition: color .3s, transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .daynight .toggle::after { content: ""; position: absolute; inset: -11px -14px -14px; } /* larger area for a finger */
+  .daynight .toggle:hover, .daynight .toggle:focus-visible { color: var(--fg); transform: scale(1.1); }
+  .daynight .toggle svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
+  .daynight .sun, .daynight.is-evening .moon { display: none; }
+  .daynight.is-evening .sun { display: block; }
+  .daynight + * { margin-top: 0 !important; } .daynight ~ .facts, .daynight ~ .text { margin-top: 6px !important; }
+
+  /* Full screen: a click on an image shows it as large as the screen allows, on the page colour; a click or Esc closes it */
+  .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px;
+              background: var(--bg); opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+  .lightbox.open { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+  .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+  .night .lightbox img.drawing { filter: invert(1); mix-blend-mode: screen; }
+  .lightbox .close { position: absolute; top: 20px; right: var(--gutter); font-size: 14px; }
+  html.lightbox-open { overflow: hidden; }
+
+  @media (max-width: 1000px) {
+    h1, .split h1, .wide h1 { font-size: min(19vw, calc(184vw / var(--n))); padding: 1vw 0 .2em; }
+    .split { grid-template-columns: 1fr 1fr; grid-template-rows: none; column-gap: var(--gutter); }
+    .split h1, .split .lead { grid-column: 1 / -1; grid-row: auto; width: auto; }
+    .split .lead { order: -1; } .split h1 { order: -2; }
+    .split .facts { order: 0; align-self: start; } .split .text { order: 1; }
+    .split .facts, .split .text { margin-top: 24px; }
+    .next { font-size: min(13vw, calc(170vw / var(--n))); margin-top: 16vw; }
+  }
+  @media (max-width: 720px) {
+    .split, .wide, .more, .drawings { grid-template-columns: 1fr; }
+    .wide .text, .split .text { font-size: 16px; margin-top: 18px; }
+    .daynight ~ .text { margin-top: 18px !important; }
+    .more { margin-top: 64px; row-gap: 16px; }
+    .hand { width: 62%; margin: 22px 0 34px 18px; }
+    .drawings { margin-top: 64px; row-gap: 22px; }
+    .next { font-size: min(14.5vw, calc(170vw / var(--n))); margin: 96px 0 56px -.04em; }
+  }
+  /* phone held sideways: text left, image right, so a square or portrait image is seen whole; further images stay side by side */
+  @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
+    .split { grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr; column-gap: 4vw; }
+    .split .lead { order: 0; grid-column: 2; grid-row: 1 / 4; width: min(52vw, calc((100vh - var(--head) - 14px) * var(--r))); }
+    .split h1 { order: 0; grid-column: 1; font-size: min(7.6vw, calc(70vw / var(--n))); padding: 0 0 .3em; }
+    .split .text { margin-top: 0; font-size: 15px; }
+    .split .facts { order: 2; margin-top: 18px; align-self: end; }
+    .wide { grid-template-columns: 1fr 1fr; }
+    .wide h1 { font-size: min(9vw, calc(140vw / var(--n))); }
+    .more { grid-template-columns: 47% 37%; margin-top: 48px; }
+    .hand { width: min(100%, 260px); margin: 0 0 20px; }
+    .drawings { grid-template-columns: 1fr 72%; margin-top: 56px; }
+    .next { font-size: min(9.4vw, calc(170vw / var(--n))); margin: 56px 0 32px -.04em; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="sign" href="index.html" aria-label="ow, zur Startseite"><svg viewBox="0 0 546.53 868" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.27 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM130.07 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM112.48 868 0 468H66.53L148.91 775.33L244.75 468H304.16L399.21 775.33L482.38 468H546.53L433.27 868H368.32L273.27 560.67L178.22 868Z"/></svg></a>
+  <nav class="nav"><a href="index.html#projects" aria-current="page">Projekte</a><a href="material.html">Material</a><a href="info.html">Info</a><a href="contact.html">Kontakt</a></nav>
+  <div class="tools"><span class="lang"><b>de</b> / <a href="en/sailing-house.html" hreflang="en" lang="en" aria-label="English">en</a></span></div>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+</header>
+
+<main id="main">
+
+</main>
+
+<!-- the phone menu (site.js) takes its links from here, also on pages that show no footer -->
+<footer class="foot">
+  <nav class="social" aria-label="Soziale Medien">
+    <a class="ext" href="https://www.instagram.com/nach.mitternacht/" target="_blank" rel="noopener">Instagram</a>
+    <a class="ext" href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
+    <a class="ext" href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
+  </nav>
+  <span class="legal"><a href="imprint.html">Impressum</a> und <a href="privacy.html">Datenschutz</a></span>
+</footer>
+
+<script src="site.js?v=3"></script>
+<script src="cursor.js?v=9"></script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild im Vollbild">
+  <img alt="">
+  <button class="close" type="button">Schließen</button>
+</div>
+<script src="images/sizes.js?v=2"></script>
+<script src="projects.js?v=9"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script>
+  // → as large as the title, in the weight of the letters (the font files on this site have no such arrow)
+  const ARROW = `<svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9"><path d="M0 31h74M46 3l29 28-29 28"/></svg>`;
+
+  // Which project? Every project has its own page (longhouse.html …), made from this one by tools/make-project-pages.py;
+  // project.html?p=<slug> are the links from before and still work
+  const slug = document.documentElement.dataset.project || new URLSearchParams(location.search).get("p");
+  const i = PROJECTS.findIndex(p => p.slug === slug);
+  const main = document.getElementById("main");
+
+  if (i < 0) {
+    main.innerHTML = `<h1 class="big" style="font-size: 9vw; padding-top: 3vw">Projekt nicht gefunden</h1><a class="next big" style="--n: 14" href="index.html#projects">Alle Projekte ${ARROW}</a>`;
+  } else {
+    const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
+    const wide = p.ratios[0] > 1.2;
+    document.title = `${p.title} — ow`;
+    // an old link moves on to the project's own page
+    if (!document.documentElement.dataset.project) location.replace(slug + ".html");
+
+    // one image; with an evening version both lie on top of each other
+    // (the evening one is not loaded lazily: it is invisible, so the browser would never fetch it)
+    const shot = (k, sizes, cls = "") => {
+      const alt = `${p.title}: ${p.alts[k]}`, evening = p.evening && p.evening[k], style = `style="--r:${p.ratios[k]}"`;
+      const img = picture(p.photos[k], `class="photo fade" alt="${alt}" decoding="async"${k ? ' loading="lazy"' : ""}`, sizes);
+      return evening ? `<div class="shot daynight ${cls}" ${style}>
+          <div class="stack">${img}${picture(evening, `class="photo" alt="${alt}, abends" decoding="async" fetchpriority="low" aria-hidden="true"`, sizes)}</div>
+          <button class="toggle" type="button" aria-label="Abendansicht zeigen">
+            <svg class="moon" viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg>
+            <svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>
+          </button></div>` : `<div class="shot ${cls}" ${style}>${img}</div>`;
+    };
+    const note = p.note && p.note[LANG];
+    const hand = note ? `<span class="hand" role="img" aria-label="${note.text}" style="aspect-ratio: ${note.ratio}; -webkit-mask-image: url(${BASE + note.src}); mask-image: url(${BASE + note.src})"></span>` : "";
+    // the note stands above the second of the further images
+    const more = p.photos.slice(1).map((src, k) => `<div>${k === 1 ? hand : ""}${shot(k + 1, "47vw")}</div>`).join("");
+    const drawings = p.drawings || [];
+
+    main.innerHTML = `
+      <article class="${wide ? "wide" : "split"}">
+        <h1 class="big" style="--n: ${p.title.length}">${p.title}</h1>
+        ${wide ? shot(0, "95vw", "lead") : ""}
+        ${wide ? "" : `<p class="text">${p.text}</p>`}
+        <div class="facts"><p>${p.type}<br>${p.year}</p><p>${p.services.join("<br>")}</p></div>
+        ${wide ? `<p class="text">${p.text}</p>` : shot(0, `min(57vw, calc((100vh - 118px) * ${p.ratios[0]}))`, "lead")}
+      </article>
+      ${more ? `<div class="more">${more}</div>` : ""}
+      ${drawings.length ? `<div class="drawings">
+        <ul>${drawings.map((d, k) => `<li><button type="button" aria-pressed="${!k}">${d[LANG]}</button></li>`).join("")}</ul>
+        <div>${drawings.map((d, k) => picture(d.src, `class="photo drawing" style="--r:${d.ratio}" alt="${p.title}, ${d[LANG]}" loading="lazy" decoding="async"${k ? " hidden" : ""}`, "72vw")).join("")}</div>
+      </div>` : ""}
+      <a class="next big" style="--n: ${next.title.length + 3}" href="${next.slug}.html" aria-label="Nächstes Projekt: ${next.title}">${next.title} ${ARROW}</a>`;
+
+    fadeIn(main);
+
+    // images open in full screen, also with the keyboard (Tab to the image, then Enter)
+    main.querySelectorAll(".photo").forEach(img => { img.tabIndex = 0; img.setAttribute("role", "button"); });
+
+    // drawings: a click on a name shows that drawing
+    const names = [...main.querySelectorAll(".drawings button")], plans = main.querySelectorAll(".drawings img");
+    names.forEach((button, k) => button.addEventListener("click", () => {
+      names.forEach((b, n) => { b.setAttribute("aria-pressed", n === k); plans[n].hidden = n !== k; });
+    }));
+
+    // moon ↔ sun: switch between the day and the evening scene
+    main.querySelectorAll(".daynight").forEach(box => {
+      const button = box.querySelector(".toggle"), [day, evening] = box.querySelectorAll(".photo");
+      const set = on => {
+        box.classList.toggle("is-evening", on);
+        button.setAttribute("aria-label", on ? "Tagesansicht zeigen" : "Abendansicht zeigen");
+        day.toggleAttribute("aria-hidden", on);
+        evening.toggleAttribute("aria-hidden", !on);
+        day.tabIndex = on ? -1 : 0;
+        evening.tabIndex = on ? 0 : -1;
+      };
+      button.addEventListener("click", () => set(!box.classList.contains("is-evening")));
+      // in night mode the evening scene is shown from the start, and switching the mode switches the scene too
+      set(document.documentElement.classList.contains("night"));
+      addEventListener("nightchange", e => set(e.detail));
+    });
+
+    // full screen: the image that is showing (with a day/evening pair, the one currently visible), in its full size
+    const box = document.getElementById("lightbox"), big = box.querySelector("img");
+    let from; // the image it was opened from: the keyboard continues there afterwards
+    const close = () => {
+      box.classList.remove("open");
+      document.documentElement.classList.remove("lightbox-open");
+      if (from) from.focus({ preventScroll: true });
+    };
+    const open = photo => {
+      const pair = photo.closest(".daynight");
+      const shown = pair ? pair.querySelectorAll(".photo")[pair.classList.contains("is-evening") ? 1 : 0] : photo;
+      from = shown;
+      big.src = shown.getAttribute("src");
+      big.alt = shown.alt;
+      big.classList.toggle("drawing", photo.classList.contains("drawing"));
+      document.documentElement.classList.add("lightbox-open");
+      box.classList.add("open");
+      box.querySelector(".close").focus({ preventScroll: true });
+    };
+    main.addEventListener("click", e => { const photo = e.target.closest(".photo"); if (photo) open(photo); });
+    main.addEventListener("keydown", e => {
+      if ((e.key !== "Enter" && e.key !== " ") || !e.target.matches(".photo")) return;
+      e.preventDefault();
+      open(e.target);
+    });
+    // "close" is the only thing to reach while an image is open
+    box.addEventListener("keydown", e => { if (e.key === "Tab") e.preventDefault(); });
+    box.addEventListener("click", close);
+    addEventListener("keydown", e => { if (e.key === "Escape" && box.classList.contains("open")) close(); });
+  }
+</script>
+</body>
+</html>

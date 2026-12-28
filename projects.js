@@ -3,6 +3,7 @@
 //           alts: what each photo shows, in one sentence (for Google and for people who have the page read to them)
 //   photos: the images; the first one opens the project page. Landscape: large title above the full-width image.
 //           Square or portrait: title and text on the left, image on the right.
+//   share: (optional) which part of the first photo the preview of a shared link shows, 0 top … 1 bottom (tools/make-project-pages.py)
 //   ratios: width / height of each photo, so the page can reserve the space before the image has loaded
 //   evening: (optional) an evening version of each photo; the project page shows a small moon / sun to switch between them
 //   drawings: (optional) plans, sections, elevations with their names; with several, a click on a name shows that drawing
@@ -30,7 +31,7 @@ window.PROJECTS = [
     photos: ["images/longhouse/scene-01.jpg"], ratios: [0.7778]
   },
   {
-    slug: "cafe", year: 2026,
+    slug: "cafe", year: 2026, share: .85,
     de: { title: "Café", type: "Gastronomie", services: ["Konzept & Grundriss", "Innenansichten"],
           text: "Ein helles Café mit Blau als Gegenpol: helles Holz, weiße Wände und eine tiefblaue Theke, die sich in einem Bogen durch den Raum zieht. Von der ersten Skizze über den Grundriss bis zu den finalen Bildern begleitet.",
           alts: ["Tiefblaue Theke mit Gebäck, daneben ein offenes Regal aus hellem Holz", "Geschwungene blaue Theke mit Kaffeemaschine, Zitronenschale und weißen Hockern"] },

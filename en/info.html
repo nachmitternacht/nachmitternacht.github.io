@@ -36,8 +36,17 @@
 <style>
   main { padding: calc(var(--head) + 9.5vw) var(--gutter) 0; }
   .text { font-size: 3.15vw; line-height: 1.26; letter-spacing: -.025em; max-width: 19.8em; }
+  /* below the statement: what, how, and what is needed */
+  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; max-width: 1080px; margin: 6vw 0 0; padding-bottom: 48px; font-size: 16px; line-height: 1.45; }
+  .about h2 { font-size: inherit; font-weight: 400; color: var(--muted); margin: 0 0 8px; }
+  .about p { margin: 0; max-width: 21em; text-wrap: pretty; }
+  .about .ask { grid-column: 1 / -1; }
+  .about .ask a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
   @media (max-width: 1000px) { .text { font-size: 5.1vw; } }
-  @media (max-width: 720px) { main { padding-top: calc(var(--head) + 56px); } .text { font-size: 7.1vw; } }
+  @media (max-width: 720px) {
+    main { padding-top: calc(var(--head) + 56px); } .text { font-size: 7.1vw; }
+    .about { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; }
+  }
 </style>
 </head>
 <body>
@@ -51,6 +60,12 @@
 
 <main>
   <h1 class="big text">Under the name ow I visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.</h1>
+  <div class="about">
+    <section><h2>What</h2><p>Exterior and interior views, by day and in the evening. Concept and floor plan too, if wanted. For competitions, planning and marketing.</p></section>
+    <section><h2>Process</h2><p>First the point of view, as a simple draft. Then light, material and mood. Finally the finishing by hand.</p></section>
+    <section><h2>What I need</h2><p>Plans or a 3D model, with photos of the site and notes on materials. A sketch is enough to begin with.</p></section>
+    <p class="ask"><a href="contact.html">Start a project</a></p>
+  </div>
 </main>
 
 <!-- the phone menu (site.js) takes its links from here, also on pages that show no footer -->

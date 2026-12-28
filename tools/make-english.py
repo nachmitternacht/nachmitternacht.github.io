@@ -4,7 +4,7 @@
 # Never edit the files in en/ by hand, they are overwritten. Each line below is (German text, English text);
 # the script stops with a message if a German text can no longer be found, so nothing stays untranslated unnoticed.
 # (Project texts are not here: both languages are in projects.js.)
-import os, re, sys
+import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -56,6 +56,14 @@ PAGES = {
 'info.html': [
   ('Unter ow gestalte ich Architekturbilder. Jedes Bild bekommt eine Stimmung, die zum Entwurf passt, und lässt Raum für die eigene Vorstellung.',
    'Under the name ow I visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.'),
+  ('<h2>Was</h2><p>Außen- und Innenansichten, bei Tag und am Abend. Auf Wunsch auch Konzept und Grundriss. Für Wettbewerb, Planung und Vermarktung.',
+   '<h2>What</h2><p>Exterior and interior views, by day and in the evening. Concept and floor plan too, if wanted. For competitions, planning and marketing.'),
+  ('<h2>Ablauf</h2><p>Zuerst der Blickwinkel, als einfacher Entwurf. Dann Licht, Material und Stimmung. Zum Schluss die Nachbearbeitung von Hand.',
+   '<h2>Process</h2><p>First the point of view, as a simple draft. Then light, material and mood. Finally the finishing by hand.'),
+  ('<h2>Unterlagen</h2><p>Pläne oder ein 3D-Modell, dazu Fotos vom Ort und Angaben zu den Materialien. Für den Anfang reicht eine Skizze.',
+   '<h2>What I need</h2><p>Plans or a 3D model, with photos of the site and notes on materials. A sketch is enough to begin with.'),
+  ('>Projekt anfragen</a>',
+   '>Start a project</a>'),
 ],
 'contact.html': [
   ('Kontakt — ow',
@@ -217,3 +225,6 @@ for name, pairs in PAGES.items():
     s = s.replace("<!doctype html>", "<!doctype html>\n<!-- made by tools/make-english.py from the German page: do not edit here -->", 1)
     open(os.path.join(ROOT, "en", name), "w", encoding="utf-8").write(s)
     print("en/" + name)
+
+# one page per project, from project.html and en/project.html
+subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make-project-pages.py")], check=True)

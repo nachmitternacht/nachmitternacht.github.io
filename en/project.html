@@ -156,16 +156,14 @@
   <button class="close" type="button">Close</button>
 </div>
 <script src="../images/sizes.js?v=2"></script>
-<script src="../projects.js?v=8"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="../projects.js?v=9"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
-  // the language switch keeps the project
-  document.querySelectorAll(".lang a").forEach(a => { a.search = location.search; });
-
   // → as large as the title, in the weight of the letters (the font files on this site have no such arrow)
   const ARROW = `<svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9"><path d="M0 31h74M46 3l29 28-29 28"/></svg>`;
 
-  // Which project? project.html?p=<slug>
-  const slug = new URLSearchParams(location.search).get("p");
+  // Which project? Every project has its own page (longhouse.html …), made from this one by tools/make-project-pages.py;
+  // project.html?p=<slug> are the links from before and still work
+  const slug = document.documentElement.dataset.project || new URLSearchParams(location.search).get("p");
   const i = PROJECTS.findIndex(p => p.slug === slug);
   const main = document.getElementById("main");
 
@@ -175,10 +173,8 @@
     const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
     const wide = p.ratios[0] > 1.2;
     document.title = `${p.title} — ow`;
-    // every project with its own description and address for search engines
-    document.querySelector('meta[name="description"]').content = p.text;
-    const page = "https://nachmitternacht.de/" + (LANG === "en" ? "en/" : "") + "project.html?p=" + slug;
-    document.head.insertAdjacentHTML("beforeend", `<link rel="canonical" href="${page}">`);
+    // an old link moves on to the project's own page
+    if (!document.documentElement.dataset.project) location.replace(slug + ".html");
 
     // one image; with an evening version both lie on top of each other
     // (the evening one is not loaded lazily: it is invisible, so the browser would never fetch it)
@@ -211,7 +207,7 @@
         <ul>${drawings.map((d, k) => `<li><button type="button" aria-pressed="${!k}">${d[LANG]}</button></li>`).join("")}</ul>
         <div>${drawings.map((d, k) => picture(d.src, `class="photo drawing" style="--r:${d.ratio}" alt="${p.title}, ${d[LANG]}" loading="lazy" decoding="async"${k ? " hidden" : ""}`, "72vw")).join("")}</div>
       </div>` : ""}
-      <a class="next big" style="--n: ${next.title.length + 3}" href="project.html?p=${next.slug}" aria-label="Next project: ${next.title}">${next.title} ${ARROW}</a>`;
+      <a class="next big" style="--n: ${next.title.length + 3}" href="${next.slug}.html" aria-label="Next project: ${next.title}">${next.title} ${ARROW}</a>`;
 
     fadeIn(main);
 

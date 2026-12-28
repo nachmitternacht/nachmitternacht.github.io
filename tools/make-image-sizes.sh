@@ -7,7 +7,7 @@ out=images/sizes.js
 echo "// Made by tools/make-image-sizes.sh: the widths each image exists in (smaller copies are named image-800.jpg …)" > $out
 echo "window.IMAGE_WIDTHS = {" >> $out
 for f in images/*/*.jpg; do
-  case "$f" in *-800.jpg|*-1200.jpg|*-1800.jpg) continue ;; esac
+  case "$f" in *-800.jpg|*-1200.jpg|*-1800.jpg|*/share.jpg) continue ;; esac
   w=$(sips -g pixelWidth "$f" | awk '/pixelWidth/{print $2}')
   list=""
   for t in 800 1200 1800; do
