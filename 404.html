@@ -5,78 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seite nicht gefunden — ow</title>
 <meta name="robots" content="noindex">
-<!-- GitHub Pages shows this page for any address that doesn't exist, so all links start at the site root (/) -->
+<meta name="description" content="Ruhige Architekturvisualisierungen, von Hand nachbearbeitet. Projekte und Material.">
+<!-- icon in the browser tab and on phone home screens; the svg turns light in a dark browser -->
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
-<link rel="icon" href="/images/favicon-32.png?v=3" sizes="32x32" type="image/png">
-<link rel="icon" href="/images/favicon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="icon" href="/images/icon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
-<!-- the main font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
+<!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<script src="/night.js?v=9"></script>
+<link rel="stylesheet" href="/style.css?v=1">
+<script src="/night.js?v=10"></script>
+<!-- TEMPORARY until launch: password screen -->
+<script src="/gate.js?v=3"></script>
 <style>
-  :root {
-    --bg: #ffffff;
-    --fg: #151515;
-    --muted: #6b6b68;
-    --line: #e4e4e4;
-    --gutter: clamp(16px, 2.6vw, 40px);
-    --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--fg); font: 500 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; text-decoration: none; }
-  /* everything is written in lower case, as in the ow identity (what visitors type stays as typed) */
-  body { text-transform: lowercase; }
-  button { text-transform: inherit; }
-  /* small details are set lighter than titles and text */
-  p, .back { font-weight: 400; }
-
-  /* Same header as the other pages */
-  .top { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: baseline; padding: 22px var(--gutter) 14px; background: var(--bg); }
-  .logo { line-height: 0; }
-  .logo svg { display: block; height: 24px; width: auto; }
-  .nav { display: flex; gap: 15px; font-size: 14px; }
-  /* language: the current one in the text colour, the other one is the link */
-  .lang { color: var(--muted); white-space: nowrap; }
-  .lang b { font-weight: inherit; color: var(--fg); }
-
-  /* centred like the start screen */
-  main { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 80px var(--gutter); text-align: center; }
-  h1 { font-size: 40px; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; }
-  p { color: var(--muted); }
-  .back { margin-top: 10px; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-
-  .nav a, .logo, .back { display: inline-block; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
-  .nav a:hover, .logo:hover, .back:hover { transform: scale(1.02); }
-  .logo { transform-origin: left center; }
-
-  @media (max-width: 720px) {
-    .top { flex-wrap: wrap; gap: 6px; align-items: flex-end; }
-    .logo svg { height: 22px; }
-    .nav { gap: 10px; line-height: 1; }
-    h1 { font-size: 34px; }
-  }
-  @view-transition { navigation: auto; }
-  .top { view-transition-name: top; }
+  main { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; padding: var(--head) var(--gutter); }
+  h1 { position: relative; line-height: 0; }
+  h1 svg { width: 66vw; max-width: 130vh; height: auto; }
+  .hand { position: absolute; right: -8%; bottom: 107%; width: 25%; aspect-ratio: 1623 / 257; transform: rotate(-4deg); }
+  .back { position: absolute; left: var(--gutter); bottom: 26px; font-size: 14px; font-weight: 400; }
+  @media (max-width: 720px) { h1 svg { width: 82vw; } .hand { width: 42%; right: 0; } }
 </style>
 </head>
 <body>
 
 <header class="top">
-  <a class="logo" href="/"><svg viewBox="0 0 1018.53 416" role="img" aria-label="ow"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg></a>
-  <nav class="nav">
-    <a href="/#work">Arbeiten</a><a href="/#about">Studio</a><a href="/#contact">Kontakt</a><a href="/#shop">Shop</a>
-    <span class="lang"><b>de</b> / <a href="/en/" hreflang="en" lang="en" aria-label="English">en</a></span>
-  </nav>
+  <a class="sign" href="/" aria-label="ow, zur Startseite"><svg viewBox="0 0 546.53 868" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.27 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM130.07 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM112.48 868 0 468H66.53L148.91 775.33L244.75 468H304.16L399.21 775.33L482.38 468H546.53L433.27 868H368.32L273.27 560.67L178.22 868Z"/></svg></a>
+  <nav class="nav"><a href="/#projects">Projekte</a><a href="/material.html">Material</a><a href="/info.html">Info</a><a href="/contact.html">Kontakt</a></nav>
+  <div class="tools"><span class="lang"><b>de</b> / <a href="/en/" hreflang="en" lang="en" aria-label="English">en</a></span></div>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
 </header>
 
 <main>
-  <h1>Seite nicht gefunden</h1>
-  <p>Diese Seite gibt es nicht, oder sie ist umgezogen.</p>
-  <a class="back" href="/">← Zurück zum Anfang</a>
+  <h1 aria-label="404, Seite nicht gefunden"><span class="hand" role="img" aria-label="Hier war mal was" style="-webkit-mask-image: url(/images/notes/hier-war-mal-was.png); mask-image: url(/images/notes/hier-war-mal-was.png)"></span><svg viewBox="0 0 1132 416" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M265 8H190L0 262V322H200V408H265V322H322V262H265ZM200 95V262H76Z"/><g transform="translate(358)"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0Z"/></g><g transform="translate(810)"><path fill="currentColor" fill-rule="evenodd" d="M265 8H190L0 262V322H200V408H265V322H322V262H265ZM200 95V262H76Z"/></g></svg></h1>
+  <a class="back" href="/">← Zur Startseite</a>
 </main>
 
-<script src="/cursor.js?v=8"></script>
+<!-- the phone menu (site.js) takes its links from here, also on pages that show no footer -->
+<footer class="foot" hidden>
+  <nav class="social" aria-label="Soziale Medien">
+    <a class="ext" href="https://www.instagram.com/nach.mitternacht/" target="_blank" rel="noopener">Instagram</a>
+    <a class="ext" href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
+    <a class="ext" href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
+  </nav>
+  <span class="legal"><a href="/imprint.html">Impressum</a> und <a href="/privacy.html">Datenschutz</a></span>
+</footer>
+
+<script src="/site.js?v=1"></script>
+<script src="/cursor.js?v=9"></script>
+
 </body>
 </html>

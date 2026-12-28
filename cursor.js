@@ -38,7 +38,7 @@
     });
     style.textContent = `
       html, label { ${dot} }
-      a, button, select, .select, .select *, .photo { ${disc} }
+      a, button, summary, select, .select, .select *, .photo { ${disc} }
       input, textarea { cursor: text; }`;
   };
   paint();

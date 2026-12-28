@@ -1,0 +1,107 @@
+<!doctype html>
+<!-- made by tools/make-english.py from the German page: do not edit here -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — ow</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Quiet architectural visualisations, finished by hand. Projects and material.">
+<!-- icon in the browser tab and on phone home screens; the svg turns light in a dark browser -->
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="/images/icon.svg?v=1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+<!-- the same page in both languages, for search engines -->
+<link rel="alternate" hreflang="de" href="https://nachmitternacht.de/privacy.html">
+<link rel="alternate" hreflang="en" href="https://nachmitternacht.de/en/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://nachmitternacht.de/privacy.html">
+<!-- preview card when the link is shared (WhatsApp, iMessage, LinkedIn …) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ow">
+<meta property="og:title" content="Privacy — ow">
+<meta property="og:description" content="Quiet architectural visualisations, finished by hand. Projects and material.">
+<meta property="og:url" content="https://nachmitternacht.de/en/privacy.html">
+<meta property="og:image" content="https://nachmitternacht.de/images/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
+<link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css?v=1">
+<script src="../night.js?v=10"></script>
+<!-- TEMPORARY until launch: password screen -->
+<script src="../gate.js?v=3"></script>
+<style>
+  main { display: grid; grid-template-columns: 27.5% 1fr; align-content: start; padding: calc(var(--head) + 10vw) var(--gutter) 60px; font-size: 15px; }
+  h1 { font-size: 15px; font-weight: 500; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 44px var(--gutter); margin-bottom: 64px; }
+  .facts h2, .facts p { font-size: 15px; font-weight: 400; }
+  .facts h2 { color: var(--muted); margin-bottom: 6px; }
+  .facts p { font-weight: 500; overflow-wrap: anywhere; }
+  .facts a:hover, .legal-text a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  summary { display: flex; justify-content: space-between; list-style: none; padding: 9px 0; font-size: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-weight: 400; transition: transform .3s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  /* legal texts keep normal capitals */
+  .legal-text { text-transform: none; font-weight: 400; max-width: 44em; padding: 2px 40px 22px 0; display: grid; gap: .8em; }
+  .legal-text b { font-weight: 500; }
+  .owow { margin-bottom: 14px; }
+  @media (max-width: 720px) {
+    main { grid-template-columns: 1fr; gap: 26px; padding-top: calc(var(--head) + 34px); }
+    .facts { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="sign" href="index.html" aria-label="ow, to the start page"><svg viewBox="0 0 546.53 868" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.27 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM130.07 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM112.48 868 0 468H66.53L148.91 775.33L244.75 468H304.16L399.21 775.33L482.38 468H546.53L433.27 868H368.32L273.27 560.67L178.22 868Z"/></svg></a>
+  <nav class="nav"><a href="index.html#projects">Projects</a><a href="material.html">Material</a><a href="info.html">Info</a><a href="contact.html">Contact</a></nav>
+  <div class="tools"><span class="lang"><a href="../privacy.html" hreflang="de" lang="de" aria-label="Deutsch">de</a> / <b>en</b></span></div>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+  <h1>Privacy</h1>
+  <div>
+    <div class="facts">
+      <section><h2>Controller</h2><p>Oskar Werts<br><a href="imprint.html">Address in the imprint</a></p></section>
+      <section><h2>Cookies and tracking</h2><p>No cookies<br>No tracking</p></section>
+      <section><h2>Hosting</h2><p>GitHub Pages</p></section>
+      <section><h2>Fonts</h2><p>Served directly from this website</p></section>
+    </div>
+      <details><summary>Hosting in detail</summary><div class="legal-text">
+        <p>This website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When you visit it, GitHub automatically stores technical data such as your IP address, date and time, the page requested and your browser type. This is necessary to deliver the site securely and is based on Art. 6 (1) (f) GDPR.</p>
+        <p>Data may be transferred to the USA. GitHub is certified under the EU–US Data Privacy Framework. For details see GitHub's privacy statement.</p></div></details>
+      <details><summary>Contact form and email</summary><div class="legal-text">
+        <p>If you get in touch, the details you provide (name, email, project stage, message) are processed only to answer your enquiry (Art. 6 (1) (b) GDPR) and are deleted once they are no longer needed.</p>
+        <p>The contact form is delivered by Formspree (Formspree, Inc., USA), which forwards your message to my email inbox (Google Gmail). Data may therefore be transferred to the USA; this is based on the providers' standard contractual clauses and, where applicable, the EU–US Data Privacy Framework.</p></div></details>
+      <details><summary>Shop</summary><div class="legal-text">
+        <p>The shop is run on Gumroad (Gumroad, Inc., USA). No data is transferred to Gumroad until you click a shop link. From then on, Gumroad's own privacy policy applies.</p></div></details>
+      <details><summary>Cookies, fonts and night mode</summary><div class="legal-text">
+        <p>This website sets no cookies and uses no analytics or tracking tools. If you switch on night mode, this setting is stored only in your browser and is not transmitted.</p>
+        <p>The font Inter Tight is served directly from this website. No connection to external font services (such as Google Fonts) is made, and no data is passed on.</p></div></details>
+      <details><summary>Your rights</summary><div class="legal-text">
+        <p>The person named in the imprint is responsible for processing personal data on this website.</p>
+        <p>You have the right to access, rectification, erasure, restriction of processing, data portability and objection (Art. 15–21 GDPR), and to lodge a complaint with a data protection supervisory authority. Just send an email to the address in the <a href="imprint.html">imprint</a>.</p></div></details>
+  </div>
+</main>
+
+<!-- the phone menu (site.js) takes its links from here, also on pages that show no footer -->
+<footer class="foot" hidden>
+  <nav class="social" aria-label="Social media">
+    <a class="ext" href="https://www.instagram.com/nach.mitternacht/" target="_blank" rel="noopener">Instagram</a>
+    <a class="ext" href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
+    <a class="ext" href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
+  </nav>
+  <span class="legal"><a href="imprint.html">Imprint</a> and <a href="privacy.html" aria-current="page">Privacy</a></span>
+</footer>
+<div class="owow" aria-hidden="true"></div>
+
+<script src="../site.js?v=1"></script>
+<script src="../cursor.js?v=9"></script>
+
+</body>
+</html>

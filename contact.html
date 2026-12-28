@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt — ow</title>
+<meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
+<meta name="description" content="Ruhige Architekturvisualisierungen, von Hand nachbearbeitet. Projekte und Material.">
+<!-- icon in the browser tab and on phone home screens; the svg turns light in a dark browser -->
+<link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+<link rel="icon" href="/images/icon.svg?v=1" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
+<!-- the same page in both languages, for search engines -->
+<link rel="alternate" hreflang="de" href="https://nachmitternacht.de/contact.html">
+<link rel="alternate" hreflang="en" href="https://nachmitternacht.de/en/contact.html">
+<link rel="alternate" hreflang="x-default" href="https://nachmitternacht.de/contact.html">
+<!-- preview card when the link is shared (WhatsApp, iMessage, LinkedIn …) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ow">
+<meta property="og:title" content="Kontakt — ow">
+<meta property="og:description" content="Ruhige Architekturvisualisierungen, von Hand nachbearbeitet. Projekte und Material.">
+<meta property="og:url" content="https://nachmitternacht.de/contact.html">
+<meta property="og:image" content="https://nachmitternacht.de/images/share.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
+<link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=1">
+<script src="night.js?v=10"></script>
+<!-- TEMPORARY until launch: password screen -->
+<script src="gate.js?v=3"></script>
+<style>
+  main { padding: calc(var(--head) + 6.6vw) var(--gutter) 40px; display: grid; grid-template-columns: 53% 1fr; align-content: start; }
+  h1 { font-size: 5.6vw; margin: 0 0 .5em -.03em; white-space: nowrap; }
+  .lead { font-size: 16px; line-height: 1.5; }
+  form { display: grid; gap: 26px; position: relative; }
+  label, .field { display: grid; gap: 4px; font-size: 14px; font-weight: 400; color: var(--muted); }
+  input, textarea, select { font: inherit; font-size: 16px; font-weight: 500; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 6px 0 12px; border-radius: 0; outline: none; transition: border-color .2s; }
+  input:focus, textarea:focus { border-bottom-color: var(--fg); }
+  /* the message field starts as one line, like the others, and grows as you type */
+  textarea { display: block; height: auto; min-height: 0; resize: none; overflow: hidden; line-height: 1.4; }
+
+  /* Project stage: a dropdown drawn in the site's own style (the real <select> stays hidden and holds the value) */
+  .select { position: relative; color: var(--fg); }
+  .select select { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .select .current { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 6px 0 12px; font-size: 16px; font-weight: 500;
+                     border: 0; border-bottom: 1px solid var(--line); text-align: left; transition: border-color .2s; }
+  .select .current::after { content: "↓"; color: var(--muted); transition: transform .3s; }
+  .select.open .current, .select .current:focus-visible { border-bottom-color: var(--fg); }
+  .select.open .current::after { transform: rotate(180deg); }
+  .select ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 3; list-style: none; background: var(--bg);
+               opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .2s, transform .2s; }
+  .select.open ul { opacity: 1; transform: none; pointer-events: auto; }
+  .select li { padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--muted); transition: color .2s; }
+  .select li:hover, .select li.active { color: var(--fg); }
+  .select li[aria-selected="true"] { color: var(--fg); }
+  .send { justify-self: start; font-size: 16px; border-bottom: 1px solid currentColor; padding: 0 0 3px; margin-top: 8px; }
+  .privacy { font-size: 13px; font-weight: 400; color: var(--muted); margin-top: -8px; }
+  .privacy a { border-bottom: 1px solid var(--line); }
+  .note { font-size: 14px; color: var(--fg); min-height: 1.4em; margin-top: -10px; }
+  @media (max-width: 1000px) {
+    main { grid-template-columns: 1fr; padding-top: calc(var(--head) + 7vw); gap: 44px; }
+    h1 { font-size: 10.5vw; margin-bottom: .4em; }
+  }
+  @media (max-width: 720px) { main { padding-top: calc(var(--head) + 22px); } h1 { font-size: 12.6vw; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="sign" href="index.html" aria-label="ow, zur Startseite"><svg viewBox="0 0 546.53 868" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.27 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM130.07 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM112.48 868 0 468H66.53L148.91 775.33L244.75 468H304.16L399.21 775.33L482.38 468H546.53L433.27 868H368.32L273.27 560.67L178.22 868Z"/></svg></a>
+  <nav class="nav"><a href="index.html#projects">Projekte</a><a href="material.html">Material</a><a href="info.html">Info</a><a href="contact.html" aria-current="page">Kontakt</a></nav>
+  <div class="tools"><span class="lang"><b>de</b> / <a href="en/contact.html" hreflang="en" lang="en" aria-label="English">en</a></span></div>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
+</header>
+
+<main>
+  <div>
+    <h1 class="big">Worum geht es?</h1>
+    <p class="lead">Schreib kurz, was du planst.<br>Ich antworte meist innerhalb von zwei Werktagen.</p>
+  </div>
+    <!-- Messages are delivered by Formspree to the Gmail address of the account (form xwllrgdw on formspree.io) -->
+    <form id="form" action="https://formspree.io/f/xwllrgdw" method="POST">
+      <input type="hidden" name="_subject" value="Neue Anfrage über nachmitternacht.de">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <label>Name<input name="name" required autocomplete="name"></label>
+      <label>E-Mail<input name="email" type="email" required autocomplete="email"></label>
+      <div class="field" role="group" aria-label="Projektphase">Projektphase
+        <select name="stage">
+          <option>Wettbewerb</option>
+          <option>Planung</option>
+          <option>Vermarktung</option>
+          <option>Sonstiges</option>
+        </select>
+      </div>
+      <label>Nachricht<textarea name="message" rows="1" required></textarea></label>
+      <button class="send" type="submit">Senden →</button>
+      <p class="privacy">Alle Angaben nur zur Beantwortung, siehe <a href="privacy.html">Datenschutz</a>.</p>
+      <p class="note" id="note" role="status"></p>
+    </form>
+</main>
+
+<!-- the phone menu (site.js) takes its links from here, also on pages that show no footer -->
+<footer class="foot">
+  <nav class="social" aria-label="Soziale Medien">
+    <a class="ext" href="https://www.instagram.com/nach.mitternacht/" target="_blank" rel="noopener">Instagram</a>
+    <a class="ext" href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
+    <a class="ext" href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
+  </nav>
+  <span class="legal"><a href="imprint.html">Impressum</a> und <a href="privacy.html">Datenschutz</a></span>
+</footer>
+
+<script src="site.js?v=1"></script>
+<script src="cursor.js?v=9"></script>
+<script>
+  // Contact form: sent in the background to Formspree, so the visitor stays on the page and only the note below changes
+  const form = document.getElementById("form"), note = document.getElementById("note");
+
+  // Message field: grows with the text instead of scrolling
+  const message = form.querySelector("textarea");
+  const fitMessage = () => { message.style.height = "auto"; message.style.height = message.scrollHeight + 1 + "px"; };
+  message.addEventListener("input", fitMessage);
+
+  // Project stage: the hidden <select> is shown as a button with a list in the site's style
+  const select = form.querySelector("select");
+  const box = document.createElement("div");
+  box.className = "select";
+  box.innerHTML = `<button type="button" class="current" aria-haspopup="listbox" aria-expanded="false"></button>
+    <ul role="listbox" tabindex="-1">${[...select.options].map(o => `<li role="option">${o.text}</li>`).join("")}</ul>`;
+  select.replaceWith(box);
+  box.prepend(select);
+  const current = box.querySelector(".current"), items = [...box.querySelectorAll("li")];
+  let active = 0;
+  const show = () => {
+    current.textContent = select.options[select.selectedIndex].text;
+    items.forEach((li, i) => { li.setAttribute("aria-selected", i === select.selectedIndex); li.classList.toggle("active", i === active); });
+  };
+  const open = yes => { box.classList.toggle("open", yes); current.setAttribute("aria-expanded", yes); active = select.selectedIndex; show(); };
+  const choose = i => { select.selectedIndex = i; open(false); current.focus(); };
+  current.addEventListener("click", () => open(!box.classList.contains("open")));
+  items.forEach((li, i) => li.addEventListener("click", () => choose(i)));
+  current.addEventListener("keydown", e => {
+    const isOpen = box.classList.contains("open");
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!isOpen) return open(true);
+      active = (active + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length; show();
+    } else if ((e.key === "Enter" || e.key === " ") && isOpen) { e.preventDefault(); choose(active); }
+    else if (e.key === "Escape" || e.key === "Tab") open(false);
+  });
+  document.addEventListener("click", e => { if (!box.contains(e.target)) open(false); });
+  show();
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const button = form.querySelector(".send");
+    button.disabled = true;
+    note.textContent = "Wird gesendet …";
+    try {
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      fitMessage(); show();
+      note.textContent = "Vielen Dank — die Nachricht ist unterwegs. Ich melde mich bald.";
+    } catch {
+      note.textContent = "Da ist etwas schiefgelaufen. Bitte direkt an nachmitternacht.visuals@gmail.com schreiben.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

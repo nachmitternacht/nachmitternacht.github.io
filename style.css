@@ -1,0 +1,93 @@
+/* Shared by all pages: colours, type, header, menu, footer. After a change raise ?v= in the pages, so browsers load the new version. */
+:root {
+  --bg: #ffffff;
+  --fg: #151515;
+  --muted: #6b6b68;
+  --line: #e4e4e4;
+  --faint: #c6c6c3;  /* only for large type and the owowow line: years, pattern */
+  --tile: #c9c8bd;   /* product tiles */
+  --gutter: clamp(16px, 2.7vw, 44px);
+  --head: 84px;      /* height of the header */
+  --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+/* everything is written in lower case, as in the ow identity (what visitors type stays as typed) */
+body { background: var(--bg); color: var(--fg); font: 500 15px/1.45 var(--sans); text-transform: lowercase; -webkit-font-smoothing: antialiased;
+       min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1; display: flex; flex-direction: column; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; text-transform: inherit; background: none; border: 0; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+/* large titles */
+.big { font-weight: 500; letter-spacing: -.035em; line-height: 1.04; }
+.small { font-size: 13px; font-weight: 400; color: var(--muted); }
+
+/* ---------- Header: sign (o above w) left, menu in the middle, language and night mode right ---------- */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 10; height: var(--head); padding: 20px var(--gutter) 0; background: var(--bg);
+       display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; font-size: 14px; line-height: 20px; font-weight: 400; }
+.sign { justify-self: start; display: grid; }
+.sign > * { grid-area: 1 / 1; }
+.sign svg { display: block; height: 44px; width: auto; }
+.nav { display: flex; gap: 24px; }
+.nav a { color: var(--muted); transition: color .3s; }
+.nav a:hover, .nav a[aria-current] { color: var(--fg); }
+.nav a[aria-current] { font-weight: 500; }
+.tools { justify-self: end; display: flex; gap: 16px; align-items: center; }
+/* language: the current one in the text colour, the other one is the link */
+.lang { color: var(--muted); white-space: nowrap; }
+.lang b { font-weight: 500; color: var(--fg); }
+.menu-button { display: none; justify-self: end; font-weight: 400; padding: 12px 0 12px 20px; margin: -12px 0; }
+
+/* the owowow line: the first ow in the text colour, the rest light */
+.owow { position: relative; height: 26px; overflow: hidden; flex: none; }
+.owow::before, .owow::after { content: ""; position: absolute; inset: 0; background: var(--faint);
+  -webkit-mask: url(images/ow-tile.svg) 0 0 / auto 26px repeat-x; mask: url(images/ow-tile.svg) 0 0 / auto 26px repeat-x; }
+.owow::after { right: auto; width: 66px; background: var(--fg); }
+
+/* handwritten notes: transparent pictures (made by tools/make-note.py), used as a stencil so they take the text colour */
+.hand { display: block; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+
+/* ↗ drawn as a small line arrow (the font has no ↗, phones would show an emoji) */
+.ext::after { content: ""; display: inline-block; width: .6em; height: .6em; margin-left: .4em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ---------- Footer ---------- */
+.foot { padding: 24px var(--gutter) 26px; font-size: 13px; font-weight: 400; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
+.foot .social { display: flex; gap: 24px; }
+.foot a { transition: color .3s; }
+.foot a:hover, .foot a[aria-current] { color: var(--fg); }
+
+/* ---------- Phone menu: fills the screen (built from the header and footer by site.js) ---------- */
+.menu { position: fixed; inset: 0; z-index: 9; background: var(--bg); display: flex; flex-direction: column; overflow: auto;
+        padding: 132px 0 14px; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+.menu-open .menu { opacity: 1; visibility: visible; transition: opacity .3s ease; }
+html.menu-open { overflow: hidden; }
+.menu .links { display: grid; justify-items: start; padding: 0 var(--gutter); font-size: 46px; font-weight: 500; letter-spacing: -.035em; line-height: 1.14; flex: 1; align-content: start; }
+.menu .foot { padding-bottom: 22px; }
+.menu .tools { font-size: 13px; }
+
+/* wide enough for the whole menu: no phone menu */
+@media (min-width: 721px) { .menu { display: none; } }
+@media (max-width: 720px) {
+  :root { --head: 76px; }
+  .top { grid-template-columns: 1fr auto; padding-top: 18px; }
+  .top .nav, .top .tools { display: none; }
+  .menu-button { display: block; }
+  .foot { display: grid; justify-content: stretch; gap: 6px; }
+  .menu .foot { grid-template-columns: 1fr auto; }
+  .menu .foot .social { grid-column: 1 / -1; }
+}
+
+/* soft cross-fade between pages (browsers without support simply switch); the header stays in place */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+.top { view-transition-name: top; }
+/* images fade in once loaded instead of appearing line by line */
+img.fade { opacity: 0; transition: opacity .8s ease; }
+img.fade.loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

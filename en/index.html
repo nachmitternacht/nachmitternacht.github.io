@@ -1,367 +1,151 @@
 <!doctype html>
 <!-- made by tools/make-english.py from the German page: do not edit here -->
-<html lang="en">
+<html lang="en" class="at-start">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ow — visualising architecture</title>
+<title>ow visualising architecture</title>
 <meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
-<meta name="description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
-<!-- icon in the browser tab and on phone home screens -->
+<meta name="description" content="Quiet architectural visualisations, finished by hand. Projects and material.">
+<!-- icon in the browser tab and on phone home screens; the svg turns light in a dark browser -->
 <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
-<link rel="icon" href="/images/favicon-32.png?v=3" sizes="32x32" type="image/png">
-<link rel="icon" href="/images/favicon-192.png?v=3" sizes="192x192" type="image/png">
+<link rel="icon" href="/images/icon.svg?v=1" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=3">
-<!-- preview card when the link is shared (WhatsApp, iMessage, LinkedIn …) -->
 <!-- the same page in both languages, for search engines -->
 <link rel="alternate" hreflang="de" href="https://nachmitternacht.de/">
 <link rel="alternate" hreflang="en" href="https://nachmitternacht.de/en/">
 <link rel="alternate" hreflang="x-default" href="https://nachmitternacht.de/">
+<!-- preview card when the link is shared (WhatsApp, iMessage, LinkedIn …) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ow">
-<meta property="og:title" content="ow — visualising architecture">
-<meta property="og:description" content="ow is a small studio for architectural visualisation — happy to work with you, wherever you are.">
+<meta property="og:title" content="ow visualising architecture">
+<meta property="og:description" content="Quiet architectural visualisations, finished by hand. Projects and material.">
 <meta property="og:url" content="https://nachmitternacht.de/en/">
 <meta property="og:image" content="https://nachmitternacht.de/images/share.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<!-- the main font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
+<!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<script src="../night.js?v=9"></script>
+<link rel="stylesheet" href="../style.css?v=1">
+<script src="../night.js?v=10"></script>
 <!-- TEMPORARY until launch: password screen -->
 <script src="../gate.js?v=3"></script>
 <style>
-  :root {
-    --bg: #ffffff;
-    --fg: #151515;
-    --muted: #6b6b68;
-    --line: #e4e4e4;
-    --gutter: clamp(16px, 2.6vw, 40px);
-    --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  /* ---------- Start screen: the sign as large as the page is wide, cut off at both sides and at its feet ---------- */
+  /* --o: size of the o. On low, wide windows the height sets the limit; the letters go on (owow), so they always run off the right edge */
+  .hero { --o: min(44.5vw, 80vh); height: 100vh; height: 100svh; min-height: 460px; position: relative; overflow: hidden; }
+  .letters { position: absolute; top: calc(var(--head) + 1.4vw); left: calc(var(--o) * -.1); height: calc(var(--o) * .735); overflow: hidden; }
+  .letters svg { display: block; height: var(--o); width: auto; max-width: none; }
+  .hero h1 { position: absolute; left: calc(var(--gutter) - .05em); bottom: calc(var(--gutter) * .75); font-size: 6.6vw; }
+  .hero .down { position: absolute; right: var(--gutter); bottom: calc(var(--gutter) * .95); font-size: 14px; font-weight: 400; }
+  /* header: on the start screen the name, below it the sign and "projects" as the current page */
+  .sign > * { transition: opacity .3s; }
+  .at-start .sign svg, html:not(.at-start) .sign span { opacity: 0; }
+  .at-start .nav a { color: var(--fg); font-weight: 500; }
+
+  /* ---------- Projects: all names as one running text; the image of the name under the pointer appears below ---------- */
+  .projects { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  .names { padding: calc(var(--head) + 3vw) var(--gutter) 0; margin-left: -.04em; font-size: 8.35vw; }
+  .names .year { color: var(--faint); }
+  .names a { transition: color .3s; white-space: nowrap; }
+  .preview { flex: 1; position: relative; min-height: 230px; margin: 28px var(--gutter); }
+  .preview img { position: absolute; right: 0; bottom: 0; max-width: 100%; height: 100%; width: auto; object-fit: contain; object-position: right bottom; opacity: 0; transition: opacity .35s ease; }
+  .preview img.on { opacity: 1; }
+  @media (hover: hover) {
+    .names { transition: color .3s; }
+    .names:has(a:hover), .names:has(a:focus-visible) { color: var(--faint); }
+    .names a:hover, .names a:focus-visible { color: var(--fg); }
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  /* no CSS smooth scrolling: in-page links glide with their own, calmer easing (glideTo in the script below) */
-  body { background: var(--bg); color: var(--fg); font: 500 17px/1.4 var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; text-decoration: none; }
-  /* everything is written in lower case, as in the ow identity (what visitors type stays as typed) */
-  body { text-transform: lowercase; }
-  button { text-transform: inherit; }
-  /* small details are set lighter than titles and text */
-  .hero .based, .hero .scroll, figcaption, .index a, .small, label, .field, .note, .products .desc, .products .go, footer { font-weight: 400; }
-
-  /* Header: logo left, navigation right */
-  .top { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between; align-items: baseline; padding: 22px var(--gutter) 14px; background: var(--bg); }
-  /* logo: the short form of the ow sign, drawn right in the page so it takes the text colour (also in images/ow-short.svg; o above w: images/ow.svg) */
-  .logo { line-height: 0; }
-  .logo svg { display: block; height: 24px; width: auto; }
-  .nav { display: flex; gap: 15px; font-size: 14px; }
-  /* language: the current one in the text colour, the other one is the link */
-  .lang { color: var(--muted); white-space: nowrap; }
-  .lang b { font-weight: inherit; color: var(--fg); }
-
-  section { scroll-margin-top: 70px; }
-  main > section:not(.hero) { padding-left: var(--gutter); padding-right: var(--gutter); }
-  .label { font-size: 15px; margin-bottom: 1.4em; }
-  .lead { max-width: 30rem; font-size: 21px; line-height: 1.3; }
-  .lead p + p { margin-top: .8em; }
-  .small { font-size: 15px; color: var(--muted); }
-  .block { padding-top: 22vh; }
-  /* About, Contact and Shop each fill exactly one screen: jumping there from the menu shows only that section */
-  .block.screen { min-height: 100vh; min-height: 100svh; padding: 80px var(--gutter) 40px; display: flex; flex-direction: column; justify-content: center; scroll-margin-top: 0; }
-  .block.screen > * { width: 100%; }
-
-  /* ---------- Start screen: title block centered, short note and scroll hint in the corners ---------- */
-  /* svh = the screen height with the phone's browser bars showing, so the corner texts are visible on first load */
-  /* --bars: the height of the phone's browser bars (0 on desktop). The start screen is as tall as the screen with the bars
-     tucked away, so the first project never peeks in; its content sits within the part visible with the bars showing */
-  .hero { --bars: calc(100lvh - 100svh); position: relative; height: 100vh; height: 100lvh; min-height: 520px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 60px var(--gutter) calc(60px + var(--bars, 0px)); }
-  .hero-text { display: grid; justify-items: center; gap: 18px; text-align: center; }
-  /* narrow column: the text grows downwards rather than sideways; the title is sized to this width (fitTitle) */
-  .intro { width: min(26em, 100%); font-size: 17px; line-height: 1.6; margin: 4px 0 0; text-align: justify; text-align-last: center; hyphens: manual; }
-  .hero .scroll { position: absolute; right: var(--gutter); bottom: calc(28px + var(--bars, 0px)); font-size: 14px; }
-  .title { position: relative; font-size: 40px; font-weight: 500; letter-spacing: -.01em; line-height: 1.15; white-space: nowrap; z-index: 2; }
-  .based { font-size: 14px; }
-  .hero .based { position: absolute; left: var(--gutter); bottom: calc(28px + var(--bars, 0px)); max-width: calc(100% - 2 * var(--gutter) - 90px); font-size: 14px; line-height: 1.6; }
-
-
-  /* ---------- Work: staggered gallery ---------- */
-  .works { display: grid; gap: 16vh; padding-top: 16vh; }
-  .work { margin: 0; width: 46%; }
-  /* right-hand images sit flush with the right margin, mirroring the left-hand ones */
-  .work:nth-child(3n+2) { justify-self: end; width: 39%; }
-  .work:nth-child(3n+2) a { display: flex; flex-direction: column; align-items: flex-end; }
-  .work:nth-child(3n) { margin-left: 25%; width: 35%; }
-  /* wide (landscape) images would look small in these columns, so they get more room */
-  .work.landscape, .work.landscape:nth-child(3n+2) { width: 58%; }
-  .work.landscape:nth-child(3n) { margin-left: 18%; width: 58%; }
-  .work a { display: block; }
-  .ph { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
-  /* real photos: the frame takes the photo's own proportions, so nothing is cropped */
-  /* ...and is never taller than the screen minus generous white space above and below, so it can be seen in one piece */
-  /* the frame is sized from the photo's ratio (--r) before the image loads, so nothing jumps while scrolling */
-  .ph.natural { aspect-ratio: var(--r); width: min(100%, calc((100vh - 300px) * var(--r))); }
-  .ph .img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1), opacity .8s ease; will-change: transform; }
-  /* while the page is scrolling, hover effects pause so nothing animates under the moving pointer */
-  .is-scrolling main { pointer-events: none; }
-  .work a:hover .img, .work a:focus-visible .img { transform: scale(1.03); }
-  .ph.tall { aspect-ratio: 4 / 5; }
-  .ph.wide { aspect-ratio: 16 / 9; }
-  .ph span { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: rgba(255,255,255,.75); letter-spacing: .04em; }
-  figcaption { font-size: 14px; margin-top: 8px; }
-  figcaption em { font-style: normal; color: var(--muted); }
-
-  /* ---------- Index: project list with hover preview ---------- */
-  .index { list-style: none; }
-  .index a { display: grid; grid-template-columns: 3rem 1fr auto; gap: var(--gutter); padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
-  .index li:last-child a { border-bottom: 1px solid var(--line); }
-  .index a b { font-weight: inherit; color: var(--fg); }
-  .peek { position: fixed; z-index: 5; width: 220px; height: 165px; pointer-events: none; opacity: 0; transition: opacity .15s; }
-
-
-  /* ---------- Contact ---------- */
-  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); }
-  form { display: grid; gap: 18px; max-width: 34rem; }
-  label, .field { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
-  input, textarea, select { font: inherit; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 6px 0; border-radius: 0; outline: none; transition: border-color .2s; }
-  input:focus, textarea:focus, select:focus { border-bottom-color: var(--fg); }
-  /* the message field starts as one line on the fine line, like the others, and grows as you type */
-  textarea { display: block; height: auto; min-height: 0; resize: none; overflow: hidden; line-height: 1.4; }
-
-  /* Project stage: a dropdown drawn in the site's own style (the real <select> stays hidden and holds the value) */
-  .select { position: relative; color: var(--fg); }
-  .select select { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-  .select .current { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 6px 0;
-                     border: 0; border-bottom: 1px solid var(--line); text-align: left; transition: border-color .2s; }
-  .select .current::after { content: "↓"; color: var(--muted); transition: transform .3s; }
-  .select.open .current, .select .current:focus-visible { border-bottom-color: var(--fg); }
-  .select.open .current::after { transform: rotate(180deg); }
-  .select ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 3; list-style: none; background: var(--bg);
-               opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .2s, transform .2s; }
-  .select.open ul { opacity: 1; transform: none; pointer-events: auto; }
-  .select li { padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--muted); transition: color .2s; }
-  .select li:hover, .select li.active { color: var(--fg); }
-  .select li[aria-selected="true"] { color: var(--fg); }
-  /* the clickable text of the dropdown is not a "Send"-style button: no underline, no zoom */
-  form .select button.current, form .select button.current:hover { transform: none; }
-
-  button { justify-self: start; font: inherit; background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0 0 2px; color: var(--fg); }
-  .note { font-size: 14px; color: var(--muted); min-height: 1.4em; }
-  .privacy { font-size: 13px; color: var(--muted); margin-top: -8px; }
-  .privacy a { border-bottom: 1px solid var(--line); }
-
-  /* ---------- Shop ---------- */
-  .products { list-style: none; }
-  /* fixed columns so name, description and price line up from row to row */
-  .products a { display: grid; grid-template-columns: 1fr 1fr 12rem; gap: var(--gutter); align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
-  .products li:last-child a { border-bottom: 1px solid var(--line); }
-  .products a:hover .go { transform: translateX(6px) scale(1.02); }
-  .products .name { font-size: 21px; }
-  .products .desc { font-size: 15px; color: var(--muted); }
-  .products .go { font-size: 15px; transition: transform .2s; white-space: nowrap; text-align: right; }
-  /* ↗ drawn as a small line arrow, as tall as the capitals (the font has no ↗, phones would show an emoji) */
-  .ext::after, footer .social a::after {
-    content: ""; display: inline-block; width: .65em; height: .65em; margin-left: .3em; background: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat;
-            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat; }
-
-  /* Hover on clickable text: a slight zoom, like the images — no colour change */
-  .nav a, .logo, .scroll, footer a, .ext, button { display: inline-block; }
-  .nav a, .logo, .scroll, footer a, .ext, button, figcaption, .index a > *, .products a > * {
-    transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
-  .nav a:hover, .logo:hover, .scroll:hover, footer a:hover, .ext:hover, button:hover,
-  .work a:hover figcaption, .index a:hover > *, .products a:hover > * {
-    transform: scale(1.02); }
-  .logo, figcaption, .index a > *, .products .name, .products .desc { transform-origin: left center; }
-  .scroll, footer a, .products .go { transform-origin: right center; }
-
-  footer { margin-top: 0; padding: 20px var(--gutter) 28px; font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-  /* social links: their own line above copyright and imprint, with the same ↗ as "Checkout via Gumroad" */
-  footer .social { flex-basis: 100%; display: flex; gap: 22px; }
-  footer .social a { transform-origin: left center; }
-
+  @media (max-width: 1000px) {
+    .hero { --o: min(46vw, 60vh); }
+    .hero h1 { font-size: 11.4vw; max-width: 80vw; }
+    .names { font-size: 12.7vw; }
+  }
   @media (max-width: 720px) {
-    .nav { gap: 10px; }
-    .top { align-items: flex-end; flex-wrap: wrap; gap: 6px; }
-    .logo svg { height: 22px; }
-    .nav { line-height: 1; }
-    /* phones: the images keep the full width, only kept short enough to fit under the header */
-    .ph.natural { width: min(100%, calc((100svh - 160px) * var(--r))); }
-    /* centred rather than justified: in such a narrow column justified lines get wide gaps */
-    .hero .intro { width: min(20rem, 78vw); font-size: 15px; text-align: center; }
-    .hero .based { font-size: 13px; }
-    .hero .scroll { font-size: 13px; }
-    .works { gap: 10vh; padding-top: 10vh; }
-    .work, .work:nth-child(3n), .work.landscape, .work.landscape:nth-child(n) { width: 100%; margin-left: 0; }
-    .work:nth-child(3n+2) { width: 80%; }
-    .contact { grid-template-columns: 1fr; }
-    .index a { grid-template-columns: 2rem 1fr; }
-    .index a span:last-child { display: none; }
-    .products a { grid-template-columns: 1fr auto; }
-    .products .desc { grid-column: 1; grid-row: 2; }
-    .peek { display: none; }
+    .hero { --o: 52vw; }
+    .hero h1 { font-size: 14.6vw; bottom: 22px; max-width: 5.6em; }
+    .hero .down { bottom: 30px; } .hero .down span { display: none; }
+    .names { padding-top: calc(var(--head) + 24px); }
   }
-
-  /* soft cross-fade between pages (browsers without support simply switch); the header stays in place */
-  @view-transition { navigation: auto; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
-  .top { view-transition-name: top; }
-  /* images fade in once loaded instead of appearing line by line */
-  img.fade { opacity: 0; transition: opacity .8s ease; }
-  img.fade.loaded { opacity: 1; }
+  /* no pointer that could hover: no preview, the names stand alone */
+  @media (hover: none) { .preview img { display: none; } }
 </style>
 </head>
 <body>
 
 <header class="top">
-  <a class="logo" href="#"><svg viewBox="0 0 1018.53 416" role="img" aria-label="ow"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></svg></a>
-  <nav class="nav">
-    <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#shop">Shop</a>
-    <span class="lang"><a href="../" hreflang="de" lang="de" aria-label="Deutsch">de</a> / <b>en</b></span>
-  </nav>
+  <a class="sign" href="index.html" aria-label="ow, to the start page"><span>Oskar Werts</span><svg viewBox="0 0 546.53 868" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M65.27 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM130.07 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM112.48 868 0 468H66.53L148.91 775.33L244.75 468H304.16L399.21 775.33L482.38 468H546.53L433.27 868H368.32L273.27 560.67L178.22 868Z"/></svg></a>
+  <nav class="nav"><a href="#projects">Projects</a><a href="material.html">Material</a><a href="info.html">Info</a><a href="contact.html">Contact</a></nav>
+  <div class="tools"><span class="lang"><a href="../" hreflang="de" lang="de" aria-label="Deutsch">de</a> / <b>en</b></span></div>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
 <main>
-  <!-- Start screen: title block centered, short note bottom left, scroll hint bottom right -->
-  <section class="hero">
-    <div class="hero-text">
-      <h1 class="title">Visualising architecture</h1>
-      <p class="intro">A small studio for architectural visualisation, working closely with architects, designers and planners. Light, material and weather are layered with care, until each image feels quiet, considered and&nbsp;atmospheric.</p>
-    </div>
-    <p class="based">Happy to work with you, wherever you are.</p>
-    <a class="scroll" href="#work">( Scroll )</a>
+  <section class="hero" id="start">
+    <div class="letters" aria-hidden="true"><svg viewBox="0 0 3223.59 416"><defs><path id="ow" fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></defs><use href="#ow"/><use href="#ow" x="1074.53"/><use href="#ow" x="2149.06"/></svg></div>
+    <h1 class="big">Visualising architecture</h1>
+    <a class="down" href="#projects" aria-label="To the projects"><span>Projects </span>↓</a>
   </section>
 
-  <section id="work" class="works" aria-label="Selected work"></section>
-
-  <section id="index-section" class="block" aria-label="Project index">
-    <p class="label">Index</p>
-    <ul class="index" id="index"></ul>
-  </section>
-
-  <section id="about" class="block screen about">
-    <p class="label">About</p>
-    <div class="lead">
-      <p>ow is a small studio for architectural visualisation. The two letters stand for Oskar Werts.</p>
-      <p>Every project gets the time and attention it needs, until every detail is right.</p>
-      <p>A visualisation here is more than a quick render. It starts with understanding the project, then slowly building a visual language, layer by layer, that tells the design exactly as it was meant.</p>
-    </div>
-  </section>
-
-  <section id="contact" class="block screen">
-    <p class="label">Contact</p>
-    <div class="contact">
-      <div class="lead">
-        <p>Tell me about your project — stage, deadline, number of views. I usually reply within two working days.</p>
-        <p class="small">Happy to work with you, wherever you are — in English or German.</p>
-      </div>
-      <!-- Messages are delivered by Formspree to the Gmail address of the account (form xwllrgdw on formspree.io) -->
-      <form id="form" action="https://formspree.io/f/xwllrgdw" method="POST">
-        <input type="hidden" name="_subject" value="New enquiry via nachmitternacht.de">
-        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-        <label>Name<input name="name" required autocomplete="name"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <div class="field" role="group" aria-label="Project stage">Project stage
-          <select name="stage">
-            <option>Competition</option>
-            <option>Planning</option>
-            <option>Marketing</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <label>Message<textarea name="message" rows="1" required></textarea></label>
-        <button type="submit">Send →</button>
-        <p class="privacy">Your details are only used to answer your enquiry — see <a href="imprint.html#privacy">Privacy</a>.</p>
-        <p class="note" id="note" role="status"></p>
-      </form>
-    </div>
-  </section>
-
-  <section id="shop" class="block screen">
-    <p class="label">Shop</p>
-    <div class="lead" style="margin-bottom: 2em">
-      <p>Tools from my own workflow — brushes, textures and overlays for Photoshop.</p>
-    </div>
-    <ul class="products">
-      <li><a href="https://nachmitternacht.gumroad.com/" target="_blank" rel="noopener">
-        <span class="name">Essentials Kit Vol. 01</span>
-        <span class="desc">Brushes · Textures · Overlays</span>
-        <span class="go">€9 →</span></a></li>
-      <li><a href="https://nachmitternacht.gumroad.com/" target="_blank" rel="noopener">
-        <span class="name">Free Sample</span>
-        <span class="desc">A taste of Vol. 01</span>
-        <span class="go">Pay what you want →</span></a></li>
-    </ul>
-    <p class="small" style="margin-top: 1em">Checkout via <a class="ext" href="https://nachmitternacht.gumroad.com/" target="_blank" rel="noopener">Gumroad</a></p>
+  <section class="projects" id="projects" aria-label="All projects">
+    <p class="names big" id="names"></p>
+    <div class="preview" id="preview" aria-hidden="true"></div>
   </section>
 </main>
 
-<footer>
+<!-- the phone menu (site.js) takes its links from here, also on pages that show no footer -->
+<footer class="foot">
   <nav class="social" aria-label="Social media">
-    <a href="https://www.instagram.com/nach.mitternacht/" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
-    <a href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
+    <a class="ext" href="https://www.instagram.com/nach.mitternacht/" target="_blank" rel="noopener">Instagram</a>
+    <a class="ext" href="https://www.youtube.com/@nach.mitternacht" target="_blank" rel="noopener">YouTube</a>
+    <a class="ext" href="https://www.tiktok.com/@nach.mitternacht" target="_blank" rel="noopener">TikTok</a>
   </nav>
-  <span>© 2026 ow</span>
-  <a href="imprint.html">Imprint &amp; Privacy</a>
+  <span class="legal"><a href="imprint.html">Imprint</a> and <a href="privacy.html">Privacy</a></span>
 </footer>
 
-<div class="peek" id="peek" aria-hidden="true"></div>
-
+<script src="../site.js?v=1"></script>
+<script src="../cursor.js?v=9"></script>
 <script src="../images/sizes.js?v=1"></script>
-<script src="../projects.js?v=6"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
-<script src="../cursor.js?v=8"></script>
+<script src="../projects.js?v=7"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
-  // Gallery and index are built from projects.js; each entry links to its project page
-  const grid = document.getElementById("work");
-  const index = document.getElementById("index");
-  const peek = document.getElementById("peek");
-  PROJECTS.forEach((p, i) => {
-    const n = String(i + 1).padStart(2, "0");
-    const url = `project.html?p=${p.slug}`;
-    const meta = projectMeta(p);
-    const f = document.createElement("figure");
-    f.className = p.photos && p.ratios[0] > 1.4 ? "work landscape" : "work";
-    f.innerHTML = `<a href="${url}">
-      <div class="ph ${p.photos ? "natural" : p.shape}"${p.photos ? ` style="--r:${p.ratios[0]}"` : ""}>${p.photos
-        ? picture(previewSrc(p), `class="img fade" alt="${p.title}" loading="lazy" decoding="async"`)
-        : `<div class="img" role="img" aria-label="Placeholder: ${p.title}" style="background:${paintPlaceholder(p.colors, i)}"></div><span>Image ${n}</span>`}</div>
-      <figcaption>${p.title}${meta ? ` <em>— ${meta}</em>` : ""}</figcaption></a>`;
-    grid.appendChild(f);
+  // Projects: built from projects.js, each year followed by its names
+  const names = document.getElementById("names"), preview = document.getElementById("preview");
+  const years = [...new Set(PROJECTS.map(p => p.year))].sort((a, b) => b - a);
+  names.innerHTML = years.map(year => `<span class="year">${year}</span> ` + PROJECTS.filter(p => p.year === year)
+    .map(p => `<a href="project.html?p=${p.slug}" data-p="${p.slug}">${p.title}</a>`).join(", ")).join(" ");
 
-    const li = document.createElement("li");
-    li.innerHTML = `<a href="${url}"><span>${n}</span><b>${p.title}</b><span>${meta}</span></a>`;
-    const a = li.firstElementChild;
-    // the preview keeps the project's own format, so nothing is cut off; every format covers about the same area,
-    // so a wide picture doesn't look smaller than a tall one
-    const r = p.photos ? p.ratios[0] : 4 / 3, w = Math.round(190 * Math.sqrt(r)), h = Math.round(190 / Math.sqrt(r));
-    a.onmouseenter = () => {
-      Object.assign(peek.style, { background: previewBackground(p, i), width: w + "px", height: h + "px", opacity: 1 });
+  // the image of the name under the pointer; loaded once the page is ready, so it appears without delay
+  if (matchMedia("(hover: hover)").matches) addEventListener("load", () => {
+    preview.innerHTML = PROJECTS.map(p => picture(previewSrc(p), `alt="" data-p="${p.slug}" decoding="async"`, "40vw")).join("");
+    const show = e => {
+      const a = e.target.closest("a");
+      preview.querySelectorAll("img").forEach(img => img.classList.toggle("on", !!a && img.dataset.p === a.dataset.p));
     };
-    a.onmouseleave = () => { peek.style.opacity = 0; };
-    a.onmousemove = e => { peek.style.left = e.clientX + 24 + "px"; peek.style.top = e.clientY - h / 2 + "px"; };
-    index.appendChild(li);
+    const hide = () => preview.querySelectorAll("img").forEach(img => img.classList.remove("on"));
+    names.addEventListener("mouseover", show);
+    names.addEventListener("focusin", show);
+    names.addEventListener("mouseleave", hide);
+    names.addEventListener("focusout", hide);
   });
-  fadeIn(grid);
 
-  // While scrolling: hide the index preview and pause hover effects until the page has come to rest
-  let scrollTimer;
-  addEventListener("scroll", () => {
-    peek.style.opacity = 0;
-    document.body.classList.add("is-scrolling");
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => document.body.classList.remove("is-scrolling"), 150);
-  }, { passive: true });
+  // header: name on the start screen, sign and "projects" below it
+  const projects = document.getElementById("projects"), link = document.querySelector(".top .nav a");
+  const where = () => {
+    const start = projects.getBoundingClientRect().top > innerHeight * .4;
+    document.documentElement.classList.toggle("at-start", start);
+    start ? link.removeAttribute("aria-current") : link.setAttribute("aria-current", "true");
+  };
+  where();
+  addEventListener("scroll", where, { passive: true });
+  addEventListener("resize", where);
 
-  // Menu links glide to their section: slow at both ends, longer for longer distances (the browser's own smooth scroll is abrupt over long jumps)
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  // Links within the page glide: slow at both ends (the browser's own smooth scroll is abrupt)
   let glide = 0;
   const glideTo = top => {
-    top = Math.max(0, Math.min(top, document.documentElement.scrollHeight - innerHeight));
-    const from = scrollY, dist = top - from;
-    if (calm.matches || Math.abs(dist) < 2) return scrollTo(0, top);
-    const duration = Math.min(1600, 700 + Math.abs(dist) * .12);
+    const from = scrollY, dist = top - from, duration = 900;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(dist) < 2) return scrollTo(0, top);
     const ease = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
     const start = performance.now(), id = ++glide;
     const step = now => {
@@ -374,92 +158,13 @@
   };
   // scrolling by hand stops a glide that is still running
   ["wheel", "touchstart", "keydown"].forEach(type => addEventListener(type, () => glide++, { passive: true }));
-
-  // "Work" brings the first project into the middle of the screen (below the header), uncut
-  const firstWorkTop = () => {
-    const fig = document.querySelector(".work");
-    const head = document.querySelector(".top").offsetHeight;
-    const r = fig.getBoundingClientRect();
-    const free = innerHeight - head;
-    return scrollY + r.top - head - Math.max(0, (free - r.height) / 2);
-  };
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
-    const hash = a.getAttribute("href");
-    const target = hash === "#" ? document.body : document.querySelector(hash);
-    if (!target) return;
+  document.addEventListener("click", e => {
+    const a = e.target.closest('a[href="#projects"], a.sign');
+    if (!a) return;
     e.preventDefault();
-    history.replaceState(null, "", hash === "#" ? location.pathname : hash);
-    glideTo(hash === "#work" ? firstWorkTop() : hash === "#" ? 0 : scrollY + target.getBoundingClientRect().top);
-  }));
-  // arriving from another page via index.html#work
-  if (location.hash === "#work") addEventListener("load", () => scrollTo(0, firstWorkTop()));
-
-  // Start screen: size the title so its letters span exactly the width of the text column below
-  const fitTitle = () => {
-    const title = document.querySelector(".hero .title");
-    const column = document.querySelector(".hero .intro").getBoundingClientRect().width;
-    title.style.fontSize = "100px";
-    // the box includes tracking after the last letter, which isn't visible
-    const visible = title.getBoundingClientRect().width - parseFloat(getComputedStyle(title).letterSpacing);
-    title.style.fontSize = (100 * column / visible) + "px";
-  };
-  document.fonts.ready.then(fitTitle);
-  addEventListener("resize", fitTitle);
-
-
-  // Contact form: sent in the background to Formspree, so the visitor stays on the page and only the note below changes
-  const form = document.getElementById("form"), note = document.getElementById("note");
-
-  // Message field: grows with the text instead of scrolling
-  const message = form.querySelector("textarea");
-  const fitMessage = () => { message.style.height = "auto"; message.style.height = message.scrollHeight + 1 + "px"; };
-  message.addEventListener("input", fitMessage);
-
-  // Project stage: the hidden <select> is shown as a button with a list in the site's style
-  const select = form.querySelector("select");
-  const box = document.createElement("div");
-  box.className = "select";
-  box.innerHTML = `<button type="button" class="current" aria-haspopup="listbox" aria-expanded="false"></button>
-    <ul role="listbox" tabindex="-1">${[...select.options].map(o => `<li role="option">${o.text}</li>`).join("")}</ul>`;
-  select.replaceWith(box);
-  box.prepend(select);
-  const current = box.querySelector(".current"), items = [...box.querySelectorAll("li")];
-  let active = 0;
-  const show = () => {
-    current.textContent = select.options[select.selectedIndex].text;
-    items.forEach((li, i) => { li.setAttribute("aria-selected", i === select.selectedIndex); li.classList.toggle("active", i === active); });
-  };
-  const open = yes => { box.classList.toggle("open", yes); current.setAttribute("aria-expanded", yes); active = select.selectedIndex; show(); };
-  const choose = i => { select.selectedIndex = i; open(false); current.focus(); };
-  current.addEventListener("click", () => open(!box.classList.contains("open")));
-  items.forEach((li, i) => li.addEventListener("click", () => choose(i)));
-  current.addEventListener("keydown", e => {
-    const isOpen = box.classList.contains("open");
-    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-      e.preventDefault();
-      if (!isOpen) return open(true);
-      active = (active + (e.key === "ArrowDown" ? 1 : items.length - 1)) % items.length; show();
-    } else if ((e.key === "Enter" || e.key === " ") && isOpen) { e.preventDefault(); choose(active); }
-    else if (e.key === "Escape" || e.key === "Tab") open(false);
-  });
-  document.addEventListener("click", e => { if (!box.contains(e.target)) open(false); });
-  show();
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const button = form.querySelector("button");
-    button.disabled = true;
-    note.textContent = "Sending …";
-    try {
-      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(res.status);
-      form.reset();
-      fitMessage(); show();
-      note.textContent = "Thank you — your message is on its way. I'll get back to you soon.";
-    } catch {
-      note.textContent = "Something went wrong. Please write to nachmitternacht.visuals@gmail.com instead.";
-    } finally {
-      button.disabled = false;
-    }
+    const down = !a.matches(".sign");
+    history.replaceState(null, "", down ? "#projects" : location.pathname);
+    glideTo(down ? scrollY + projects.getBoundingClientRect().top : 0);
   });
 </script>
 </body>
