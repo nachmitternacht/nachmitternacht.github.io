@@ -24,11 +24,13 @@
             background: #fff; color: #151515; font: 500 14px/1.5 "Inter Tight", "Helvetica Neue", Arial, sans-serif; text-align: center; padding: 24px; }
     .gate svg { height: 40px; width: auto; }
     .gate p { color: #6b6b68; }
-    .gate form { display: flex; gap: 14px; align-items: baseline; }
+    /* both lines sit on the same height: same line height and same space below the text */
+    .gate form { display: flex; gap: 14px; align-items: flex-end; }
+    .gate input, .gate button { display: block; height: 28px; line-height: 21px; padding: 0 0 6px; margin: 0; }
     .gate input { font: inherit; color: #151515; background: transparent; border: 0; border-bottom: 1px solid #e4e4e4;
-                  padding: 6px 0; width: 180px; outline: none; border-radius: 0; transition: border-color .2s; }
+                  width: 180px; outline: none; border-radius: 0; transition: border-color .2s; }
     .gate input:focus { border-bottom-color: #151515; }
-    .gate button { font: inherit; color: #151515; background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0 0 2px; }
+    .gate button { font: inherit; color: #151515; background: none; border: 0; border-bottom: 1px solid currentColor; }
     .gate .wrong { min-height: 1.5em; }`;
   document.head.appendChild(style);
 
