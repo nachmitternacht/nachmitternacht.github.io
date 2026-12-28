@@ -23,9 +23,9 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=6">
 <script src="lang.js?v=1"></script>
-<script src="night.js?v=10"></script>
+<script src="night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
 <script src="gate.js?v=5"></script>
 <style>
@@ -74,7 +74,8 @@
   .daynight .stack { position: relative; }
   .daynight .stack .photo + .photo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
   .daynight.is-evening .stack .photo + .photo { opacity: 1; }
-  .daynight .toggle { display: block; margin: 12px 0 0 auto; width: 16px; height: 16px; color: var(--muted); line-height: 0; transition: color .3s, transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .daynight .toggle { position: relative; display: block; margin: 12px 0 0 auto; width: 16px; height: 16px; color: var(--muted); line-height: 0; transition: color .3s, transform .4s cubic-bezier(.2, .7, .2, 1); }
+  .daynight .toggle::after { content: ""; position: absolute; inset: -11px -14px -14px; } /* larger area for a finger */
   .daynight .toggle:hover, .daynight .toggle:focus-visible { color: var(--fg); transform: scale(1.1); }
   .daynight .toggle svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
   .daynight .sun, .daynight.is-evening .moon { display: none; }
@@ -153,8 +154,8 @@
   <img alt="">
   <button class="close" type="button">Schließen</button>
 </div>
-<script src="images/sizes.js?v=1"></script>
-<script src="projects.js?v=7"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="images/sizes.js?v=2"></script>
+<script src="projects.js?v=8"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
   // the language switch keeps the project
   document.querySelectorAll(".lang a").forEach(a => { a.search = location.search; });
@@ -173,11 +174,15 @@
     const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
     const wide = p.ratios[0] > 1.2;
     document.title = `${p.title} — ow`;
+    // every project with its own description and address for search engines
+    document.querySelector('meta[name="description"]').content = p.text;
+    const page = "https://nachmitternacht.de/" + (LANG === "en" ? "en/" : "") + "project.html?p=" + slug;
+    document.head.insertAdjacentHTML("beforeend", `<link rel="canonical" href="${page}">`);
 
     // one image; with an evening version both lie on top of each other
     // (the evening one is not loaded lazily: it is invisible, so the browser would never fetch it)
     const shot = (k, sizes, cls = "") => {
-      const alt = `${p.title}, Bild ${k + 1}`, evening = p.evening && p.evening[k], style = `style="--r:${p.ratios[k]}"`;
+      const alt = `${p.title}: ${p.alts[k]}`, evening = p.evening && p.evening[k], style = `style="--r:${p.ratios[k]}"`;
       const img = picture(p.photos[k], `class="photo fade" alt="${alt}" decoding="async"${k ? ' loading="lazy"' : ""}`, sizes);
       return evening ? `<div class="shot daynight ${cls}" ${style}>
           <div class="stack">${img}${picture(evening, `class="photo" alt="${alt}, abends" decoding="async" fetchpriority="low" aria-hidden="true"`, sizes)}</div>
@@ -198,7 +203,7 @@
         ${wide ? shot(0, "95vw", "lead") : ""}
         ${wide ? "" : `<p class="text">${p.text}</p>`}
         <div class="facts"><p>${p.type}<br>${p.year}</p><p>${p.services.join("<br>")}</p></div>
-        ${wide ? `<p class="text">${p.text}</p>` : shot(0, "57vw", "lead")}
+        ${wide ? `<p class="text">${p.text}</p>` : shot(0, `min(57vw, calc((100vh - 118px) * ${p.ratios[0]}))`, "lead")}
       </article>
       ${more ? `<div class="more">${more}</div>` : ""}
       ${drawings.length ? `<div class="drawings">
@@ -208,6 +213,9 @@
       <a class="next big" style="--n: ${next.title.length + 3}" href="project.html?p=${next.slug}" aria-label="Nächstes Projekt: ${next.title}">${next.title} ${ARROW}</a>`;
 
     fadeIn(main);
+
+    // images open in full screen, also with the keyboard (Tab to the image, then Enter)
+    main.querySelectorAll(".photo").forEach(img => { img.tabIndex = 0; img.setAttribute("role", "button"); });
 
     // drawings: a click on a name shows that drawing
     const names = [...main.querySelectorAll(".drawings button")], plans = main.querySelectorAll(".drawings img");
@@ -223,6 +231,8 @@
         button.setAttribute("aria-label", on ? "Tagesansicht zeigen" : "Abendansicht zeigen");
         day.toggleAttribute("aria-hidden", on);
         evening.toggleAttribute("aria-hidden", !on);
+        day.tabIndex = on ? -1 : 0;
+        evening.tabIndex = on ? 0 : -1;
       };
       button.addEventListener("click", () => set(!box.classList.contains("is-evening")));
       // in night mode the evening scene is shown from the start, and switching the mode switches the scene too
@@ -232,22 +242,31 @@
 
     // full screen: the image that is showing (with a day/evening pair, the one currently visible), in its full size
     const box = document.getElementById("lightbox"), big = box.querySelector("img");
+    let from; // the image it was opened from: the keyboard continues there afterwards
     const close = () => {
       box.classList.remove("open");
       document.documentElement.classList.remove("lightbox-open");
+      if (from) from.focus({ preventScroll: true });
     };
-    main.addEventListener("click", e => {
-      const photo = e.target.closest(".photo");
-      if (!photo) return;
+    const open = photo => {
       const pair = photo.closest(".daynight");
       const shown = pair ? pair.querySelectorAll(".photo")[pair.classList.contains("is-evening") ? 1 : 0] : photo;
+      from = shown;
       big.src = shown.getAttribute("src");
       big.alt = shown.alt;
       big.classList.toggle("drawing", photo.classList.contains("drawing"));
       document.documentElement.classList.add("lightbox-open");
       box.classList.add("open");
       box.querySelector(".close").focus({ preventScroll: true });
+    };
+    main.addEventListener("click", e => { const photo = e.target.closest(".photo"); if (photo) open(photo); });
+    main.addEventListener("keydown", e => {
+      if ((e.key !== "Enter" && e.key !== " ") || !e.target.matches(".photo")) return;
+      e.preventDefault();
+      open(e.target);
     });
+    // "close" is the only thing to reach while an image is open
+    box.addEventListener("keydown", e => { if (e.key === "Tab") e.preventDefault(); });
     box.addEventListener("click", close);
     addEventListener("keydown", e => { if (e.key === "Escape" && box.classList.contains("open")) close(); });
   }

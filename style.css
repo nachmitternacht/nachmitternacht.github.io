@@ -34,6 +34,10 @@ ul { list-style: none; }
 .sign svg { display: block; height: 38px; width: auto; }
 .nav { display: flex; gap: 24px; }
 .nav a { color: var(--muted); transition: color .3s; }
+.nav a, .lang a { position: relative; }
+/* the small links are larger to the finger than they look */
+.nav a::before, .lang a::before { content: ""; position: absolute; inset: -12px -11px; }
+.tools .lang a::before { inset: -14px -8px; }
 .nav a:hover, .nav a[aria-current] { color: var(--fg); }
 .nav a[aria-current] { font-weight: 500; }
 .tools { justify-self: end; display: flex; gap: 16px; align-items: center; }
@@ -59,7 +63,8 @@ ul { list-style: none; }
 /* ---------- Footer ---------- */
 .foot { padding: 24px var(--gutter) 26px; font-size: 13px; font-weight: 400; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }
 .foot .social { display: flex; gap: 24px; }
-.foot a { transition: color .3s; }
+.foot a { transition: color .3s; position: relative; }
+.foot a::before { content: ""; position: absolute; inset: -4px -8px; }
 .foot a:hover, .foot a[aria-current] { color: var(--fg); }
 
 /* ---------- Phone menu: fills the screen (built from the header and footer by site.js) ---------- */

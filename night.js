@@ -21,8 +21,9 @@
     html.night-fade *, html.night-fade *::before, html.night-fade *::after { transition: none !important; }
     /* the evening scene of the Corner Café fades in the same rhythm */
     html.night-fade .daynight .stack .photo + .photo { transition: opacity .7s cubic-bezier(.6, 0, .4, 1) !important; }
-    .night-toggle { display: inline-flex; align-items: center; width: 14px; height: 14px; padding: 0; border: 0; background: none;
+    .night-toggle { position: relative; display: inline-flex; align-items: center; width: 14px; height: 14px; padding: 0; border: 0; background: none;
                     color: var(--fg); align-self: center; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+    .night-toggle::after { content: ""; position: absolute; inset: -15px -18px -15px -8px; } /* larger area for a finger */
     .night-toggle:hover { transform: scale(1.12); }
     .night-toggle svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; }
     .night-toggle .sun, html.night .night-toggle .moon { display: none; }

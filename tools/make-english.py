@@ -110,8 +110,6 @@ PAGES = {
    '"Show the day scene" : "Show the evening scene"'),
   ('aria-label="Abendansicht zeigen"',
    'aria-label="Show the evening scene"'),
-  ('${p.title}, Bild ${k + 1}`',
-   '${p.title}, image ${k + 1}`'),
   ('${alt}, abends"',
    '${alt}, evening"'),
 ],
