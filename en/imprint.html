@@ -50,6 +50,12 @@
   .legal-text { text-transform: none; font-weight: 400; max-width: 44em; padding: 2px 40px 22px 0; display: grid; gap: .8em; }
   .legal-text b { font-weight: 500; }
   .owow { margin-bottom: 14px; }
+  /* computers: in low windows the distances shrink with the height, so that the line at the bottom is visible without scrolling */
+  @media (min-width: 1001px) {
+    main { padding-top: calc(var(--head) + min(10vw, max(40px, 28vh - 130px))); padding-bottom: clamp(16px, 19vh - 111px, 60px); }
+    .facts { row-gap: clamp(24px, 8.5vh - 32px, 44px); margin-bottom: clamp(30px, 14.5vh - 66px, 64px); }
+    summary { padding: clamp(6px, 1.3vh - 2.7px, 9px) 0; }
+  }
   @media (max-width: 720px) {
     main { grid-template-columns: 1fr; gap: 26px; padding-top: calc(var(--head) + 34px); }
     .facts { grid-template-columns: 1fr; gap: 24px; margin-bottom: 40px; }

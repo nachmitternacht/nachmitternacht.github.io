@@ -43,6 +43,11 @@
   .about p { margin: 0; max-width: 21em; text-wrap: pretty; }
   .about .ask { grid-column: 1 / -1; }
   .about .ask a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  /* computers: in low windows the distances shrink with the height, so that the line at the bottom is visible without scrolling */
+  @media (min-width: 1001px) {
+    main { padding-top: calc(var(--head) + min(9.5vw, max(48px, 45vh - 235px))); }
+    .about { margin-top: min(6vw, max(44px, 20vh - 90px)); padding-bottom: clamp(20px, 12vh - 60px, 48px); }
+  }
   @media (max-width: 1000px) { .text { font-size: 5.1vw; } }
   @media (max-width: 720px) {
     main { padding-top: calc(var(--head) + 56px); } .text { font-size: 7.1vw; }

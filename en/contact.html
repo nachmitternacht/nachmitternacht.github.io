@@ -36,8 +36,9 @@
 <style>
   main { padding: 0 var(--gutter) 40px; display: grid; grid-template-columns: 53% 1fr; align-content: start; }
   /* the title runs over both columns; the form starts below it, level with the text on the left */
-  .title { margin-bottom: 3.4vw; }
-  form { margin-top: calc(8.35vw * 1.04 + 3.4vw); }
+  main { --under: min(3.4vw, max(16px, 14vh - 67px)); }
+  .title { margin-bottom: var(--under); }
+  form { margin-top: calc(8.35vw * 1.04 + var(--under)); }
   .lead { font-size: 16px; line-height: 1.5; }
   form { display: grid; gap: 26px; position: relative; }
   label, .field { display: grid; gap: 4px; font-size: 14px; font-weight: 400; color: var(--muted); }
@@ -72,6 +73,13 @@
     .sent .ask { opacity: 0; visibility: hidden; }
     .sent .thanks { opacity: 1; visibility: visible; transition: opacity .6s ease .35s; }
     .sent .note { opacity: 0; }
+  }
+  /* computers: in low windows the distances shrink with the height, so that the line at the bottom is visible without scrolling */
+  @media (min-width: 1001px) {
+    main { padding-bottom: clamp(0px, 18vh - 122px, 40px); }
+    form { gap: clamp(11px, 6.5vh - 32px, 26px); }
+    input, textarea, .select .current { padding: clamp(3px, 1.4vh - 6.5px, 6px) 0 clamp(7px, 2.2vh - 8px, 12px); }
+    .note:empty { position: absolute; }
   }
   @media (max-width: 1000px) {
     main { grid-template-columns: 1fr; gap: 44px; }

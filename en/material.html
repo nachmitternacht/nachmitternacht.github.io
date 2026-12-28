@@ -37,13 +37,14 @@
   main { padding: 0 var(--gutter); }
   /* the ow of the sign, as high as the small letters of the title */
   h1 svg { height: .555em; width: auto; vertical-align: -.008em; margin: 0 -.035em 0 .03em; } /* closer to the plus: the slanted w leaves room there */
-  .shop { display: grid; grid-template-columns: 24.5vw 24.5vw 1fr; column-gap: 1.4vw; margin-top: 2.6vw; }
+  /* --w: width of a tile; in low windows smaller, so that the line at the bottom is visible without scrolling */
+  .shop { --w: min(24.5vw, max(200px, (100vh - 195px - 14.3vw) / 1.2)); display: grid; grid-template-columns: var(--w) var(--w) 1fr; column-gap: 1.4vw; margin-top: 2.6vw; }
   .tile { display: grid; place-items: center; aspect-ratio: 5 / 6; background: var(--tile); overflow: hidden; }
   .tile img { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
   .shop a:hover .tile img { transform: scale(1.04); }
   .label { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 14px; font-weight: 400; }
   /* as high as the tiles (their width x 6/5), so the last line stands exactly on their lower edge */
-  .about { height: calc(24.5vw * 6 / 5); padding-left: 4.6vw; display: flex; flex-direction: column; justify-content: space-between; }
+  .about { height: calc(var(--w) * 6 / 5); padding-left: 4.6vw; display: flex; flex-direction: column; justify-content: space-between; }
   .about p:first-child { font-size: clamp(17px, 1.6vw, 25px); line-height: 1.35; max-width: 21em; }
   .about .small { line-height: 1; margin-bottom: -.135em; }
   @media (max-width: 1000px) {
