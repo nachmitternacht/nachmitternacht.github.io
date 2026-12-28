@@ -35,9 +35,12 @@
 <script src="../gate.js?v=6"></script>
 <style>
   /* ---------- Start screen: the sign as large as the page is wide, cut off at both sides and at its feet ---------- */
-  /* --o: size of the o. On low, wide windows the height sets the limit; the letters go on (owow), so they always run off the right edge */
-  .hero { --o: min(44.5vw, 80vh); height: 100vh; height: 100svh; min-height: 460px; position: relative; overflow: hidden; overflow: clip; }
-  .letters { position: absolute; top: calc(var(--head) + 1.4vw); left: calc(var(--o) * -.1); height: calc(var(--o) * .735); overflow: hidden; }
+  /* --o: size of the o, always the same share of the width, so o and w are cut off in the same way on every screen.
+     --title: height of the title with its distance to the edge. On low screens only the feet of the letters are cut off higher up,
+     so that they never touch the title. Extremely flat windows: smaller letters that go on (owow) up to the right edge */
+  .hero { --h: 1vh; --o: min(44.5vw, calc(var(--h) * 105)); --title: calc(6.9vw + var(--gutter) * .75); height: calc(var(--h) * 100); min-height: 460px; position: relative; overflow: hidden; overflow: clip; }
+  .letters { position: absolute; top: calc(var(--head) + 1.4vw); left: calc(var(--o) * -.1); height: min(var(--o) * .735, max(var(--h) * 100, 460px) - var(--head) - 3.9vw - var(--title)); overflow: hidden; }
+  @supports (height: 1svh) { .hero { --h: 1svh; } }
   .letters svg { display: block; height: var(--o); width: auto; max-width: none; }
   .hero h1 { position: absolute; left: calc(var(--gutter) - .05em); bottom: calc(var(--gutter) * .75); font-size: 6.6vw; }
   .hero .down { position: absolute; right: var(--gutter); bottom: calc(var(--gutter) * .95); font-size: 14px; font-weight: 400; }
@@ -60,25 +63,23 @@
     .names a:hover, .names a:focus-visible { color: var(--fg); }
   }
   @media (max-width: 1000px) {
-    .hero { --o: min(44vw, 60vh); }
+    .hero { --title: calc(11.9vw + var(--gutter) * .75); }
     .hero h1 { font-size: 11.4vw; max-width: 80vw; }
     .names { font-size: 12.7vw; }
   }
   @media (max-width: 720px) {
-    .hero { --o: 44vw; }
+    .hero { --title: calc(30.4vw + 22px); }
     .hero h1 { font-size: 14.6vw; bottom: 22px; max-width: 5.6em; }
     .hero .down { bottom: 30px; } .hero .down span { display: none; }
     .names { padding-top: calc(var(--head) + 24px); }
   }
-  /* upright phones and tablets: the w stands a little closer to the o, so all of it fits and ends at the right edge */
-  @media (max-width: 1000px) and (orientation: portrait) { .w { transform: translateX(-28px); } } /* not ".letters .w": Chrome does not see that inside <use> */
-  /* phone held sideways: letters and title share the low screen without touching (--h: 1% of the visible height) */
+  /* phone held sideways: letters and title share the low screen without touching */
   @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
-    .hero { --h: 1vh; --o: calc(var(--h) * 56); min-height: 270px; }
+    .hero { --title: calc(var(--h) * 21 + 14px); min-height: 270px; }
+    .letters { height: min(var(--o) * .735, max(var(--h) * 100, 270px) - var(--head) - 2.6vw - var(--title)); }
     .hero h1 { font-size: calc(var(--h) * 20); max-width: none; hyphens: none; bottom: 14px; }
     .hero .down { bottom: 22px; }
     .names { font-size: 8.35vw; padding-top: calc(var(--head) + 10px); }
-    @supports (height: 1svh) { .hero { --h: 1svh; } }
   }
   /* phones and tablets have no pointer that could hover: instead of the preview all projects follow below the names as large images */
   .list { display: none; }
@@ -104,7 +105,7 @@
 
 <main>
   <section class="hero" id="start">
-    <div class="letters" aria-hidden="true"><svg viewBox="0 0 3223.59 416"><defs><g id="ow" fill="currentColor"><path fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0Z"/><path class="w" d="M584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></g></defs><use href="#ow"/><use href="#ow" x="1074.53"/><use href="#ow" x="2149.06"/></svg></div>
+    <div class="letters" aria-hidden="true"><svg viewBox="0 0 3223.59 416"><defs><path id="ow" fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0ZM584.48 408 472 8H538.53L620.91 315.33L716.75 8H776.16L871.21 315.33L954.38 8H1018.53L905.27 408H840.32L745.27 100.67L650.22 408Z"/></defs><use href="#ow"/><use href="#ow" x="1074.53"/><use href="#ow" x="2149.06"/></svg></div>
     <h1 class="big">Visualising architecture</h1>
     <a class="down" href="#projects" aria-label="To the projects"><span>Projects </span>↓</a>
   </section>
