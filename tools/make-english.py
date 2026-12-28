@@ -56,8 +56,8 @@ PAGES = {
 'info.html': [
   ('Unter ow gestalte ich Architekturbilder. Jedes Bild bekommt eine Stimmung, die zum Entwurf passt, und lässt Raum für die eigene Vorstellung.',
    'Under the name ow I visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.'),
-  ('<h2>Was</h2><p>Außen- und Innenansichten, bei Tag und am Abend. Für Wettbewerb, Planung und Vermarktung.',
-   '<h2>What</h2><p>Exterior and interior views, by day and in the evening. For competitions, planning and marketing.'),
+  ('<h2>Was</h2><p>Außen- und Innenansichten. Für Wettbewerb, Planung und Vermarktung.',
+   '<h2>What</h2><p>Exterior and interior views. For competitions, planning and marketing.'),
   ('<h2>Ablauf</h2><p>Zuerst der Blickwinkel, als einfacher Entwurf. Dann Licht, Material und Stimmung. Zum Schluss die Nachbearbeitung von Hand.',
    '<h2>Process</h2><p>First the point of view, as a simple draft. Then light, material and mood. Finally the finishing by hand.'),
   ('<h2>Unterlagen</h2><p>Pläne oder ein 3D-Modell, dazu Fotos vom Ort und Angaben zu den Materialien. Für den Anfang reicht eine Skizze.',
