@@ -11,10 +11,10 @@
 window.PROJECTS = [
   {
     slug: "bathing-house", year: 2026,
-    de: { title: "Badehaus", type: "Wellness", services: ["Konzept", "Außen- & Innenansichten"],
+    de: { title: "Badehaus", type: "Wellness", services: ["Außen- & Innenansichten"],
           text: "Ein Badehaus mitten in der Natur, gebaut aus einem einzigen, monolithischen Material. Warme Quellen, eine Sauna und ein Dampfbad — Räume zum Langsamwerden, die ihr Licht nur durch schmale Öffnungen zur Landschaft bekommen.",
           alts: ["Weißes Badehaus hinter Bäumen, ein Steinweg führt durch eine blühende Wiese, vorn sitzt ein Fuchs", "Duschraum aus sandfarbenem Stein, eine Frau im Badeanzug trocknet sich im Dampf ab", "Badebecken aus sandfarbenem Stein mit einem schmalen Fensterschlitz, eine Frau mit Badekappe steht am Rand"] },
-    en: { title: "Bathing House", type: "Wellness", services: ["Concept", "Exterior & interior views"],
+    en: { title: "Bathing House", type: "Wellness", services: ["Exterior & interior views"],
           text: "A bathing house set into nature, built from a single monolithic material. Warm springs, a sauna and a steam bath — rooms for slowing down, lit only through narrow openings to the landscape.",
           alts: ["White bathing house behind trees, a stone path leads through a flowering meadow, a fox sits in front", "Shower room of sand-coloured stone, a woman in a swimsuit dries herself in the steam", "Bathing pool of sand-coloured stone with a narrow window slit, a woman in a swim cap stands at the edge"] },
     photos: ["images/bathing-house/scene-01.jpg", "images/bathing-house/scene-02.jpg", "images/bathing-house/scene-03.jpg"], ratios: [1.0, 1.0, 1.0],
@@ -22,21 +22,21 @@ window.PROJECTS = [
   },
   {
     slug: "longhouse", year: 2026,
-    de: { title: "Langhaus", type: "Wohnhaus", services: ["Konzept & Grundriss", "Innenansichten"],
-          text: "Ein Zuhause für ein Paar, eng verbunden mit der Natur ringsum. Das Projekt wurde von der ersten Skizze über den Grundriss bis zu den finalen Bildern begleitet — geprägt von natürlichen Materialien, warmem Holz und weichem Tageslicht.",
+    de: { title: "Langhaus", type: "Wohnhaus", services: ["Innenansichten"],
+          text: "Ein Zuhause für ein Paar, eng verbunden mit der Natur ringsum — geprägt von natürlichen Materialien, warmem Holz und weichem Tageslicht.",
           alts: ["Helle Küche mit Kochinsel aus rotbraunem Holz, darauf eine Vase mit Zweigen, unter einer Dachschräge"] },
-    en: { title: "Longhouse", type: "Residential", services: ["Concept & floor plan", "Interior views"],
-          text: "A home for a couple, closely tied to the nature around it. The project was followed from the first sketch through the floor plan to the final images — shaped by natural materials, warm wood and soft daylight.",
+    en: { title: "Longhouse", type: "Residential", services: ["Interior views"],
+          text: "A home for a couple, closely tied to the nature around it — shaped by natural materials, warm wood and soft daylight.",
           alts: ["Bright kitchen with an island of red-brown wood and a vase of branches, under a sloping roof"] },
     photos: ["images/longhouse/scene-01.jpg"], ratios: [0.7778]
   },
   {
     slug: "cafe", year: 2026, share: .85,
-    de: { title: "Café", type: "Gastronomie", services: ["Konzept & Grundriss", "Innenansichten"],
-          text: "Ein helles Café mit Blau als Gegenpol: helles Holz, weiße Wände und eine tiefblaue Theke, die sich in einem Bogen durch den Raum zieht. Von der ersten Skizze über den Grundriss bis zu den finalen Bildern begleitet.",
+    de: { title: "Café", type: "Gastronomie", services: ["Innenansichten"],
+          text: "Ein helles Café mit Blau als Gegenpol: helles Holz, weiße Wände und eine tiefblaue Theke, die sich in einem Bogen durch den Raum zieht.",
           alts: ["Tiefblaue Theke mit Gebäck, daneben ein offenes Regal aus hellem Holz", "Geschwungene blaue Theke mit Kaffeemaschine, Zitronenschale und weißen Hockern"] },
-    en: { title: "Café", type: "Hospitality", services: ["Concept & floor plan", "Interior views"],
-          text: "A bright café with blue as its counterpoint: pale wood, white walls and a deep blue counter that curves through the room. Followed from the first sketch through the floor plan to the final images.",
+    en: { title: "Café", type: "Hospitality", services: ["Interior views"],
+          text: "A bright café with blue as its counterpoint: pale wood, white walls and a deep blue counter that curves through the room.",
           alts: ["Deep blue counter with pastries, next to it an open shelf of pale wood", "Curved blue counter with a coffee machine, a bowl of lemons and white stools"] },
     photos: ["images/cafe/scene-01.jpg", "images/cafe/scene-02.jpg"], ratios: [1.0, 1.0],
     drawings: [{ src: "images/cafe/floor-plan.jpg", ratio: 1.4935, de: "Grundriss", en: "Floor plan" }]
