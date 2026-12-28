@@ -27,7 +27,8 @@
     /* both lines sit on the same height: same line height and same space below the text */
     .gate form { display: flex; gap: 14px; align-items: flex-end; }
     .gate input, .gate button { display: block; height: 28px; line-height: 21px; padding: 0 0 6px; margin: 0; }
-    .gate input { font: inherit; color: #151515; background: transparent; border: 0; border-bottom: 1px solid #e4e4e4;
+    /* 16px: iPhones zoom into fields with smaller type and stay zoomed in */
+    .gate input { font: inherit; font-size: 16px; color: #151515; background: transparent; border: 0; border-bottom: 1px solid #e4e4e4;
                   width: 180px; outline: none; border-radius: 0; transition: border-color .2s; }
     .gate input:focus { border-bottom-color: #151515; }
     .gate button { font: inherit; color: #151515; background: none; border: 0; border-bottom: 1px solid currentColor; }
@@ -56,6 +57,7 @@
       const input = gate.querySelector("input");
       if (await sha256(input.value) === HASH) {
         try { localStorage.setItem(KEY, HASH); } catch {}
+        input.blur(); // closes the keyboard before the page appears
         gate.remove();
         root.classList.remove("locked");
       } else {

@@ -31,11 +31,11 @@
 <script src="lang.js?v=1"></script>
 <script src="night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
-<script src="gate.js?v=5"></script>
+<script src="gate.js?v=6"></script>
 <style>
   /* ---------- Start screen: the sign as large as the page is wide, cut off at both sides and at its feet ---------- */
   /* --o: size of the o. On low, wide windows the height sets the limit; the letters go on (owow), so they always run off the right edge */
-  .hero { --o: min(44.5vw, 80vh); height: 100vh; height: 100svh; min-height: 460px; position: relative; overflow: hidden; }
+  .hero { --o: min(44.5vw, 80vh); height: 100vh; height: 100svh; min-height: 460px; position: relative; overflow: hidden; overflow: clip; }
   .letters { position: absolute; top: calc(var(--head) + 1.4vw); left: calc(var(--o) * -.1); height: calc(var(--o) * .735); overflow: hidden; }
   .letters svg { display: block; height: var(--o); width: auto; max-width: none; }
   .hero h1 { position: absolute; left: calc(var(--gutter) - .05em); bottom: calc(var(--gutter) * .75); font-size: 6.6vw; }
