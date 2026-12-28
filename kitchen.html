@@ -55,10 +55,9 @@
   .split .text { max-width: 26em; }
   .split .facts { align-self: end; margin-top: 30px; }
 
-  /* further images: two side by side, the right one smaller and lower, with room for a handwritten note above it */
+  /* further images: two side by side, the right one smaller and lower */
   .more { margin-top: 7.5vw; display: grid; grid-template-columns: 47% 37%; justify-content: space-between; align-items: end; row-gap: var(--gutter); }
   .more .shot:nth-of-type(odd):last-of-type { grid-column: 1; }
-  .hand { width: min(100%, 300px); margin: 0 0 clamp(20px, 3vw, 48px); transform: rotate(-3deg); }
 
   /* drawings: names left, drawing right. The white of the drawing disappears into the page, at night it is turned round */
   .drawings { margin-top: 9vw; display: grid; grid-template-columns: 1fr 72%; column-gap: var(--gutter); align-items: start; }
@@ -110,7 +109,6 @@
     .wide .text, .split .text { font-size: 16px; margin-top: 18px; }
     .daynight ~ .text { margin-top: 18px !important; }
     .more { margin-top: 64px; row-gap: 16px; }
-    .hand { width: 62%; margin: 22px 0 34px 18px; }
     .drawings { margin-top: 64px; row-gap: 22px; }
     .next { font-size: min(14.5vw, calc(170vw / var(--n))); margin: 96px 0 56px -.04em; }
   }
@@ -124,7 +122,6 @@
     .wide { grid-template-columns: 1fr 1fr; }
     .wide h1 { font-size: min(9vw, calc(140vw / var(--n))); }
     .more { grid-template-columns: 47% 37%; margin-top: 48px; }
-    .hand { width: min(100%, 260px); margin: 0 0 20px; }
     .drawings { grid-template-columns: 1fr 72%; margin-top: 56px; }
     .next { font-size: min(9.4vw, calc(170vw / var(--n))); margin: 56px 0 32px -.04em; }
   }
@@ -160,7 +157,7 @@
   <button class="close" type="button">Schließen</button>
 </div>
 <script src="images/sizes.js?v=2"></script>
-<script src="projects.js?v=10"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="projects.js?v=11"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
   // → as large as the title, in the weight of the letters (the font files on this site have no such arrow)
   const ARROW = `<svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9"><path d="M0 31h74M46 3l29 28-29 28"/></svg>`;
@@ -192,10 +189,7 @@
             <svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>
           </button></div>` : `<div class="shot ${cls}" ${style}>${img}</div>`;
     };
-    const note = p.note && p.note[LANG];
-    const hand = note ? `<span class="hand" role="img" aria-label="${note.text}" style="aspect-ratio: ${note.ratio}; -webkit-mask-image: url(${BASE + note.src}); mask-image: url(${BASE + note.src})"></span>` : "";
-    // the note stands above the second of the further images
-    const more = p.photos.slice(1).map((src, k) => `<div>${k === 1 ? hand : ""}${shot(k + 1, "47vw")}</div>`).join("");
+    const more = p.photos.slice(1).map((src, k) => `<div>${shot(k + 1, "47vw")}</div>`).join("");
     const drawings = p.drawings || [];
 
     main.innerHTML = `

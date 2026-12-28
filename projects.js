@@ -7,7 +7,6 @@
 //   ratios: width / height of each photo, so the page can reserve the space before the image has loaded
 //   evening: (optional) an evening version of each photo; the project page shows a small moon / sun to switch between them
 //   drawings: (optional) plans, sections, elevations with their names; with several, a click on a name shows that drawing
-//   note: (optional) a handwritten note beside the images, made with tools/make-note.py
 window.PROJECTS = [
   {
     slug: "bathing-house", year: 2026,
@@ -17,8 +16,7 @@ window.PROJECTS = [
     en: { title: "Bathing House", type: "Wellness", services: ["Exterior & interior views"],
           text: "A bathing house set into nature, built from a single monolithic material. Warm springs, a sauna and a steam bath — rooms for slowing down, lit only through narrow openings to the landscape.",
           alts: ["White bathing house behind trees, a stone path leads through a flowering meadow, a fox sits in front", "Shower room of sand-coloured stone, a woman in a swimsuit dries herself in the steam", "Bathing pool of sand-coloured stone with a narrow window slit, a woman in a swim cap stands at the edge"] },
-    photos: ["images/bathing-house/scene-01.jpg", "images/bathing-house/scene-02.jpg", "images/bathing-house/scene-03.jpg"], ratios: [1.0, 1.0, 1.0],
-    note: { de: { src: "images/notes/ruhig-warmes-licht.png", ratio: 3.93, text: "ruhig, warmes licht" }, en: { src: "images/notes/calm-warm-light.png", ratio: 2.38, text: "calm, warm light" } }
+    photos: ["images/bathing-house/scene-01.jpg", "images/bathing-house/scene-02.jpg", "images/bathing-house/scene-03.jpg"], ratios: [1.0, 1.0, 1.0]
   },
   {
     slug: "longhouse", year: 2026,
