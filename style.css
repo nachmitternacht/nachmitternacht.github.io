@@ -51,7 +51,7 @@ ul { list-style: none; }
 /* the owowow line: the first ow in the text colour, the rest light */
 .owow { position: relative; height: 26px; overflow: hidden; flex: none; }
 .owow::before, .owow::after { content: ""; position: absolute; inset: 0; background: var(--faint);
-  -webkit-mask: url(images/ow-tile.svg) 0 0 / auto 26px repeat-x; mask: url(images/ow-tile.svg) 0 0 / auto 26px repeat-x; }
+  -webkit-mask: url(images/ow-tile.svg?v=2) 0 0 / auto 26px repeat-x; mask: url(images/ow-tile.svg?v=2) 0 0 / auto 26px repeat-x; }
 .owow::after { right: auto; width: 66px; background: var(--fg); }
 
 /* handwritten notes: transparent pictures (made by tools/make-note.py), used as a stencil so they take the text colour */
