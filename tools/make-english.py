@@ -55,8 +55,8 @@ PAGES = {
    'Checkout via Gumroad'),
 ],
 'info.html': [
-  ('Unter <i>ow</i> gestalte ich Architekturbilder. Jedes Bild bekommt eine Stimmung, die zum Entwurf passt, und lässt Raum für die eigene Vorstellung.',
-   'Under the name <i>ow</i> <span class="cap">I</span> visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.'),
+  ('Unter ow gestalte ich Architekturbilder. Jedes Bild bekommt eine Stimmung, die zum Entwurf passt, und lässt Raum für die eigene Vorstellung.',
+   'Under the name ow <span class="cap">I</span> visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.'),
   ('<h2>Was</h2><p>Außen- und Innenansichten für dein Projekt, ob Wettbewerb, Planung oder Vermarktung.',
    '<h2>What</h2><p>Exterior and interior views for your project, be it a competition, planning or marketing.'),
   ('<h2>Ablauf</h2><p>Ich arbeite mit 3D-Modellen, auf Wunsch auch rein in 2D. Aus Perspektive und Komposition im Renderprogramm wird in Photoshop Schicht für Schicht das fertige Bild.',
