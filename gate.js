@@ -12,8 +12,8 @@
   // hide the page straight away so nothing flashes before the screen appears
   const root = document.documentElement;
   const [intro, word, enter, wrong] = root.lang === "en"
-    ? ["This website is still being set up.", "Password", "Enter →", "Wrong password."]
-    : ["Diese Website wird noch eingerichtet.", "Passwort", "Weiter →", "Falsches Passwort."];
+    ? ["This website is still being set up.", "Password", "Enter", "Wrong password."]
+    : ["Diese Website wird noch eingerichtet.", "Passwort", "Weiter", "Falsches Passwort."];
   root.classList.add("locked");
   const style = document.createElement("style");
   style.textContent = `
@@ -48,7 +48,7 @@
       <p>${intro}</p>
       <form>
         <input type="password" placeholder="${word}" aria-label="${word}" autocomplete="current-password" autofocus>
-        <button type="submit">${enter}</button>
+        <button class="to" type="submit">${enter}</button>
       </form>
       <p class="wrong" role="status"></p>`;
     document.body.appendChild(gate);

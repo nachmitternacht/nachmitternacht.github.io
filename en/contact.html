@@ -28,11 +28,11 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../style.css?v=15">
+<link rel="stylesheet" href="../style.css?v=16">
 <script src="../lang.js?v=1"></script>
 <script src="../night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
-<script src="../gate.js?v=6"></script>
+<script src="../gate.js?v=7"></script>
 <style>
   .page { padding-bottom: 40px; }
   form { grid-column: 2; }
@@ -48,9 +48,9 @@
   .select select { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
   .select .current { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 6px 0 12px; font-size: 16px; font-weight: 500;
                      border: 0; border-bottom: 1px solid var(--line); text-align: left; transition: border-color .2s; }
-  .select .current::after { content: "↓"; color: var(--muted); transition: transform .3s; }
+  .select .current::after { color: var(--muted); transition: transform .3s; }
   .select.open .current, .select .current:focus-visible { border-bottom-color: var(--fg); }
-  .select.open .current::after { transform: rotate(180deg); }
+  .select.open .current::after { transform: rotate(315deg); }
   .select ul { position: absolute; left: 0; right: 0; top: 100%; z-index: 3; list-style: none; background: var(--bg);
                opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .2s, transform .2s; }
   .select.open ul { opacity: 1; transform: none; pointer-events: auto; }
@@ -113,7 +113,7 @@
         </select>
       </div>
       <label>Message<textarea name="message" rows="1" required></textarea></label>
-      <button class="send" type="submit">Send →</button>
+      <button class="send to" type="submit">Send</button>
       <p class="privacy">Your details are only used to answer your enquiry — see <a href="privacy.html">Privacy</a>.</p>
       <p class="note" id="note" role="status"></p>
     </form>
@@ -145,7 +145,7 @@
   const select = form.querySelector("select");
   const box = document.createElement("div");
   box.className = "select";
-  box.innerHTML = `<button type="button" class="current" aria-haspopup="listbox" aria-expanded="false"></button>
+  box.innerHTML = `<button type="button" class="current down" aria-haspopup="listbox" aria-expanded="false"></button>
     <ul role="listbox" tabindex="-1">${[...select.options].map(o => `<li role="option">${o.text}</li>`).join("")}</ul>`;
   select.replaceWith(box);
   box.prepend(select);

@@ -34,8 +34,8 @@ ul { list-style: none; }
 .side { font-size: 16px; line-height: 1.5; }
 /* no underline, so that a plain note doesn't look like a link; a real link has an arrow, which moves a little under the pointer */
 .side a { display: inline-block; padding: 8px 12px 8px 0; margin: -8px 0; }
-.side a span { display: inline-block; transition: transform .3s; }
-.side a:hover span { transform: translateX(4px); }
+.side a::after { transition: translate .3s; }
+.side a:hover::after { translate: 4px 0; }
 @media (max-width: 1000px) { .page { grid-template-columns: 1fr; row-gap: 44px; } .statement { font-size: 5.1vw; } }
 @media (max-width: 720px) { .page { padding-top: calc(var(--head) + 24px); } .statement { font-size: 7.1vw; } }
 @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) { .page { padding-top: calc(var(--head) + 10px); row-gap: 30px; } .statement { font-size: 4vw; } }
@@ -71,10 +71,13 @@ ul { list-style: none; }
 /* handwritten notes: transparent pictures (made by tools/make-note.py), used as a stencil so they take the text colour */
 .hand { display: block; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 
-/* ↗ drawn as a small line arrow (the font has no ↗, phones would show an emoji) */
-.ext::after { content: ""; display: inline-block; width: .6em; height: .6em; margin-left: .4em; background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* all small arrows are one drawing, as tall as the capitals, only turned: ↗ .ext (other websites), → .to, ↓ .down, ← .back.
+   Not from the font: it has only some of them, so the others came out with a different tip (and phones would show an emoji for ↗) */
+:root { --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none' stroke='black' stroke-width='1.1'%3E%3Cpath d='M1.5 8.5 8.5 1.5M3 1.5h5.5V7'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ext::after, .to::after, .down::after, a.back::before { content: ""; display: inline-block; flex: none; width: .65em; height: .65em; margin-left: .3em; background: currentColor; -webkit-mask: var(--arrow); mask: var(--arrow); }
+.to::after { transform: rotate(45deg); margin: 0 .05em 0 .4em; }
+.down::after { transform: rotate(135deg); }
+a.back::before { transform: rotate(-135deg); margin: 0 .4em 0 0; }
 
 /* ---------- Footer ---------- */
 .foot { padding: 24px var(--gutter) 26px; font-size: 13px; font-weight: 400; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; }

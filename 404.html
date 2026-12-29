@@ -13,11 +13,11 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="/style.css?v=16">
 <script src="/lang.js?v=1"></script>
 <script src="/night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
-<script src="/gate.js?v=6"></script>
+<script src="/gate.js?v=7"></script>
 <style>
   main { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; padding: var(--head) var(--gutter); }
   h1 { position: relative; line-height: 0; }
@@ -39,7 +39,7 @@
 
 <main>
   <h1 aria-label="404, Seite nicht gefunden"><span class="hand" role="img" aria-label="Hier war mal was" style="-webkit-mask-image: url(/images/notes/hier-war-mal-was.png); mask-image: url(/images/notes/hier-war-mal-was.png)"></span><svg viewBox="0 0 1132 416" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M265 8H190L0 262V322H200V408H265V322H322V262H265ZM200 95V262H76Z"/><g transform="translate(358)"><path fill="currentColor" fill-rule="evenodd" d="M0 208a208 208 0 1 0 416 0a208 208 0 1 0 -416 0ZM64.8 208a143.2 143.2 0 1 0 286.4 0a143.2 143.2 0 1 0 -286.4 0Z"/></g><g transform="translate(810)"><path fill="currentColor" fill-rule="evenodd" d="M265 8H190L0 262V322H200V408H265V322H322V262H265ZM200 95V262H76Z"/></g></svg></h1>
-  <a class="back" href="/">← Zur Startseite</a>
+  <a class="back" href="/">Zur Startseite</a>
 </main>
 
 <!-- the phone menu (site.js) takes its links from here, also on pages that show no footer -->
