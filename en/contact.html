@@ -44,6 +44,11 @@
   @keyframes hint { from { opacity: 0; } }
   input, textarea, select { font: inherit; font-size: 16px; font-weight: 500; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 6px 0 12px; border-radius: 0; outline: none; transition: border-color .2s; }
   input:focus, textarea:focus, input[aria-invalid], textarea[aria-invalid] { border-bottom-color: var(--fg); }
+  /* the dark line shows where one is typing, no frame around it */
+  input:focus-visible, textarea:focus-visible, .select .current:focus-visible { outline: none; }
+  /* Safari: no button for the visitor's contacts in the field; suggestions of other browsers keep the colours of the page */
+  input::-webkit-contacts-auto-fill-button { display: none !important; visibility: hidden; pointer-events: none; position: absolute; right: 0; }
+  input:-webkit-autofill { -webkit-text-fill-color: var(--fg); box-shadow: 0 0 0 100px var(--bg) inset; }
   /* the message field starts as one line, like the others, and grows as you type */
   textarea { display: block; height: auto; min-height: 0; resize: none; overflow: hidden; line-height: 1.4; }
 
@@ -107,8 +112,8 @@
     <form id="form" action="https://formspree.io/f/xwllrgdw" method="POST">
       <input type="hidden" name="_subject" value="New enquiry via nachmitternacht.de">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <label>Name<input name="name" required autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Name<input name="name" required autocomplete="off"></label>
+      <label>Email<input name="email" type="email" required autocomplete="off"></label>
       <div class="field" role="group" aria-label="Project stage">Project stage
         <select name="stage">
           <option>Competition</option>
@@ -154,6 +159,7 @@
     <ul role="listbox" tabindex="-1">${[...select.options].map(o => `<li role="option">${o.text}</li>`).join("")}</ul>`;
   select.replaceWith(box);
   box.prepend(select);
+  select.tabIndex = -1; select.setAttribute("aria-hidden", "true"); // the button takes its place, also for the keyboard
   const current = box.querySelector(".current"), items = [...box.querySelectorAll("li")];
   let active = 0;
   const show = () => {
@@ -182,11 +188,22 @@
   // moves. Also catches what the browser would let pass: "name@firma" and mere spaces
   form.noValidate = true;
   const { name, email } = form.elements;
+  // Safari offers the visitor's whole address book as soon as a field looks like a name or an email address, even with autocomplete="off".
+  // It goes by the field's name and its label: so the names are neutral here (put back when sending) and an invisible character splits the label
+  const REAL = { "search-1": "name", "search-2": "email" };
+  [name, email].forEach((f, i) => {
+    const label = f.closest("label").firstChild, word = label.data.trim();
+    f.setAttribute("aria-label", word); // screen readers get the whole word
+    label.data = word[0] + "\u200b" + word.slice(1);
+    f.name = "search-" + (i + 1);
+  });
+  const data = () => { const all = new FormData(); for (const [key, value] of new FormData(form)) all.append(REAL[key] || key, value); return all; };
   const hint = (field, text) => {
     const label = field.closest("label");
     label.querySelector(".hint")?.remove();
     text ? field.setAttribute("aria-invalid", "true") : field.removeAttribute("aria-invalid");
-    if (text) field.insertAdjacentHTML("beforebegin", `<span class="hint">${text}</span>`);
+    if (text) field.insertAdjacentHTML("beforebegin", `<span class="hint" id="${field.name}-hint">${text}</span>`);
+    text ? field.setAttribute("aria-describedby", field.name + "-hint") : field.removeAttribute("aria-describedby");
   };
   const missing = field => !field.value.trim() ? "Please fill in"
     : field === email && !/^[^@\s,]+@([^@\s.,]+\.)+[^@\s.,]{2,}$/.test(field.value.trim()) ? "Please enter the full address" : "";
@@ -209,7 +226,7 @@
     // a very bad connection: give up after 20 seconds instead of waiting forever
     const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
     try {
-      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" }, signal: stop.signal });
+      const res = await fetch(form.action, { method: "POST", body: data(), headers: { Accept: "application/json" }, signal: stop.signal });
       if (!res.ok) {
         const { errors } = await res.json().catch(() => ({}));
         const wrongMail = Array.isArray(errors) && errors.some(x => x.field === "email");
