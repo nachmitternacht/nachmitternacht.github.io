@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sailing House — ow</title>
+<title>sailing house</title>
 <meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
 <meta name="description" content="A long, dark timber house on the edge of a quiet lake, where the boats are kept and set out from. Mist, wind-swept grass and a low sky let the building almost dissolve into the landscape.">
 <link rel="canonical" href="https://nachmitternacht.de/en/sailing-house.html">
@@ -202,7 +202,7 @@
   } else {
     const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
     const wide = p.ratios[0] > 1.2;
-    document.title = `${p.title} — ow`;
+    document.title = p.title.toLowerCase();
     // an old link moves on to the project's own page
     if (!document.documentElement.dataset.project) location.replace(slug + ".html");
 

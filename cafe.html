@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Café — ow</title>
+<title>café</title>
 <meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
 <meta name="description" content="Ein helles Café mit Blau als Gegenpol: helles Holz, weiße Wände und eine tiefblaue Theke, die sich in einem Bogen durch den Raum zieht.">
 <link rel="canonical" href="https://nachmitternacht.de/cafe.html">
@@ -202,7 +202,7 @@
   } else {
     const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
     const wide = p.ratios[0] > 1.2;
-    document.title = `${p.title} — ow`;
+    document.title = p.title.toLowerCase();
     // an old link moves on to the project's own page
     if (!document.documentElement.dataset.project) location.replace(slug + ".html");
 

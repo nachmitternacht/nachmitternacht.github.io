@@ -51,7 +51,7 @@ for p in projects:
         title, text = html.escape(t["title"] + " — ow"), html.escape(t["text"])
         put(r"<!doctype html>\n(<!--.*?-->\n)?", f"<!doctype html>\n{MARK}\n")
         put(r'<html lang="\w+"', f'<html lang="{lang}" data-project="{slug}"')
-        put(r"<title>.*?</title>", f"<title>{title}</title>")
+        put(r"<title>.*?</title>", f"<title>{html.escape(t['title'].lower())}</title>")
         put(r'<meta name="description" content=".*?">', f'''<meta name="description" content="{text}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" hreflang="de" href="{SITE}{slug}.html">

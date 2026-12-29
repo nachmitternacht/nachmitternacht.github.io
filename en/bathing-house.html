@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bathing House — ow</title>
+<title>bathing house</title>
 <meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
 <meta name="description" content="A bathing house set into nature, built from a single monolithic material. Warm springs, a sauna and a steam bath — rooms for slowing down, lit only through narrow openings to the landscape.">
 <link rel="canonical" href="https://nachmitternacht.de/en/bathing-house.html">
@@ -202,7 +202,7 @@
   } else {
     const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
     const wide = p.ratios[0] > 1.2;
-    document.title = `${p.title} — ow`;
+    document.title = p.title.toLowerCase();
     // an old link moves on to the project's own page
     if (!document.documentElement.dataset.project) location.replace(slug + ".html");
 

@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Corner Café — ow</title>
+<title>corner café</title>
 <meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
 <meta name="description" content="A small café on a street corner in the city centre, seen twice: in the bustle of an autumn afternoon, and again in the evening, once the street has gone quiet.">
 <link rel="canonical" href="https://nachmitternacht.de/en/corner-cafe.html">
@@ -202,7 +202,7 @@
   } else {
     const p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
     const wide = p.ratios[0] > 1.2;
-    document.title = `${p.title} — ow`;
+    document.title = p.title.toLowerCase();
     // an old link moves on to the project's own page
     if (!document.documentElement.dataset.project) location.replace(slug + ".html");
 

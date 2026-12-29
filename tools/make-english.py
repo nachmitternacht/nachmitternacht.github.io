@@ -69,6 +69,8 @@ PAGES = {
    '>Start a project</a>'),
 ],
 'contact.html': [
+  ('<title>kontakt</title>',
+   '<title>contact</title>'),
   ('Kontakt — ow',
    'Contact — ow'),
   ('Worum geht es?',
@@ -107,8 +109,8 @@ PAGES = {
    '"Something went wrong. Please write to nachmitternacht.visuals@gmail.com instead."'),
 ],
 'project.html': [
-  ('<title>Projekt — ow</title>',
-   '<title>Project — ow</title>'),
+  ('<title>projekt</title>',
+   '<title>project</title>'),
   ('content="Projekt — ow"',
    'content="Project — ow"'),
   ('Projekt nicht gefunden</h1>',
@@ -133,6 +135,8 @@ PAGES = {
    '${alt}, evening"'),
 ],
 'imprint.html': [
+  ('<title>impressum</title>',
+   '<title>imprint</title>'),
   ('Impressum — ow',
    'Imprint — ow'),
   ('<h1>Impressum</h1>',
@@ -173,6 +177,8 @@ PAGES = {
    'All images, visualisations and texts on this website are © Oskar Werts (ow) and protected by German copyright law. Any use, reproduction or distribution requires prior written permission.'),
 ],
 'privacy.html': [
+  ('<title>datenschutz</title>',
+   '<title>privacy</title>'),
   ('Datenschutz — ow',
    'Privacy — ow'),
   ('<h1>Datenschutz</h1>',
