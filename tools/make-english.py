@@ -43,6 +43,8 @@ PAGES = {
    'aria-label="All projects"'),
 ],
 'material.html': [
+  ('Für deine Bilder',
+   'For your images'),
   ('<span>Gratis-Probe</span>',
    '<span>Free sample</span>'),
   ('>9 €</span>',
