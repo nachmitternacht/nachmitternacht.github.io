@@ -28,16 +28,14 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../style.css?v=13">
+<link rel="stylesheet" href="../style.css?v=14">
 <script src="../lang.js?v=1"></script>
 <script src="../night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
 <script src="../gate.js?v=6"></script>
 <style>
-  main { padding: 0 var(--gutter) 40px; display: grid; grid-template-columns: var(--split) 1fr; align-content: start; }
-  /* the title runs over both columns; the form starts below it, level with the text on the left */
-  .title { margin-bottom: var(--under); }
-  form { margin-top: calc(var(--title-h) + var(--under)); }
+  .page { padding-bottom: 40px; }
+  form { grid-column: 2; }
   form { display: grid; gap: 26px; position: relative; }
   label, .field { display: grid; gap: 4px; font-size: 14px; font-weight: 400; color: var(--muted); }
   input, textarea, select { font: inherit; font-size: 16px; font-weight: 500; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 6px 0 12px; border-radius: 0; outline: none; transition: border-color .2s; }
@@ -63,8 +61,8 @@
   .privacy { font-size: 13px; font-weight: 400; color: var(--muted); margin-top: -8px; }
   .privacy a { border-bottom: 1px solid var(--line); }
   .note { font-size: 14px; color: var(--fg); min-height: 1.4em; margin-top: -10px; }
-  /* sent: the title changes to a thank you. Where the form stands below the title (phones, tablets), the line at the button says it */
-  .intro { display: grid; align-content: start; }
+  /* sent: the statement changes to a thank you. Where the form stands below it (phones, tablets), the line at the button says it */
+  .intro { grid-column: 1 / -1; display: grid; align-content: start; }
   .ask, .thanks { grid-area: 1 / 1; transition: opacity .5s ease, visibility 0s .5s; }
   .thanks { opacity: 0; visibility: hidden; }
   @media (min-width: 1001px) {
@@ -74,14 +72,13 @@
   }
   /* computers: in low windows the distances shrink with the height, so that the line at the bottom is visible without scrolling */
   @media (min-width: 1001px) {
-    main { padding-bottom: clamp(0px, 18vh - 122px, 40px); }
+    .page { padding-bottom: clamp(0px, 18vh - 122px, 40px); }
     form { gap: clamp(11px, 6.5vh - 32px, 26px); }
     input, textarea, .select .current { padding: clamp(3px, 1.4vh - 6.5px, 6px) 0 clamp(7px, 2.2vh - 8px, 12px); }
     .note:empty { position: absolute; }
   }
   @media (max-width: 1000px) {
-    main { grid-template-columns: 1fr; gap: 44px; }
-    .title { margin-bottom: .3em; } form { margin-top: 0; }
+    form { grid-column: 1; }
     .thanks { display: none; }
   }
 </style>
@@ -95,17 +92,11 @@
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
-<main>
+<main class="page">
   <div class="intro">
-    <div class="ask">
-      <h1 class="big title">What is it about?</h1>
-      <p class="lead">Tell me briefly what you are planning.<br><span class="cap">I</span> usually reply within two working days.</p>
-    </div>
-    <!-- takes the place of the title once the message is sent (hidden from screen readers, they get the line below the form) -->
-    <div class="thanks" aria-hidden="true">
-      <p class="big title">Thank you.</p>
-      <p class="lead">Your message is on its way.<br><span class="cap">I</span>'ll get back to you soon.</p>
-    </div>
+    <h1 class="statement ask">Tell me briefly what you are planning.<br><span class="cap">I</span> usually reply within two working days.</h1>
+    <!-- takes the place of the statement once the message is sent (hidden from screen readers, they get the line below the form) -->
+    <p class="statement thanks" aria-hidden="true">Thank you. Your message is on its way.<br><span class="cap">I</span>'ll get back to you soon.</p>
   </div>
     <!-- Messages are delivered by Formspree to the Gmail address of the account (form xwllrgdw on formspree.io) -->
     <form id="form" action="https://formspree.io/f/xwllrgdw" method="POST">

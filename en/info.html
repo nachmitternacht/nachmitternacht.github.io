@@ -28,29 +28,18 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../style.css?v=13">
+<link rel="stylesheet" href="../style.css?v=14">
 <script src="../lang.js?v=1"></script>
 <script src="../night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
 <script src="../gate.js?v=6"></script>
 <style>
-  main { padding: 0 var(--gutter); }
-  /* the statement: two lines, together as high as the title of the other pages */
-  .text { font-size: 3vw; line-height: 1.26; letter-spacing: -.03em; padding-top: calc(var(--title-h) - 2 * 3vw * 1.26); }
-  /* below it: the link on the left; what, how, and what is needed on the right */
-  .about { display: grid; grid-template-columns: var(--split) 1fr; row-gap: clamp(18px, 6.5vh - 24px, 30px); margin-top: var(--under); padding-bottom: 20px; }
-  .about section { grid-column: 2; }
-  .about h2 { font-size: 14px; font-weight: 400; color: var(--muted); margin: 0 0 4px; }
-  .about p { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
-  .about section p { max-width: 34em; }
-  .about .ask { grid-column: 1; grid-row: 1 / span 3; }
-  .about .ask a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-  @media (max-width: 1000px) {
-    .text { font-size: 5.1vw; padding-top: 0; }
-    .about { grid-template-columns: 1fr; row-gap: 28px; margin-top: 44px; padding-bottom: 40px; }
-    .about section, .about .ask { grid-column: 1; grid-row: auto; }
-  }
-  @media (max-width: 720px) { .text { font-size: 7.1vw; } }
+  /* what, how, and what is needed */
+  .facts { display: grid; row-gap: clamp(18px, 6.5vh - 24px, 30px); padding-bottom: 20px; }
+  .facts h2 { font-size: 14px; font-weight: 400; color: var(--muted); margin: 0 0 4px; }
+  .facts p { font-size: 16px; line-height: 1.5; max-width: 34em; text-wrap: pretty; }
+  @media (min-width: 1001px) { .statement { text-wrap: wrap; max-width: 31em; } }
+  @media (max-width: 1000px) { .facts { row-gap: 28px; padding-bottom: 0; } .side { order: 1; padding-bottom: 40px; } }
 </style>
 </head>
 <body>
@@ -62,13 +51,13 @@
   <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
-<main>
-  <h1 class="big text">Under the name ow <span class="cap">I</span> visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.</h1>
-  <div class="about">
+<main class="page">
+  <h1 class="statement">Under the name ow <span class="cap">I</span> visualise architecture. Every image gets a mood that suits the design, and leaves room for your own imagination.</h1>
+  <p class="side"><a href="contact.html">Start a project</a></p>
+  <div class="facts">
     <section><h2>What</h2><p>Exterior and interior views for your project, be it a competition, planning or marketing.</p></section>
     <section><h2>Process</h2><p><span class="cap">I</span> work with 3D models, or purely in 2D if you prefer. Perspective and composition take shape in the rendering software and grow into the finished image in Photoshop, layer by layer.</p></section>
     <section><h2>What <span class="cap">I</span> need</h2><p>Plans or a 3D model, with photos of the site and notes on materials. A sketch is enough to begin with.</p></section>
-    <p class="ask"><a href="contact.html">Start a project</a></p>
   </div>
 </main>
 
