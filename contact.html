@@ -40,6 +40,8 @@
   /* what is missing: at the right of the field's name, in the text colour */
   label { position: relative; }
   .hint { position: absolute; top: 0; right: 0; color: var(--fg); animation: hint .3s ease; }
+  .hint button { border-bottom: 1px solid currentColor; position: relative; }
+  .hint button::before { content: ""; position: absolute; inset: -10px -8px; } /* larger area for a finger */
   @keyframes hint { from { opacity: 0; } }
   input, textarea, select { font: inherit; font-size: 16px; font-weight: 500; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 6px 0 12px; border-radius: 0; outline: none; transition: border-color .2s; }
   input:focus, textarea:focus, input[aria-invalid], textarea[aria-invalid] { border-bottom-color: var(--fg); }
@@ -206,8 +208,40 @@
   };
   const missing = field => !field.value.trim() ? "Bitte ausfüllen"
     : field === email && !/^[^@\s,]+@([^@\s.,]+\.)+[^@\s.,]{2,}$/.test(field.value.trim()) ? "Bitte die ganze Adresse angeben" : "";
+  // Slips in well-known mail addresses (gmial.com, gmail.con): "did you mean …?", a click corrects it. Only a question, never a refusal
+  const MAILS = "gmail.com googlemail.com outlook.com outlook.de hotmail.com hotmail.de icloud.com yahoo.com yahoo.de t-online.de freenet.de posteo.de proton.me protonmail.com".split(" ");
+  const REALLY = "mail.com ymail.com email.com".split(" "); // exist, although they look like a slip
+  const SLIPS = { "gmail.de": "gmail.com", "gxm.de": "gmx.de", "gmx.d": "gmx.de", "gmx.ed": "gmx.de", "gmx.dee": "gmx.de", "wbe.de": "web.de", "web.ed": "web.de", "web.dee": "web.de" };
+  const ENDS = { con: "com", cmo: "com", ocm: "com", vom: "com", comm: "com", ed: "de", dee: "de" }; // no such endings exist
+  // one letter wrong, missing or too many, or two neighbours swapped
+  const oneSlip = (a, b) => {
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    const rest = (x, n, y, m) => x.slice(i + n) === y.slice(i + m);
+    return a !== b && (rest(a, 1, b, 1) || rest(a, 1, b, 0) || rest(a, 0, b, 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && rest(a, 2, b, 2)));
+  };
+  // → [what to show, the corrected address], or nothing
+  const guess = address => {
+    const at = address.lastIndexOf("@") + 1, domain = address.slice(at).toLowerCase(), dot = domain.lastIndexOf(".") + 1;
+    if (MAILS.includes(domain) || REALLY.includes(domain)) return null;
+    const meant = SLIPS[domain] || MAILS.find(m => oneSlip(domain, m));
+    if (meant) return [meant, address.slice(0, at) + meant];
+    const end = ENDS[domain.slice(dot)];
+    return end ? ["." + end, address.slice(0, at) + domain.slice(0, dot) + end] : null;
+  };
+  let asked = ""; // the address the question was already put for
+  const ask = () => {
+    const found = !missing(email) && guess(email.value.trim());
+    if (!found) return false;
+    hint(email, 'Meintest du <button type="button"></button>?');
+    const button = email.closest("label").querySelector(".hint button");
+    button.textContent = found[0];
+    button.addEventListener("click", () => { email.value = found[1]; hint(email, ""); note.textContent = ""; email.focus(); });
+    return true;
+  };
+  email.addEventListener("change", ask);
   // the hint goes as soon as something is typed
-  form.addEventListener("input", e => { if (e.target.closest("label")) hint(e.target, ""); });
+  form.addEventListener("input", e => { if (e.target.closest("label")) hint(e.target, ""); if (e.target === email) note.textContent = ""; });
   const MAIL = '<a href="mailto:nachmitternacht.visuals@gmail.com">nachmitternacht.visuals@gmail.com</a>';
   let sending = false;
   form.addEventListener("submit", async e => {
@@ -217,6 +251,8 @@
     fields.forEach(f => hint(f, missing(f)));
     const wrong = fields.find(missing);
     if (wrong) { note.textContent = ""; wrong.focus(); return; }
+    // a likely slip is asked about once; sending again sends it as it is
+    if (asked !== email.value && ask()) { asked = email.value; note.textContent = "Stimmt die Adresse so? Dann einfach noch einmal senden."; return; }
     sending = true;
     const button = form.querySelector(".send");
     button.disabled = true;
