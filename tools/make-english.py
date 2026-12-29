@@ -33,6 +33,8 @@ COMMON = [
 
 PAGES = {
 'index.html': [
+  ('Für die Projekte braucht es JavaScript. Es lässt sich in den Einstellungen des Browsers einschalten.',
+   'The projects need JavaScript. It can be switched on in the settings of the browser.'),
   ('ow architekturbilder',
    'ow visualising architecture'),
   ('<h1 class="big">Architektur&shy;bilder</h1>',
@@ -99,10 +101,20 @@ PAGES = {
    '"Sending …"'),
   ('"Vielen Dank — die Nachricht ist unterwegs. Ich melde mich bald."',
    '"Thank you — your message is on its way. <span class=\'cap\'>I</span>\'ll get back to you soon."'),
-  ('"Da ist etwas schiefgelaufen. Bitte direkt an nachmitternacht.visuals@gmail.com schreiben."',
-   '"Something went wrong. Please write to nachmitternacht.visuals@gmail.com instead."'),
+  ('`Da ist etwas schiefgelaufen. Bitte direkt an ${MAIL} schreiben.`',
+   '`Something went wrong. Please write to ${MAIL} instead.`'),
+  ('`Keine Verbindung. Bitte noch einmal versuchen oder direkt an ${MAIL} schreiben.`',
+   '`No connection. Please try again or write to ${MAIL} instead.`'),
+  ('"Die E-Mail-Adresse scheint nicht zu stimmen. Bitte kurz prüfen."',
+   '"The email address doesn\'t seem to be right. Please check it."'),
+  ('"Bitte ausfüllen."',
+   '"Please fill in this field."'),
+  ('"Bitte die ganze Adresse angeben, zum Beispiel name@mail.de."',
+   '"Please enter the full address, for example name@mail.com."'),
 ],
 'project.html': [
+  ('Für die Projekte braucht es JavaScript. Es lässt sich in den Einstellungen des Browsers einschalten.',
+   'The projects need JavaScript. It can be switched on in the settings of the browser.'),
   ('<title>projekt</title>',
    '<title>project</title>'),
   ('content="Projekt — ow"',

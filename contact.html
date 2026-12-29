@@ -27,7 +27,7 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 <script src="lang.js?v=1"></script>
 <script src="night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
@@ -59,6 +59,7 @@
   .send { justify-self: start; font-size: 16px; border-bottom: 1px solid currentColor; padding: 0 0 3px; margin-top: 8px; }
   .privacy { font-size: 13px; font-weight: 400; color: var(--muted); margin-top: -8px; }
   .privacy a { border-bottom: 1px solid var(--line); }
+  .note a { border-bottom: 1px solid currentColor; }
   .note { font-size: 14px; color: var(--fg); min-height: 1.4em; margin-top: -10px; }
   /* sent: the statement changes to a thank you. Where the form stands below it (phones, tablets), the line at the button says it */
   .intro { grid-column: 1 / -1; display: grid; align-content: start; }
@@ -172,23 +173,45 @@
   // writing another message brings the question back
   const main = document.querySelector("main");
   form.addEventListener("input", () => { if (main.classList.contains("sent")) { main.classList.remove("sent"); note.textContent = ""; } });
+  // The browser lets "name@firma" and mere spaces pass; both would arrive as a message that can't be answered
+  const { name, email } = form.elements;
+  const check = () => {
+    [name, message].forEach(f => f.setCustomValidity(f.value && !f.value.trim() ? "Bitte ausfüllen." : ""));
+    email.setCustomValidity(email.validity.typeMismatch || !email.value || /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(email.value.trim()) ? "" : "Bitte die ganze Adresse angeben, zum Beispiel name@mail.de.");
+  };
+  form.addEventListener("input", check);
+  form.addEventListener("change", check);
+  const MAIL = '<a href="mailto:nachmitternacht.visuals@gmail.com">nachmitternacht.visuals@gmail.com</a>';
+  let sending = false;
   form.addEventListener("submit", async e => {
     e.preventDefault();
+    if (sending) return; // never twice
+    sending = true;
     const button = form.querySelector(".send");
     button.disabled = true;
     main.classList.remove("sent");
     note.textContent = "Wird gesendet …";
+    // a very bad connection: give up after 20 seconds instead of waiting forever
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
     try {
-      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-      if (!res.ok) throw new Error(res.status);
+      const res = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" }, signal: stop.signal });
+      if (!res.ok) {
+        const { errors } = await res.json().catch(() => ({}));
+        const wrongMail = Array.isArray(errors) && errors.some(x => x.field === "email");
+        note.innerHTML = wrongMail ? "Die E-Mail-Adresse scheint nicht zu stimmen. Bitte kurz prüfen." : `Da ist etwas schiefgelaufen. Bitte direkt an ${MAIL} schreiben.`;
+        if (wrongMail) email.focus();
+        return;
+      }
       form.reset();
       fitMessage(); show();
       main.classList.add("sent");
       note.innerHTML = "Vielen Dank — die Nachricht ist unterwegs. Ich melde mich bald.";
     } catch {
-      note.textContent = "Da ist etwas schiefgelaufen. Bitte direkt an nachmitternacht.visuals@gmail.com schreiben.";
+      // what was typed stays in the fields
+      note.innerHTML = `Keine Verbindung. Bitte noch einmal versuchen oder direkt an ${MAIL} schreiben.`;
     } finally {
-      button.disabled = false;
+      clearTimeout(timer);
+      sending = button.disabled = false;
     }
   });
 </script>

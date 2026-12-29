@@ -39,6 +39,7 @@ ul { list-style: none; }
 @media (max-width: 1000px) { .page { grid-template-columns: 1fr; row-gap: 44px; } .statement { font-size: 5.1vw; } }
 @media (max-width: 720px) { .page { padding-top: calc(var(--head) + 24px); } .statement { font-size: 7.1vw; } }
 @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) { .page { padding-top: calc(var(--head) + 10px); row-gap: 30px; } .statement { font-size: 4vw; } }
+.noscript { padding: calc(var(--head) + 3vw) var(--gutter); font-size: 16px; }
 .small { font-size: 13px; font-weight: 400; color: var(--muted); }
 
 /* ---------- Header: sign (o above w) left, menu in the middle, language and night mode right ---------- */
