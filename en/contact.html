@@ -41,7 +41,7 @@
   /* what is missing: at the right of the field's name, in the text colour */
   label { position: relative; }
   .hint { position: absolute; top: 0; right: 0; color: var(--fg); animation: hint .3s ease; }
-  .hint button { border-bottom: 1px solid currentColor; position: relative; }
+  .hint button { font-weight: 500; position: relative; }
   .hint button::before { content: ""; position: absolute; inset: -10px -8px; } /* larger area for a finger */
   @keyframes hint { from { opacity: 0; } }
   input, textarea, select { font: inherit; font-size: 16px; font-weight: 500; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 6px 0 12px; border-radius: 0; outline: none; transition: border-color .2s; }
