@@ -38,8 +38,12 @@
   form { grid-column: 2; }
   form { display: grid; gap: 26px; position: relative; }
   label, .field { display: grid; gap: 4px; font-size: 14px; font-weight: 400; color: var(--muted); }
+  /* what is missing: at the right of the field's name, in the text colour */
+  label { position: relative; }
+  .hint { position: absolute; top: 0; right: 0; color: var(--fg); animation: hint .3s ease; }
+  @keyframes hint { from { opacity: 0; } }
   input, textarea, select { font: inherit; font-size: 16px; font-weight: 500; color: var(--fg); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: 6px 0 12px; border-radius: 0; outline: none; transition: border-color .2s; }
-  input:focus, textarea:focus { border-bottom-color: var(--fg); }
+  input:focus, textarea:focus, input[aria-invalid], textarea[aria-invalid] { border-bottom-color: var(--fg); }
   /* the message field starts as one line, like the others, and grows as you type */
   textarea { display: block; height: auto; min-height: 0; resize: none; overflow: hidden; line-height: 1.4; }
 
@@ -174,19 +178,29 @@
   // writing another message brings the question back
   const main = document.querySelector("main");
   form.addEventListener("input", () => { if (main.classList.contains("sent")) { main.classList.remove("sent"); note.textContent = ""; } });
-  // The browser lets "name@firma" and mere spaces pass; both would arrive as a message that can't be answered
+  // Hints at the fields in the site's own style instead of the browser's speech bubbles: at the right of the field's name, so nothing
+  // moves. Also catches what the browser would let pass: "name@firma" and mere spaces
+  form.noValidate = true;
   const { name, email } = form.elements;
-  const check = () => {
-    [name, message].forEach(f => f.setCustomValidity(f.value && !f.value.trim() ? "Please fill in this field." : ""));
-    email.setCustomValidity(email.validity.typeMismatch || !email.value || /^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(email.value.trim()) ? "" : "Please enter the full address, for example name@mail.com.");
+  const hint = (field, text) => {
+    const label = field.closest("label");
+    label.querySelector(".hint")?.remove();
+    text ? field.setAttribute("aria-invalid", "true") : field.removeAttribute("aria-invalid");
+    if (text) field.insertAdjacentHTML("beforebegin", `<span class="hint">${text}</span>`);
   };
-  form.addEventListener("input", check);
-  form.addEventListener("change", check);
+  const missing = field => !field.value.trim() ? "Please fill in"
+    : field === email && !/^[^@\s,]+@([^@\s.,]+\.)+[^@\s.,]{2,}$/.test(field.value.trim()) ? "Please enter the full address" : "";
+  // the hint goes as soon as something is typed
+  form.addEventListener("input", e => { if (e.target.closest("label")) hint(e.target, ""); });
   const MAIL = '<a href="mailto:nachmitternacht.visuals@gmail.com">nachmitternacht.visuals@gmail.com</a>';
   let sending = false;
   form.addEventListener("submit", async e => {
     e.preventDefault();
     if (sending) return; // never twice
+    const fields = [name, email, message];
+    fields.forEach(f => hint(f, missing(f)));
+    const wrong = fields.find(missing);
+    if (wrong) { note.textContent = ""; wrong.focus(); return; }
     sending = true;
     const button = form.querySelector(".send");
     button.disabled = true;
@@ -199,8 +213,8 @@
       if (!res.ok) {
         const { errors } = await res.json().catch(() => ({}));
         const wrongMail = Array.isArray(errors) && errors.some(x => x.field === "email");
-        note.innerHTML = wrongMail ? "The email address doesn't seem to be right. Please check it." : `Something went wrong. Please write to ${MAIL} instead.`;
-        if (wrongMail) email.focus();
+        note.innerHTML = wrongMail ? "" : `Something went wrong. Please write to ${MAIL} instead.`;
+        if (wrongMail) { hint(email, "This address doesn't seem to be right"); email.focus(); }
         return;
       }
       form.reset();
