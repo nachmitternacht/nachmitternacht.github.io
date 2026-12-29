@@ -28,30 +28,29 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=13">
 <script src="../lang.js?v=1"></script>
 <script src="../night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
 <script src="../gate.js?v=6"></script>
 <style>
-  main { padding: calc(var(--head) + 9.5vw) var(--gutter) 0; }
-  .text { font-size: 3.15vw; line-height: 1.26; letter-spacing: -.025em; max-width: 19.8em; }
-  /* below the statement: what, how, and what is needed */
-  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; max-width: 1080px; margin: 6vw 0 0; padding-bottom: 48px; font-size: 16px; line-height: 1.45; }
-  .about h2 { font-size: inherit; font-weight: 400; color: var(--muted); margin: 0 0 8px; }
-  .about p { margin: 0; max-width: 21em; text-wrap: pretty; }
-  .about .ask { grid-column: 1 / -1; }
+  main { padding: 0 var(--gutter); }
+  /* the statement: two lines, together as high as the title of the other pages */
+  .text { font-size: 3vw; line-height: 1.26; letter-spacing: -.03em; padding-top: calc(var(--title-h) - 2 * 3vw * 1.26); }
+  /* below it: the link on the left; what, how, and what is needed on the right */
+  .about { display: grid; grid-template-columns: var(--split) 1fr; row-gap: clamp(18px, 6.5vh - 24px, 30px); margin-top: var(--under); padding-bottom: 20px; }
+  .about section { grid-column: 2; }
+  .about h2 { font-size: 14px; font-weight: 400; color: var(--muted); margin: 0 0 4px; }
+  .about p { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+  .about section p { max-width: 34em; }
+  .about .ask { grid-column: 1; grid-row: 1 / span 3; }
   .about .ask a { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-  /* computers: in low windows the distances shrink with the height, so that the line at the bottom is visible without scrolling */
-  @media (min-width: 1001px) {
-    main { padding-top: calc(var(--head) + min(9.5vw, max(48px, 45vh - 235px))); }
-    .about { margin-top: min(6vw, max(44px, 20vh - 90px)); padding-bottom: clamp(20px, 12vh - 60px, 48px); }
+  @media (max-width: 1000px) {
+    .text { font-size: 5.1vw; padding-top: 0; }
+    .about { grid-template-columns: 1fr; row-gap: 28px; margin-top: 44px; padding-bottom: 40px; }
+    .about section, .about .ask { grid-column: 1; grid-row: auto; }
   }
-  @media (max-width: 1000px) { .text { font-size: 5.1vw; } }
-  @media (max-width: 720px) {
-    main { padding-top: calc(var(--head) + 56px); } .text { font-size: 7.1vw; }
-    .about { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; }
-  }
+  @media (max-width: 720px) { .text { font-size: 7.1vw; } }
 </style>
 </head>
 <body>

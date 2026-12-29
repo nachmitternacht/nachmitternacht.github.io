@@ -26,11 +26,15 @@ ul { list-style: none; }
 /* large titles. .title: the title of material and contact, as large and as high up as the project names on the start page */
 .big { font-weight: 500; letter-spacing: -.035em; line-height: 1.04; }
 .title { font-size: 8.35vw; white-space: nowrap; margin-left: -.04em; }
-main:has(> .title), main:has(.ask > .title) { padding-top: calc(var(--head) + 3vw); }
+main:has(> .title), main:has(.ask > .title), main:has(> .text) { padding-top: calc(var(--head) + 3vw); }
+/* material, contact and info share one grid: title at the same height, below it on the left the short text (.lead),
+   on the right the content, always starting at the same line (--under below the title) and at the same column (--split) */
+:root { --split: 53%; --title-h: calc(8.35vw * 1.04); --under: min(3.4vw, max(16px, 14vh - 67px)); }
+.lead { font-size: 16px; line-height: 1.5; }
 @media (max-width: 1000px) { .title { font-size: 12.7vw; } }
-@media (max-width: 720px) { main:has(> .title), main:has(.ask > .title) { padding-top: calc(var(--head) + 24px); } }
+@media (max-width: 720px) { main:has(> .title), main:has(.ask > .title), main:has(> .text) { padding-top: calc(var(--head) + 24px); } }
 @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
-  .title { font-size: 8.35vw; } main:has(> .title), main:has(.ask > .title) { padding-top: calc(var(--head) + 10px); }
+  .title { font-size: 8.35vw; } main:has(> .title), main:has(.ask > .title), main:has(> .text) { padding-top: calc(var(--head) + 10px); }
 }
 .small { font-size: 13px; font-weight: 400; color: var(--muted); }
 
