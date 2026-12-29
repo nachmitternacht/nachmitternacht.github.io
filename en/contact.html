@@ -210,25 +210,41 @@
   const missing = field => !field.value.trim() ? "Please fill in"
     : field === email && !/^[^@\s,]+@([^@\s.,]+\.)+[^@\s.,]{2,}$/.test(field.value.trim()) ? "Please enter the full address" : "";
   // Slips in well-known mail addresses (gmial.com, gmail.con): "did you mean …?", a click corrects it. Only a question, never a refusal
-  const MAILS = "gmail.com googlemail.com outlook.com outlook.de hotmail.com hotmail.de icloud.com yahoo.com yahoo.de t-online.de freenet.de posteo.de proton.me protonmail.com".split(" ");
-  const REALLY = "mail.com ymail.com email.com".split(" "); // exist, although they look like a slip
-  const SLIPS = { "gmail.de": "gmail.com", "gxm.de": "gmx.de", "gmx.d": "gmx.de", "gmx.ed": "gmx.de", "gmx.dee": "gmx.de", "wbe.de": "web.de", "web.ed": "web.de", "web.dee": "web.de" };
-  const ENDS = { con: "com", cmo: "com", ocm: "com", vom: "com", comm: "com", ed: "de", dee: "de" }; // no such endings exist
-  // one letter wrong, missing or too many, or two neighbours swapped
+  const MAILS = ("gmail.com googlemail.com outlook.com outlook.de hotmail.com hotmail.de icloud.com yahoo.com yahoo.de t-online.de freenet.de posteo.de posteo.net "
+    + "mailbox.org vodafone.de kabelmail.de proton.me protonmail.com protonmail.ch bluewin.ch hispeed.ch chello.at fastmail.com").split(" ");
+  // short names: one letter off is often a real company, so here only swapped letters count, and the slips listed below
+  const SHORT = "gmx.de gmx.net gmx.at gmx.ch gmx.com web.de mail.de live.de live.com aol.com aol.de arcor.de online.de msn.com aon.at".split(" ");
+  const REALLY = "mail.com ymail.com email.com cloud.com".split(" "); // exist, although they look like a slip
+  const SLIPS = { "gnx.de": "gmx.de", "hmx.de": "gmx.de", "gmxx.de": "gmx.de", "qeb.de": "web.de", "wev.de": "web.de", "web.con": "web.de", "t-online.com": "t-online.de" };
+  const ONLY_COM = ["gmail", "googlemail", "icloud"]; // these have no other ending
+  const ENDS = { con: "com", cmo: "com", ocm: "com", vom: "com", xom: "com", cim: "com", cpm: "com", comm: "com", ed: "de", dr: "de", dee: "de", nett: "net", rog: "org", ogr: "org" }; // no such endings exist
+  const nameOf = domain => domain.slice(0, domain.lastIndexOf("."));
+  // two neighbours swapped …
+  const swapped = (a, b) => {
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    return a !== b && a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2);
+  };
+  // … or one letter wrong, missing or too many
   const oneSlip = (a, b) => {
     let i = 0;
     while (i < a.length && a[i] === b[i]) i++;
-    const rest = (x, n, y, m) => x.slice(i + n) === y.slice(i + m);
-    return a !== b && (rest(a, 1, b, 1) || rest(a, 1, b, 0) || rest(a, 0, b, 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && rest(a, 2, b, 2)));
+    return a !== b && (swapped(a, b) || a.slice(i + 1) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1));
   };
   // → [what to show, the corrected address], or nothing
   const guess = address => {
-    const at = address.lastIndexOf("@") + 1, domain = address.slice(at).toLowerCase(), dot = domain.lastIndexOf(".") + 1;
-    if (MAILS.includes(domain) || REALLY.includes(domain)) return null;
-    const meant = SLIPS[domain] || MAILS.find(m => oneSlip(domain, m));
+    const at = address.lastIndexOf("@") + 1, domain = address.slice(at).toLowerCase(), who = nameOf(domain), end = domain.slice(who.length + 1);
+    if ([...MAILS, ...SHORT, ...REALLY].includes(domain)) return null;
+    const known = MAILS.some(m => nameOf(m) === who);
+    let meant = SLIPS[domain] || (ONLY_COM.includes(who) ? who + ".com" : "");
+    // hotmail.be, yahoo.dk …: the right name with the ending of another country; only .cm and .co are more likely a slip of .com
+    if (!meant && known && end.length === 2 && !ENDS[end]) {
+      if ((end !== "cm" && end !== "co") || !MAILS.includes(who + ".com")) return null;
+      meant = who + ".com";
+    }
+    meant = meant || MAILS.find(m => oneSlip(domain, m)) || SHORT.find(m => swapped(domain, m));
     if (meant) return [meant, address.slice(0, at) + meant];
-    const end = ENDS[domain.slice(dot)];
-    return end ? ["." + end, address.slice(0, at) + domain.slice(0, dot) + end] : null;
+    return ENDS[end] ? ["." + ENDS[end], address.slice(0, at) + who + "." + ENDS[end]] : null;
   };
   let asked = ""; // the address the question was already put for
   const ask = () => {
