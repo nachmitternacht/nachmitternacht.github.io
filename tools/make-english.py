@@ -63,8 +63,8 @@ PAGES = {
    '<h2>Process</h2><p><span class="cap">I</span> work with 3D models, or purely in 2D if you prefer. Perspective and composition take shape in the rendering software and grow into the finished image in Photoshop, layer by layer.'),
   ('<h2>Unterlagen</h2><p>Pläne oder ein 3D-Modell, dazu Fotos vom Ort und Angaben zu den Materialien. Für den Anfang reicht eine Skizze.',
    '<h2>What <span class="cap">I</span> need</h2><p>Plans or a 3D model, with photos of the site and notes on materials. A sketch is enough to begin with.'),
-  ('>Projekt anfragen</a>',
-   '>Start a project</a>'),
+  ('>Projekt anfragen <span',
+   '>Start a project <span'),
 ],
 'contact.html': [
   ('<title>kontakt</title>',
