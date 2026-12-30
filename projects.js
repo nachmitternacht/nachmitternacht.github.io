@@ -11,16 +11,6 @@
 //             soft: true for drawings with shaded surfaces: not brightened in night mode, as pure line drawings are
 window.PROJECTS = [
   {
-    slug: "bathing-house", year: 2026,
-    de: { title: "Badehaus", type: "Wellness", services: ["Außen- & Innenansichten"],
-          text: "Ein Badehaus mitten in der Natur, gebaut aus einem einzigen, monolithischen Material. Warme Quellen, eine Sauna und ein Dampfbad — Räume zum Langsamwerden, die ihr Licht nur durch schmale Öffnungen zur Landschaft bekommen.",
-          alts: ["Weißes Badehaus hinter Bäumen, ein Steinweg führt durch eine blühende Wiese, vorn sitzt ein Fuchs", "Duschraum aus sandfarbenem Stein, eine Frau im Badeanzug trocknet sich im Dampf ab", "Badebecken aus sandfarbenem Stein mit einem schmalen Fensterschlitz, eine Frau mit Badekappe steht am Rand"] },
-    en: { title: "Bathing House", type: "Wellness", services: ["Exterior & interior views"],
-          text: "A bathing house set into nature, built from a single monolithic material. Warm springs, a sauna and a steam bath — rooms for slowing down, lit only through narrow openings to the landscape.",
-          alts: ["White bathing house behind trees, a stone path leads through a flowering meadow, a fox sits in front", "Shower room of sand-coloured stone, a woman in a swimsuit dries herself in the steam", "Bathing pool of sand-coloured stone with a narrow window slit, a woman in a swim cap stands at the edge"] },
-    photos: ["images/bathing-house/scene-01.jpg", "images/bathing-house/scene-02.jpg", "images/bathing-house/scene-03.jpg"], ratios: [1.0, 1.0, 1.0]
-  },
-  {
     slug: "longhouse", year: 2026,
     de: { title: "Langhaus", type: "Wohnhaus", services: ["Innenansichten"],
           text: "Ein Zuhause für ein Paar, eng verbunden mit der Natur ringsum — geprägt von natürlichen Materialien, warmem Holz und weichem Tageslicht.",
@@ -31,6 +21,16 @@ window.PROJECTS = [
     photos: ["images/longhouse/scene-01.jpg"], ratios: [0.7778],
     drawings: [{ src: "images/longhouse/elevation-south.jpg", ratio: 5.2528, soft: true, de: "Ansicht Süd", en: "South elevation" },
                { src: "images/longhouse/topography.jpg", ratio: 1.1305, soft: true, de: "Topographie", en: "Topography" }] // drafts, to be replaced by the final drawings
+  },
+  {
+    slug: "bathing-house", year: 2026,
+    de: { title: "Badehaus", type: "Wellness", services: ["Außen- & Innenansichten"],
+          text: "Ein Badehaus mitten in der Natur, gebaut aus einem einzigen, monolithischen Material. Warme Quellen, eine Sauna und ein Dampfbad — Räume zum Langsamwerden, die ihr Licht nur durch schmale Öffnungen zur Landschaft bekommen.",
+          alts: ["Weißes Badehaus hinter Bäumen, ein Steinweg führt durch eine blühende Wiese, vorn sitzt ein Fuchs", "Duschraum aus sandfarbenem Stein, eine Frau im Badeanzug trocknet sich im Dampf ab", "Badebecken aus sandfarbenem Stein mit einem schmalen Fensterschlitz, eine Frau mit Badekappe steht am Rand"] },
+    en: { title: "Bathing House", type: "Wellness", services: ["Exterior & interior views"],
+          text: "A bathing house set into nature, built from a single monolithic material. Warm springs, a sauna and a steam bath — rooms for slowing down, lit only through narrow openings to the landscape.",
+          alts: ["White bathing house behind trees, a stone path leads through a flowering meadow, a fox sits in front", "Shower room of sand-coloured stone, a woman in a swimsuit dries herself in the steam", "Bathing pool of sand-coloured stone with a narrow window slit, a woman in a swim cap stands at the edge"] },
+    photos: ["images/bathing-house/scene-01.jpg", "images/bathing-house/scene-02.jpg", "images/bathing-house/scene-03.jpg"], ratios: [1.0, 1.0, 1.0]
   },
   {
     slug: "cafe", year: 2026, share: .85,
