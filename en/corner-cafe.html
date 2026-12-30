@@ -32,14 +32,14 @@
 <script src="../lang.js?v=1"></script>
 <script src="../night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
-<script src="../gate.js?v=7"></script>
+<script src="../gate.js?v=8"></script>
 <style>
   main { padding: var(--head) var(--gutter) 0; }
   /* Title: as large as the screen allows, long names get smaller so they stay on one line (--n: number of letters) */
   h1 { margin-left: -.04em; }
   .shot img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); }
   .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--gutter); font-size: 14px; font-weight: 400; line-height: 1.5; align-content: start; }
-  .facts .comma { display: none; }
+  .facts .comma, .facts .short { display: none; }
   .text { font-size: 17px; line-height: 1.45; }
 
   /* landscape image: large title above, image across the full width, details and text below */
@@ -149,12 +149,12 @@
     .drawings { margin-top: 64px; row-gap: 22px; }
     .next { font-size: min(14.5vw, calc(170vw / var(--n))); margin: 96px 0 56px -.04em; }
   }
-  /* upright phone: the details in one line between title and image, so that they are seen without scrolling, however tall the image is */
+  /* upright phone: the details in one line right below the image; the title keeps close to the image, so that the line is mostly seen without scrolling */
   @media (max-width: 720px) and (min-height: 501px) {
-    :is(.split, .wide) h1 { order: -3; padding-bottom: .12em; }
-    :is(.split, .wide) .facts { order: -2; display: flex; justify-content: space-between; margin: 0 0 16px !important; }
-    :is(.split, .wide) .lead { order: -1; }
+    :is(.split, .wide) h1 { padding: 0 0 .13em; }
+    :is(.split, .wide) .facts { display: flex; justify-content: space-between; margin-top: 10px !important; }
     .facts .comma { display: inline; } .facts br { display: none; }
+    .facts .long { display: none; } .facts .short { display: inline; }
   }
   /* phone held sideways: text left, image right, so a square or portrait image is seen whole; further images stay side by side */
   @media (max-width: 1000px) and (max-height: 500px) and (orientation: landscape) {
@@ -210,7 +210,7 @@
   <button class="close" type="button">Close</button>
 </div>
 <script src="../images/sizes.js?v=3"></script>
-<script src="../projects.js?v=15"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="../projects.js?v=16"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
   // → as large as the title, in the weight of the letters (the font files on this site have no such arrow)
   const ARROW = `<svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9"><path d="M0 31h74M46 3l29 28-29 28"/></svg>`;
@@ -263,7 +263,7 @@
         <h1 class="big" style="--n: ${p.title.length}">${p.title}</h1>
         ${wide ? shot(0, "95vw", "lead") : ""}
         ${wide ? "" : `<p class="text">${p.text}</p>`}
-        <div class="facts"><p>${p.type}<span class="comma">,</span> <br>${p.year}</p><p>${p.services.join("<br>")}</p></div>
+        <div class="facts"><p>${p.type}<span class="comma">,</span> <br>${p.year}</p><p>${p.short ? `<span class="long">${p.services.join("<br>")}</span><span class="short">${p.short}</span>` : p.services.join("<br>")}</p></div>
         ${wide ? `<p class="text">${p.text}</p>` : shot(0, `min(57vw, calc((100vh - 118px) * ${p.ratios[0]}))`, "lead")}
       </article>
       ${more ? `<div class="more">${more}</div>` : ""}
