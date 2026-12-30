@@ -67,11 +67,10 @@
   .drawings li button::before { content: "+"; display: inline-block; width: 1em; opacity: 0; }
   .drawings li button[aria-pressed="true"] { color: var(--fg); font-weight: 500; }
   .drawings li button[aria-pressed="true"]::before { opacity: 1; }
-  .drawings img { display: block; width: min(100%, calc((100vh - var(--head) - 34px) * var(--r))); height: auto; aspect-ratio: var(--r); mix-blend-mode: multiply; filter: invert(1) brightness(1.7) invert(1); } /* the filter makes the fine lines a little stronger */
+  .drawings img { display: block; width: min(100%, calc((100vh - var(--head) - 34px) * var(--r))); height: auto; aspect-ratio: var(--r); mix-blend-mode: multiply; } /* shown exactly as drawn, the same as in full screen */
   .drawings img[hidden] { display: none; }
   .night .drawings img { filter: invert(1) brightness(2.2); mix-blend-mode: screen; }
-  /* drawings with shaded surfaces ("soft" in projects.js) stay finer, otherwise the grain turns into solid black */
-  .drawings img.soft { filter: invert(1) brightness(1.2) invert(1); }
+  /* at night, drawings with shaded surfaces ("soft" in projects.js) are brightened less, otherwise the grain turns into solid white */
   .night .drawings img.soft, .night .lightbox img.drawing.soft { filter: invert(1) brightness(1.35); }
 
   .next { align-self: flex-start; margin: 11vw 0 5vw -.04em; font-size: min(9.4vw, calc(176vw / var(--n))); white-space: nowrap; }
