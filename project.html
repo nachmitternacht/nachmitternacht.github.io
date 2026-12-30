@@ -67,7 +67,11 @@
   .drawings li button::before { content: "+"; display: inline-block; width: 1em; opacity: 0; }
   .drawings li button[aria-pressed="true"] { color: var(--fg); font-weight: 500; }
   .drawings li button[aria-pressed="true"]::before { opacity: 1; }
-  .drawings img { display: block; width: min(100%, calc((100vh - var(--head) - 34px) * var(--r))); height: auto; aspect-ratio: var(--r); mix-blend-mode: multiply; } /* shown exactly as drawn, the same as in full screen */
+  /* one field for all drawings of a project, as high as the highest one needs (--low: its ratio), never higher than the screen; each drawing
+     stands in the middle of it. So nothing moves when the drawing changes */
+  .drawings { --field: calc(100vh - var(--head) - 48px); }
+  .drawings .field { width: 100%; aspect-ratio: var(--low); max-height: var(--field); display: grid; place-items: center; }
+  .drawings img { display: block; width: min(100%, calc(var(--field) * var(--r))); height: auto; aspect-ratio: var(--r); mix-blend-mode: multiply; } /* shown exactly as drawn, the same as in full screen */
   .drawings img[hidden] { display: none; }
   .night .drawings img { filter: invert(1) brightness(1.5) opacity(.9); mix-blend-mode: screen; }
   /* at night the lines are a slightly muted white: brightened more, their soft edges light up too and the lines seem to glow.
@@ -100,6 +104,8 @@
   .night .lightbox img.drawing { filter: invert(1) brightness(1.5) opacity(.9); mix-blend-mode: screen; }
   .lightbox .close { position: absolute; top: 20px; right: var(--gutter); font-size: 14px; }
   .lightbox .count { position: absolute; top: 20px; left: var(--gutter); font-size: 14px; line-height: 1.45; font-weight: 400; color: var(--muted); }
+  /* drawings: their name in the middle of the top line; the drawing keeps clear of it */
+  .lightbox .title { position: absolute; top: 20px; left: 25%; right: 25%; text-align: center; font-size: 14px; line-height: 1.45; pointer-events: none; }
   .lightbox .step { position: absolute; top: 64px; bottom: 64px; width: 84px; display: flex; align-items: center; color: var(--muted); transition: color .3s; }
   .lightbox .step:hover, .lightbox .step:focus-visible { color: var(--fg); }
   .lightbox .step svg { width: 26px; height: auto; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
@@ -108,8 +114,9 @@
   .lightbox .on:hover svg { transform: translateX(4px); } .lightbox .back:hover svg { transform: translateX(-4px) scaleX(-1); }
   .lightbox:not(.several) :is(.count, .step) { display: none; }
   .lightbox.several { padding: 24px 96px; }
+  .lightbox.plan { padding-top: 56px; padding-bottom: 56px; }
   @media (max-width: 1000px) and (orientation: portrait) {
-    .lightbox.several { padding: 64px var(--gutter) 84px; }
+    .lightbox.several.several { padding: 64px var(--gutter) 84px; }
     .lightbox .step { top: auto; bottom: 0; width: 50%; height: 84px; }
   }
   html.lightbox-open { overflow: hidden; }
@@ -181,6 +188,7 @@
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild im Vollbild">
   <img alt="">
   <p class="count" aria-live="polite"></p>
+  <p class="title" aria-live="polite"></p>
   <button class="step back" type="button" aria-label="Vorheriges Bild"><svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M0 31h76M48 3l29 28-29 28"/></svg></button>
   <button class="step on" type="button" aria-label="Nächstes Bild"><svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M0 31h76M48 3l29 28-29 28"/></svg></button>
   <button class="close" type="button">Schließen</button>
@@ -245,7 +253,7 @@
       ${more ? `<div class="more">${more}</div>` : ""}
       ${drawings.length ? `<div class="drawings">
         <ul>${drawings.map((d, k) => `<li><button type="button" aria-pressed="${!k}">${d[LANG]}</button></li>`).join("")}</ul>
-        <div>${drawings.map((d, k) => picture(d.src, `class="photo drawing${d.soft ? " soft" : ""}" style="--r:${d.ratio}" alt="${p.title}, ${d[LANG]}" loading="lazy" decoding="async"${k ? " hidden" : ""}`, "72vw")).join("")}</div>
+        <div class="field" style="--low:${Math.min(...drawings.map(d => d.ratio))}">${drawings.map((d, k) => picture(d.src, `class="photo drawing${d.soft ? " soft" : ""}" style="--r:${d.ratio}" alt="${p.title}, ${d[LANG]}" data-title="${d[LANG]}" loading="lazy" decoding="async"${k ? " hidden" : ""}`, "72vw")).join("")}</div>
       </div>` : ""}
       <a class="next big" style="--n: ${next.title.length + 3}" href="${next.slug}.html" aria-label="Nächstes Projekt: ${next.title}">${next.title} ${ARROW}</a>`;
 
@@ -256,8 +264,15 @@
 
     // drawings: a click on a name shows that drawing
     const names = [...main.querySelectorAll(".drawings button")], plans = main.querySelectorAll(".drawings img");
+    const showPlan = k => names.forEach((b, n) => { b.setAttribute("aria-pressed", n === k); plans[n].hidden = n !== k; });
     names.forEach((button, k) => button.addEventListener("click", () => {
-      names.forEach((b, n) => { b.setAttribute("aria-pressed", n === k); plans[n].hidden = n !== k; });
+      showPlan(k);
+      // if a part of it lies outside the screen, the page glides until the names and the whole drawing are visible, in the middle below the header
+      const head = document.querySelector(".top").offsetHeight, room = innerHeight - head;
+      let box = main.querySelector(".drawings").getBoundingClientRect();
+      if (box.height > room) box = main.querySelector(".field").getBoundingClientRect(); // low screens: at least the drawing
+      if (box.top >= head && box.bottom <= innerHeight) return;
+      scrollTo({ top: scrollY + box.top - head - Math.max(0, room - box.height) / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     }));
 
     // moon ↔ sun: switch between the day and the evening scene
@@ -291,6 +306,8 @@
       big.src = photo.getAttribute("src");
       big.alt = photo.alt;
       ["drawing", "soft"].forEach(c => big.classList.toggle(c, photo.classList.contains(c)));
+      box.classList.toggle("plan", !!photo.dataset.title);
+      box.querySelector(".title").textContent = photo.dataset.title || "";
       box.querySelector(".count").textContent = `${at + 1} / ${all.length}`;
       // the images on both sides are fetched already, so that they appear at once
       if (all.length > 1) [1, all.length - 1].forEach(n => { new Image().src = visible(all[(at + n) % all.length]).getAttribute("src"); });
@@ -300,7 +317,7 @@
       document.documentElement.classList.remove("lightbox-open");
       // the page and the keyboard continue at the image that was seen last
       const plan = [...plans].indexOf(all[at]);
-      if (plan >= 0 && names[plan]) names[plan].click();
+      if (plan >= 0) showPlan(plan);
       const photo = visible(all[at]), { top, bottom } = photo.getBoundingClientRect();
       if (at !== first && (top < 0 || bottom > innerHeight)) photo.scrollIntoView({ block: "center", behavior: "instant" });
       photo.focus({ preventScroll: true });
