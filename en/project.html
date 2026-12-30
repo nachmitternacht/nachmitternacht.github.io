@@ -68,7 +68,7 @@
   .drawings li button::before { content: "+"; display: inline-block; width: 1em; opacity: 0; }
   .drawings li button[aria-pressed="true"] { color: var(--fg); font-weight: 500; }
   .drawings li button[aria-pressed="true"]::before { opacity: 1; }
-  .drawings img { display: block; width: 100%; height: auto; aspect-ratio: var(--r); mix-blend-mode: multiply; filter: invert(1) brightness(1.7) invert(1); } /* the filter makes the fine lines a little stronger */
+  .drawings img { display: block; width: min(100%, calc((100vh - var(--head) - 34px) * var(--r))); height: auto; aspect-ratio: var(--r); mix-blend-mode: multiply; filter: invert(1) brightness(1.7) invert(1); } /* the filter makes the fine lines a little stronger */
   .drawings img[hidden] { display: none; }
   .night .drawings img { filter: invert(1) brightness(2.2); mix-blend-mode: screen; }
 
@@ -183,8 +183,8 @@
   <button class="step on" type="button" aria-label="Next image"><svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M0 31h76M48 3l29 28-29 28"/></svg></button>
   <button class="close" type="button">Close</button>
 </div>
-<script src="../images/sizes.js?v=2"></script>
-<script src="../projects.js?v=12"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="../images/sizes.js?v=3"></script>
+<script src="../projects.js?v=13"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
   // → as large as the title, in the weight of the letters (the font files on this site have no such arrow)
   const ARROW = `<svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9"><path d="M0 31h74M46 3l29 28-29 28"/></svg>`;
