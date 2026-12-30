@@ -154,6 +154,10 @@
     :is(.split, .wide) h1 { padding: 0 0 .13em; }
     :is(.split, .wide) .facts { display: flex; justify-content: space-between; margin-top: 10px !important; }
     .facts .comma { display: inline; } .facts br { display: none; }
+    /* --rest: what is left of the first screen below title, image and details. If that is too little for the text (less than 100px),
+       the text starts below the screen, so that no line of it is cut in half at the bottom; otherwise it follows as usual */
+    .split { --rest: calc(100svh - var(--head) - min(19vw, 184vw / var(--n)) * 1.17 - (100vw - 2 * var(--gutter)) / var(--r) - 25px); }
+    @supports (height: 100svh) { .split .text { margin-top: max(18px, min(var(--rest), (100px - var(--rest)) * 999)); } }
     .facts .long { display: none; } .facts .short { display: inline; }
   }
   /* phone held sideways: text left, image right, so a square or portrait image is seen whole; further images stay side by side */
@@ -259,7 +263,7 @@
     const drawings = p.drawings || [];
 
     main.innerHTML = `
-      <article class="${wide ? "wide" : "split"}">
+      <article class="${wide ? "wide" : "split"}" style="--n: ${p.title.length}; --r: ${p.ratios[0]}">
         <h1 class="big" style="--n: ${p.title.length}">${p.title}</h1>
         ${wide ? shot(0, "95vw", "lead") : ""}
         ${wide ? "" : `<p class="text">${p.text}</p>`}
