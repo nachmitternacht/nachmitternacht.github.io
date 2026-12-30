@@ -102,9 +102,24 @@ window.picture = (src, attrs, sizes) => {
   return `<img src="${BASE}${src}"${set ? ` srcset="${set}" sizes="(max-width: 1000px) 100vw, ${sizes}"` : ""} ${attrs}>`;
 };
 
-// Images with class "fade" fade in once loaded (ones already in the browser's cache simply appear)
+// style for the box around a photo: a tiny soft version of it, part of images/sizes.js, so that its place is never empty
+window.soft = src => (window.IMAGE_SOFT || {})[src] ? `--soft:url(data:image/jpeg;base64,${IMAGE_SOFT[src]});` : "";
+
+// Images with class "fade" fade in once they are loaded and ready to be painted (ones already in the browser's cache simply appear)
 window.fadeIn = root => root.querySelectorAll("img.fade").forEach(img => {
   const done = () => img.classList.add("loaded");
   if (img.complete && img.naturalWidth) done();
-  else { img.addEventListener("load", done, { once: true }); img.addEventListener("error", done, { once: true }); }
+  else {
+    // "loaded" alone is too early: large images still have to be unpacked, and would appear in the middle of the fade
+    img.addEventListener("load", () => Promise.race([img.decode(), new Promise(go => setTimeout(go, 800))]).then(done, done), { once: true });
+    img.addEventListener("error", done, { once: true });
+  }
 });
+
+// fetches the first photo of a project before its page is opened (the same file the page will ask for)
+window.leadSizes = p => p.ratios[0] > 1.2 ? "95vw" : `min(57vw, calc((100vh - 118px) * ${p.ratios[0]}))`;
+window.fetchLead = p => {
+  if (!p || p.fetched) return;
+  p.fetched = true;
+  document.createElement("div").innerHTML = picture(p.photos[0], 'alt=""', leadSizes(p));
+};

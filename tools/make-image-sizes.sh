@@ -1,6 +1,7 @@
 #!/bin/sh
 # Makes smaller copies of every project image (…-800.jpg, …-1200.jpg, …-1800.jpg) so phones and small screens
-# load only what they need (JPG on purpose: WebP and AVIF smooth away the fine grain of the images), and writes images/sizes.js with the widths that exist for each image.
+# load only what they need (JPG on purpose: WebP and AVIF smooth away the fine grain of the images), and writes images/sizes.js with the widths that exist
+# for each image and a tiny soft version of it, which is shown until the image is there (needs Pillow: pip3 install pillow).
 # Run it from the website folder after adding or replacing images:  sh tools/make-image-sizes.sh
 cd "$(dirname "$0")/.." || exit 1
 out=images/sizes.js
@@ -21,3 +22,16 @@ for f in images/*/*.jpg; do
   echo "  \"$f\": [$list$w]," >> $out
 done
 echo "};" >> $out
+python3 - >> $out <<'END'
+import base64, glob, io, re
+from PIL import Image, ImageFilter
+print("// the images very small and blurred: shown as a soft preview until the image itself is there")
+print("window.IMAGE_SOFT = {")
+for f in sorted(glob.glob("images/*/scene-*.jpg")):
+    if re.search(r"-(800|1200|1800)\.jpg$", f): continue
+    im = Image.open(f).convert("RGB"); w, h = im.size
+    im = im.resize((96, round(96 * h / w)), Image.BOX).filter(ImageFilter.GaussianBlur(6))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=70, optimize=True)
+    print(f'  "{f}": "{base64.b64encode(b.getvalue()).decode()}",')
+print("};")
+END

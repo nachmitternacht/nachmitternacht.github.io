@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>café</title>
+<link rel="preload" as="image" href="../images/cafe/scene-01.jpg" imagesrcset="../images/cafe/scene-01-800.jpg 800w, ../images/cafe/scene-01-1200.jpg 1200w, ../images/cafe/scene-01-1800.jpg 1800w, ../images/cafe/scene-01.jpg 2400w" imagesizes="(max-width: 1000px) 100vw, min(57vw, calc((100vh - 118px) * 1))" fetchpriority="high">
 <meta name="robots" content="noindex"> <!-- TEMPORARY until launch -->
 <meta name="description" content="A bright café with blue as its counterpoint: pale wood, white walls and a deep blue counter that curves through the room.">
 <link rel="canonical" href="https://nachmitternacht.de/en/cafe.html">
@@ -28,7 +29,7 @@
 <!-- the font starts loading right away, before the stylesheet asks for it, so text doesn't flash in a fallback font -->
 <link rel="preload" href="../fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="../style.css?v=17">
+<link rel="stylesheet" href="../style.css?v=18">
 <script src="../lang.js?v=1"></script>
 <script src="../night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
@@ -91,7 +92,8 @@
   /* Day / evening: both versions lie on top of each other and cross-fade; a small moon (or sun) below the image switches them */
   .daynight .stack { position: relative; }
   .daynight .stack .photo + .photo { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
-  .daynight.is-evening .stack .photo + .photo { opacity: 1; }
+  .daynight.is-evening .stack .photo + .photo.loaded { opacity: 1; }
+  .daynight.is-evening .stack { background-image: var(--soft-evening); }
   .daynight .toggle { position: relative; display: block; margin: 12px 0 0 auto; width: 16px; height: 16px; color: var(--muted); line-height: 0; transition: color .3s, transform .4s cubic-bezier(.2, .7, .2, 1); }
   .daynight .toggle::after { content: ""; position: absolute; inset: -11px -14px -14px; } /* larger area for a finger */
   .daynight .toggle:hover, .daynight .toggle:focus-visible { color: var(--fg); transform: scale(1.1); }
@@ -212,8 +214,8 @@
   <button class="step on" type="button" aria-label="Next image"><svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M0 31h76M48 3l29 28-29 28"/></svg></button>
   <button class="close" type="button">Close</button>
 </div>
-<script src="../images/sizes.js?v=3"></script>
-<script src="../projects.js?v=16"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="../images/sizes.js?v=4"></script>
+<script src="../projects.js?v=17"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
   // → as large as the title, in the weight of the letters (the font files on this site have no such arrow)
   const ARROW = `<svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9"><path d="M0 31h74M46 3l29 28-29 28"/></svg>`;
@@ -237,13 +239,13 @@
     // (the evening one is not loaded lazily: it is invisible, so the browser would never fetch it)
     const shot = (k, sizes, cls = "") => {
       const alt = `${p.title}: ${p.alts[k]}`, evening = p.evening && p.evening[k], style = `style="--r:${p.ratios[k]}"`;
-      const img = picture(p.photos[k], `class="photo fade" alt="${alt}" decoding="async"${k ? ' loading="lazy"' : ""}`, sizes);
+      const img = picture(p.photos[k], `class="photo fade" alt="${alt}" ${k ? 'decoding="async" loading="lazy"' : 'decoding="sync" fetchpriority="high"'}`, sizes);
       return evening ? `<div class="shot daynight ${cls}" ${style}>
-          <div class="stack">${img}${picture(evening, `class="photo" alt="${alt}, evening" decoding="async" fetchpriority="low" aria-hidden="true"`, sizes)}</div>
+          <div class="stack soft-first" style="${soft(p.photos[k])}${soft(evening).replace("--soft", "--soft-evening")}">${img}${picture(evening, `class="photo fade" alt="${alt}, evening" decoding="async" fetchpriority="${document.documentElement.classList.contains("night") ? "high" : "low"}" aria-hidden="true"`, sizes)}</div>
           <button class="toggle" type="button" aria-label="Show the evening scene">
             <svg class="moon" viewBox="0 0 16 16"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z"/></svg>
             <svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>
-          </button></div>` : `<div class="shot ${cls}" ${style}>${img}</div>`;
+          </button></div>` : `<div class="shot soft-first ${cls}" style="${soft(p.photos[k])}--r:${p.ratios[k]}">${img}</div>`;
     };
     // The further images arrange themselves by format: a square or portrait image waits for the next one of its kind, so both
     // stand side by side, and a landscape image in between follows after them. With keepOrder in projects.js nothing changes places.
@@ -264,10 +266,10 @@
     main.innerHTML = `
       <article class="${wide ? "wide" : "split"}" style="--n: ${p.title.length}; --r: ${p.ratios[0]}">
         <h1 class="big" style="--n: ${p.title.length}">${p.title}</h1>
-        ${wide ? shot(0, "95vw", "lead") : ""}
+        ${wide ? shot(0, leadSizes(p), "lead") : ""}
         ${wide ? "" : `<p class="text">${p.text}</p>`}
         <div class="facts"><p>${p.type}<span class="comma">,</span> <br>${p.year}</p><p>${p.short ? `<span class="long">${p.services.join("<br>")}</span><span class="short">${p.short}</span>` : p.services.join("<br>")}</p></div>
-        ${wide ? `<p class="text">${p.text}</p>` : shot(0, `min(57vw, calc((100vh - 118px) * ${p.ratios[0]}))`, "lead")}
+        ${wide ? `<p class="text">${p.text}</p>` : shot(0, leadSizes(p), "lead")}
       </article>
       ${more ? `<div class="more">${more}</div>` : ""}
       ${drawings.length ? `<div class="drawings">
@@ -277,6 +279,10 @@
       <a class="next big" style="--n: ${next.title.length + 3}" href="${next.slug}.html" aria-label="Next project: ${next.title}">${next.title} ${ARROW}</a>`;
 
     fadeIn(main);
+
+    // the first image of the next project is fetched when the link to it comes close, so that it is there when its page opens
+    new IntersectionObserver((seen, watch) => { if (seen.some(e => e.isIntersecting)) { watch.disconnect(); fetchLead(next); } }, { rootMargin: "60%" })
+      .observe(main.querySelector(".next"));
 
     // images open in full screen, also with the keyboard (Tab to the image, then Enter)
     main.querySelectorAll(".photo").forEach(img => { img.tabIndex = 0; img.setAttribute("role", "button"); });
@@ -330,7 +336,7 @@
     // while the image travels, its place on the page is empty, so it is never seen twice
     const hide = photo => {
       if (hidden) hidden.style.visibility = "";
-      hidden = photo && (photo.closest(".stack") || photo);
+      hidden = photo && (photo.closest(".soft-first") || photo);
       if (hidden) hidden.style.visibility = "hidden";
     };
     // the frame: as large as the screen allows, in the middle, never larger than the image file

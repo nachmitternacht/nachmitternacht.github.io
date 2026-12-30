@@ -15,6 +15,8 @@ read = lambda f: open(ROOT + f, encoding="utf-8").read()
 js = "var window = {}, document = {documentElement: {lang: 'de'}};\n" + read("projects.js").replace("window.PROJECTS.forEach", "[].forEach") + "\nJSON.stringify(window.PROJECTS)"
 projects = json.loads(subprocess.run(["osascript", "-l", "JavaScript", "-"], input=js, capture_output=True, text=True, check=True).stdout)
 
+widths = {f: json.loads(w) for f, w in re.findall(r'"(images/[^"]+)": (\[.*?\])', read("images/sizes.js"))}
+
 def share(p):
     """1200 x 630 from the first photo with the sign at the bottom right; "share" in projects.js moves the detail (0 top, 1 bottom)"""
     src = p["photos"][0]
@@ -48,6 +50,12 @@ for p in projects:
             global s
             s, n = re.subn(pattern, lambda m: new, s)
             if n != 1: sys.exit(f"{folder}project.html: found {n} times instead of once: {pattern}")
+        # the browser fetches the first image right away, not only once the page is built (sizes: the same as leadSizes in projects.js)
+        src, r, up = p["photos"][0], p["ratios"][0], "" if lang == "de" else "../"
+        small = lambda w: src if w == widths[src][-1] else src.replace(".jpg", f"-{w}.jpg")
+        wide = "95vw" if r > 1.2 else f"min(57vw, calc((100vh - 118px) * {r}))"
+        put(r"(?<=</title>)", f'''
+<link rel="preload" as="image" href="{up}{src}" imagesrcset="{", ".join(f"{up}{small(w)} {w}w" for w in widths[src])}" imagesizes="(max-width: 1000px) 100vw, {wide}" fetchpriority="high">''')
         title, text = html.escape(t["title"] + " — ow"), html.escape(t["text"])
         put(r"<!doctype html>\n(<!--.*?-->\n)?", f"<!doctype html>\n{MARK}\n")
         put(r'<html lang="\w+"', f'<html lang="{lang}" data-project="{slug}"')
