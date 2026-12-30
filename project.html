@@ -69,9 +69,10 @@
   .drawings li button[aria-pressed="true"]::before { opacity: 1; }
   .drawings img { display: block; width: min(100%, calc((100vh - var(--head) - 34px) * var(--r))); height: auto; aspect-ratio: var(--r); mix-blend-mode: multiply; } /* shown exactly as drawn, the same as in full screen */
   .drawings img[hidden] { display: none; }
-  .night .drawings img { filter: invert(1) brightness(2.2); mix-blend-mode: screen; }
-  /* at night, drawings with shaded surfaces ("soft" in projects.js) are brightened less, otherwise the grain turns into solid white */
-  .night .drawings img.soft, .night .lightbox img.drawing.soft { filter: invert(1) brightness(1.35); }
+  .night .drawings img { filter: invert(1) brightness(1.5) opacity(.9); mix-blend-mode: screen; }
+  /* at night the lines are a slightly muted white: brightened more, their soft edges light up too and the lines seem to glow.
+     Drawings with shaded surfaces ("soft" in projects.js) are not brightened at all */
+  .night .drawings img.soft, .night .lightbox img.drawing.soft { filter: invert(1) opacity(.9); }
 
   .next { align-self: flex-start; margin: 11vw 0 5vw -.04em; font-size: min(9.4vw, calc(176vw / var(--n))); white-space: nowrap; }
   .next svg { width: .82em; height: auto; vertical-align: -.02em; margin-left: .06em; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
@@ -96,7 +97,7 @@
   .lightbox.open { opacity: 1; visibility: visible; transition: opacity .35s ease; }
   .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; transition: opacity .2s ease; }
   .lightbox.changing img { opacity: 0; }
-  .night .lightbox img.drawing { filter: invert(1) brightness(2.2); mix-blend-mode: screen; }
+  .night .lightbox img.drawing { filter: invert(1) brightness(1.5) opacity(.9); mix-blend-mode: screen; }
   .lightbox .close { position: absolute; top: 20px; right: var(--gutter); font-size: 14px; }
   .lightbox .count { position: absolute; top: 20px; left: var(--gutter); font-size: 14px; line-height: 1.45; font-weight: 400; color: var(--muted); }
   .lightbox .step { position: absolute; top: 64px; bottom: 64px; width: 84px; display: flex; align-items: center; color: var(--muted); transition: color .3s; }

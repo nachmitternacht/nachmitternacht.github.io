@@ -8,7 +8,7 @@
 //   ratios: width / height of each photo, so the page can reserve the space before the image has loaded
 //   evening: (optional) an evening version of each photo; the project page shows a small moon / sun to switch between them
 //   drawings: (optional) plans, sections, elevations with their names; with several, a click on a name shows that drawing
-//             soft: true for drawings with shaded surfaces: brightened less in night mode than pure line drawings
+//             soft: true for drawings with shaded surfaces: not brightened in night mode, as pure line drawings are
 window.PROJECTS = [
   {
     slug: "bathing-house", year: 2026,
