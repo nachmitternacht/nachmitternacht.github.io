@@ -75,6 +75,9 @@
   .drawings img { display: block; width: min(100%, calc((100vh - var(--head) - 34px) * var(--r))); height: auto; aspect-ratio: var(--r); mix-blend-mode: multiply; filter: invert(1) brightness(1.7) invert(1); } /* the filter makes the fine lines a little stronger */
   .drawings img[hidden] { display: none; }
   .night .drawings img { filter: invert(1) brightness(2.2); mix-blend-mode: screen; }
+  /* drawings with shaded surfaces ("soft" in projects.js) stay finer, otherwise the grain turns into solid black */
+  .drawings img.soft { filter: invert(1) brightness(1.2) invert(1); }
+  .night .drawings img.soft, .night .lightbox img.drawing.soft { filter: invert(1) brightness(1.35); }
 
   .next { align-self: flex-start; margin: 11vw 0 5vw -.04em; font-size: min(9.4vw, calc(176vw / var(--n))); white-space: nowrap; }
   .next svg { width: .82em; height: auto; vertical-align: -.02em; margin-left: .06em; transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
@@ -188,7 +191,7 @@
   <button class="close" type="button">Schließen</button>
 </div>
 <script src="images/sizes.js?v=3"></script>
-<script src="projects.js?v=13"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="projects.js?v=14"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
   // → as large as the title, in the weight of the letters (the font files on this site have no such arrow)
   const ARROW = `<svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9"><path d="M0 31h74M46 3l29 28-29 28"/></svg>`;
@@ -247,7 +250,7 @@
       ${more ? `<div class="more">${more}</div>` : ""}
       ${drawings.length ? `<div class="drawings">
         <ul>${drawings.map((d, k) => `<li><button type="button" aria-pressed="${!k}">${d[LANG]}</button></li>`).join("")}</ul>
-        <div>${drawings.map((d, k) => picture(d.src, `class="photo drawing" style="--r:${d.ratio}" alt="${p.title}, ${d[LANG]}" loading="lazy" decoding="async"${k ? " hidden" : ""}`, "72vw")).join("")}</div>
+        <div>${drawings.map((d, k) => picture(d.src, `class="photo drawing${d.soft ? " soft" : ""}" style="--r:${d.ratio}" alt="${p.title}, ${d[LANG]}" loading="lazy" decoding="async"${k ? " hidden" : ""}`, "72vw")).join("")}</div>
       </div>` : ""}
       <a class="next big" style="--n: ${next.title.length + 3}" href="${next.slug}.html" aria-label="Nächstes Projekt: ${next.title}">${next.title} ${ARROW}</a>`;
 
@@ -292,7 +295,7 @@
     const put = photo => {
       big.src = photo.getAttribute("src");
       big.alt = photo.alt;
-      big.classList.toggle("drawing", photo.classList.contains("drawing"));
+      ["drawing", "soft"].forEach(c => big.classList.toggle(c, photo.classList.contains(c)));
       box.querySelector(".count").textContent = `${at + 1} / ${all.length}`;
       // the images on both sides are fetched already, so that they appear at once
       if (all.length > 1) [1, all.length - 1].forEach(n => { new Image().src = visible(all[(at + n) % all.length]).getAttribute("src"); });

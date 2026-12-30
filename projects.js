@@ -8,6 +8,7 @@
 //   ratios: width / height of each photo, so the page can reserve the space before the image has loaded
 //   evening: (optional) an evening version of each photo; the project page shows a small moon / sun to switch between them
 //   drawings: (optional) plans, sections, elevations with their names; with several, a click on a name shows that drawing
+//             soft: true for drawings with shaded surfaces: shown finer (line drawings are made a little stronger)
 window.PROJECTS = [
   {
     slug: "bathing-house", year: 2026,
@@ -28,8 +29,8 @@ window.PROJECTS = [
           text: "A home for a couple, closely tied to the nature around it — shaped by natural materials, warm wood and soft daylight.",
           alts: ["Bright kitchen with an island of red-brown wood and a vase of branches, under a sloping roof"] },
     photos: ["images/longhouse/scene-01.jpg"], ratios: [0.7778],
-    drawings: [{ src: "images/longhouse/elevation-south.jpg", ratio: 5.2528, de: "Ansicht Süd", en: "South elevation" },
-               { src: "images/longhouse/topography.jpg", ratio: 1.1305, de: "Topographie", en: "Topography" }] // drafts, to be replaced by the final drawings
+    drawings: [{ src: "images/longhouse/elevation-south.jpg", ratio: 5.2528, soft: true, de: "Ansicht Süd", en: "South elevation" },
+               { src: "images/longhouse/topography.jpg", ratio: 1.1305, soft: true, de: "Topographie", en: "Topography" }] // drafts, to be replaced by the final drawings
   },
   {
     slug: "cafe", year: 2026, share: .85,
