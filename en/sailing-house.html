@@ -102,10 +102,13 @@
 
   /* Full screen: a click on an image shows it as large as the screen allows, on the page colour; a click or Esc closes it.
      With several images: arrows at both sides (on upright phones and tablets below the image), arrow keys, swiping */
-  .lightbox { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 24px;
-              background: var(--bg); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s ease .25s, visibility 0s .75s; }
-  .lightbox.open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .35s ease; }
-  .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
+  .lightbox { position: fixed; inset: 0; z-index: 50; padding: 24px; visibility: hidden; }
+  .lightbox.open { visibility: visible; }
+  /* the page colour behind the image, and the image in its frame: the frame travels from the place of the image on the page to the middle and back */
+  .lightbox::before { content: ""; position: absolute; inset: 0; background: var(--bg); opacity: 0; transition: opacity .4s ease; }
+  .lightbox.shown::before { opacity: 1; }
+  .lightbox .frame { position: absolute; transform-origin: 0 0; background: var(--bg); isolation: isolate; will-change: transform, opacity; }
+  .lightbox .frame img { position: absolute; inset: 0; width: 100%; height: 100%; }
   .night .lightbox img.drawing { filter: invert(1) brightness(1.5) opacity(.9); mix-blend-mode: screen; }
   .lightbox .close { position: absolute; top: 20px; right: var(--gutter); font-size: 14px; }
   .lightbox .count { position: absolute; top: 20px; left: var(--gutter); font-size: 14px; line-height: 1.45; font-weight: 400; color: var(--muted); }
@@ -117,10 +120,8 @@
   .lightbox .back { left: 0; padding-left: var(--gutter); } .lightbox .back svg { transform: scaleX(-1); }
   .lightbox .on { right: 0; padding-right: var(--gutter); justify-content: flex-end; }
   .lightbox .on:hover svg { transform: translateX(4px); } .lightbox .back:hover svg { transform: translateX(-4px) scaleX(-1); }
-  /* closing in two steps: first the image goes (.25s), only then does the page appear (see the delay above), so they never lie on top of each other */
-  .lightbox.lightbox > * { opacity: 0; transition: opacity .25s ease, color .3s; }
-  .lightbox.open > * { opacity: 1; transition: opacity .35s ease, color .3s; }
-  .lightbox.open.changing img { opacity: 0; transition: opacity .2s ease; }
+  .lightbox > :not(.frame) { opacity: 0; transition: opacity .2s ease, color .3s; }
+  .lightbox.shown > :not(.frame) { opacity: 1; transition: opacity .3s ease .15s, color .3s; }
   .lightbox:not(.several) :is(.count, .step) { display: none; }
   .lightbox.several { padding: 24px 96px; }
   .lightbox.plan { padding-top: 56px; padding-bottom: 56px; }
@@ -128,7 +129,6 @@
     .lightbox.several.several { padding: 64px var(--gutter) 84px; }
     .lightbox .step { top: auto; bottom: 0; width: 50%; height: 84px; }
   }
-  html.lightbox-open { overflow: hidden; }
 
   @media (max-width: 1000px) {
     h1, .split h1, .wide h1 { font-size: min(19vw, calc(184vw / var(--n))); padding: 1vw 0 .2em; }
@@ -206,7 +206,6 @@
 <script src="../site.js?v=3"></script>
 <script src="../cursor.js?v=9"></script>
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image in full screen">
-  <img alt="">
   <p class="count" aria-live="polite"></p>
   <p class="title" aria-live="polite"></p>
   <button class="step back" type="button" aria-label="Previous image"><svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M0 31h76M48 3l29 28-29 28"/></svg></button>
@@ -314,66 +313,149 @@
 
     // full screen: the image that is showing (with a day/evening pair, the one currently visible), in its full size
     const box = document.getElementById("lightbox");
-    let big = box.querySelector("img");
     // all images in the order of the page, then the drawings; a day/evening pair counts as one
     const all = [...main.querySelectorAll(".photo")].filter(img => !img.matches(".stack .photo + .photo"));
     const visible = photo => {
       const pair = photo.closest(".daynight");
       return pair ? pair.querySelectorAll(".photo")[pair.classList.contains("is-evening") ? 1 : 0] : photo;
     };
-    let at = 0, first = 0, turn = 0;
+    // at: the image that is wanted, now: the one that is showing, first: the one that was opened
+    let at = 0, now = 0, first = 0, turn = 0, frame = null, move = null, fade = null, closing = false, hidden = null;
     box.classList.toggle("several", all.length > 1);
-    // every image gets an element of its own: an element that is used again can show the image before for a moment
-    const load = photo => { const img = new Image(); img.alt = photo.alt; img.src = photo.getAttribute("src"); return img; };
-    const put = (photo, img) => {
-      big.replaceWith(img);
-      big = img;
-      ["drawing", "soft"].forEach(c => big.classList.toggle(c, photo.classList.contains(c)));
+    const still = matchMedia("(prefers-reduced-motion: reduce)"), time = ms => still.matches ? 1 : ms;
+    const pause = ms => new Promise(done => setTimeout(done, ms)), paint = () => Promise.race([new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))), pause(150)]);
+    const ready = (img, ms) => Promise.race([img.decode().catch(() => {}), pause(ms)]);
+    const file = photo => photo.getAttribute("src");
+
+    // while the image travels, its place on the page is empty, so it is never seen twice
+    const hide = photo => {
+      if (hidden) hidden.style.visibility = "";
+      hidden = photo && (photo.closest(".stack") || photo);
+      if (hidden) hidden.style.visibility = "hidden";
+    };
+    // the frame: as large as the screen allows, in the middle, never larger than the image file
+    const fit = (el, photo) => {
+      const pad = getComputedStyle(box), side = k => parseFloat(pad["padding" + k]), r = +getComputedStyle(photo).getPropertyValue("--r");
+      const w = box.clientWidth - side("Left") - side("Right"), h = box.clientHeight - side("Top") - side("Bottom");
+      const width = Math.min(w, h * r, Math.max(...((window.IMAGE_WIDTHS || {})[file(photo)] || [2400])));
+      el.style.width = width + "px"; el.style.height = width / r + "px";
+      el.style.left = side("Left") + (w - width) / 2 + "px"; el.style.top = side("Top") + (h - width / r) / 2 + "px";
+    };
+    // the image as it is on the page (loaded already, so it is there at once); the full size follows in sharpen()
+    const build = photo => {
+      const el = document.createElement("div"), img = new Image();
+      el.className = "frame";
+      img.alt = photo.alt;
+      img.className = ["drawing", "soft"].filter(c => photo.classList.contains(c)).join(" ");
+      img.src = photo.complete && photo.naturalWidth ? photo.currentSrc : file(photo);
+      el.append(img);
+      return el;
+    };
+    const sharpen = async (el, photo, id) => {
+      const img = el.firstChild, full = img.cloneNode();
+      full.src = file(photo);
+      if (full.src === img.src) return;
+      try { await full.decode(); if (move) await move.finished; } catch { return; }
+      if (id !== turn) return;
+      // the large one lies on the small one until it is painted, so there is no gap. (White lines at night would light up: there they change places)
+      if (img.matches(".night .drawing")) return img.replaceWith(full);
+      el.append(full);
+      await paint();
+      img.remove();
+    };
+    const put = (el, photo) => {
+      if (frame) frame.remove();
+      frame = el; now = at; move = fade = null;
       box.classList.toggle("plan", !!photo.dataset.title);
       box.querySelector(".title").textContent = photo.dataset.title || "";
       box.querySelector(".count").textContent = `${at + 1} / ${all.length}`;
+      fit(el, photo);
+      box.prepend(el);
       // the images on both sides are fetched already, so that they appear at once
-      if (all.length > 1) [1, all.length - 1].forEach(n => { new Image().src = visible(all[(at + n) % all.length]).getAttribute("src"); });
+      if (all.length > 1) [1, all.length - 1].forEach(n => { new Image().src = file(visible(all[(at + n) % all.length])); });
     };
-    const close = () => {
-      if (!box.classList.contains("open")) return;
-      const id = ++turn;
-      box.classList.remove("open");
-      // the scroll bar comes back once the image is gone, otherwise the image would jump to the side
-      setTimeout(() => { if (id === turn) document.documentElement.classList.remove("lightbox-open"); }, 260);
-      // the page and the keyboard continue at the image that was seen last
-      const plan = [...plans].indexOf(all[at]);
+    // the place of the image on the page, seen from the frame; what lies below the header there is cut off
+    const place = photo => {
+      const to = photo.getBoundingClientRect(), x = parseFloat(frame.style.left), y = parseFloat(frame.style.top), scale = to.width / parseFloat(frame.style.width);
+      const cut = Math.max(0, document.querySelector(".top").offsetHeight - to.top) / scale;
+      return { transform: `matrix(${scale}, 0, 0, ${scale}, ${to.left - x}, ${to.top - y})`, clipPath: `inset(${cut}px 0 0 0)` };
+    };
+    const whole = { transform: "matrix(1, 0, 0, 1, 0, 0)", clipPath: "inset(0px 0 0 0)" };
+    const travel = (from, to) => {
+      const before = move;
+      move = frame.animate([from, to], { duration: time(480), easing: "cubic-bezier(.3, 0, .1, 1)", fill: "both" });
+      move.finished.catch(() => {});
+      if (before) before.cancel();
+      return move;
+    };
+
+    const open = async photo => {
+      if (box.classList.contains("open")) return;
+      photo = visible(photo);
+      at = first = all.findIndex(img => visible(img) === photo);
+      const id = ++turn, el = build(photo);
+      await ready(el.firstChild, 120);
+      if (id !== turn) return;
+      put(el, photo);
+      travel(place(photo), whole);
+      box.classList.add("open");
+      hide(photo);
+      box.offsetWidth; // so that the colour behind the image fades in
+      box.classList.add("shown");
+      box.querySelector(".close").focus({ preventScroll: true });
+      sharpen(el, photo, id);
+    };
+    const close = async () => {
+      if (!box.classList.contains("open") || closing) return;
+      closing = true;
+      turn++;
+      if (fade) fade.cancel(); // closed in the middle of a change: the image that is still showing goes back
+      // the page continues at the image that was seen last
+      const plan = [...plans].indexOf(all[now]), photo = visible(all[now]);
       if (plan >= 0) showPlan(plan);
-      const photo = visible(all[at]), { top, bottom } = photo.getBoundingClientRect();
-      if (at !== first && (top < 0 || bottom > innerHeight)) photo.scrollIntoView({ block: "center", behavior: "instant" });
+      photo.loading = "eager";
+      photo.style.transition = "none";
+      photo.classList.add("loaded");
+      const { top, bottom } = photo.getBoundingClientRect();
+      if (bottom < 80 || top > innerHeight - 80 || (now !== first && (top < 0 || bottom > innerHeight))) photo.scrollIntoView({ block: "center", behavior: "instant" });
+      hide(photo);
+      const { transform, clipPath } = getComputedStyle(frame);
+      const from = { transform: transform === "none" ? whole.transform : transform, clipPath: clipPath === "none" ? whole.clipPath : clipPath };
+      box.classList.remove("shown");
+      await Promise.all([Promise.race([travel(from, place(photo)).finished.catch(() => {}), pause(700)]), ready(photo, 1000)]);
+      // arrived: the image on the page takes over, then the frame goes
+      hide(null);
+      await paint();
+      box.classList.remove("open");
+      frame.remove();
+      photo.style.transition = "";
+      frame = move = fade = null;
+      closing = false;
       photo.focus({ preventScroll: true });
     };
-    // shows the image once it is ready (or after a moment, then it appears while loading)
-    const reveal = (img, id) => Promise.race([img.decode().catch(() => {}), new Promise(done => setTimeout(done, 600))])
-      .then(() => requestAnimationFrame(() => { if (id === turn) box.classList.remove("changing"); }));
-    const open = photo => {
-      at = first = all.findIndex(img => visible(img) === visible(photo));
-      box.classList.add("changing");
-      const img = load(visible(photo));
-      put(visible(photo), img);
-      const id = ++turn;
-      setTimeout(() => reveal(img, id), 250); // first the page goes, then the image comes
-      document.documentElement.classList.add("lightbox-open");
-      box.classList.add("open");
-      box.querySelector(".close").focus({ preventScroll: true });
-    };
-    // to the next image or back; after the last one it starts again. The old image fades out, the new one comes once it is loaded
-    const step = by => {
-      if (all.length < 2 || !box.classList.contains("open")) return;
+    // to the next image or back; after the last one it starts again. The old image fades out, only then the new one comes
+    const step = async by => {
+      if (all.length < 2 || !box.classList.contains("open") || closing) return;
       at = (at + by + all.length) % all.length;
-      const photo = visible(all[at]), id = ++turn, img = load(photo);
-      box.classList.add("changing");
-      Promise.all([img.decode().catch(() => {}), new Promise(done => setTimeout(done, 200))]).then(() => {
-        if (id !== turn) return; // already one further
-        put(photo, img);
-        reveal(img, id);
-      });
+      const photo = visible(all[at]), id = ++turn, el = build(photo);
+      if (!fade || fade.goesIn) {
+        fade = frame.animate([{ opacity: getComputedStyle(frame).opacity }, { opacity: 0 }], { duration: time(160), easing: "ease", fill: "forwards" });
+        fade.finished.catch(() => {});
+      }
+      await Promise.all([ready(el.firstChild, 4000), pause(time(170))]);
+      if (id !== turn) return; // already one further, or closed
+      put(el, photo);
+      fade = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: time(280), easing: "ease" });
+      fade.goesIn = true;
+      fade.finished.catch(() => {});
+      sharpen(el, photo, id);
     };
+    addEventListener("resize", () => { if (frame && !closing) fit(frame, visible(all[now])); });
+    // the page behind stays where it is. (Switching its scrolling off instead would make it jump, on iPhones and wherever a scroll bar is shown)
+    box.addEventListener("wheel", e => { if (!e.ctrlKey) e.preventDefault(); }, { passive: false });
+    box.addEventListener("touchmove", e => {
+      if (e.touches.length === 1 && e.cancelable && !(window.visualViewport && visualViewport.scale > 1.05)) e.preventDefault();
+    }, { passive: false });
     main.addEventListener("click", e => { const photo = e.target.closest(".photo"); if (photo) open(photo); });
     main.addEventListener("keydown", e => {
       if ((e.key !== "Enter" && e.key !== " ") || !e.target.matches(".photo")) return;
@@ -384,8 +466,8 @@
     box.addEventListener("keydown", e => {
       if (e.key !== "Tab") return;
       e.preventDefault();
-      const buttons = [...box.querySelectorAll("button")].filter(b => b.offsetWidth), now = buttons.indexOf(document.activeElement);
-      buttons[(now + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
+      const buttons = [...box.querySelectorAll("button")].filter(b => b.offsetWidth), index = buttons.indexOf(document.activeElement);
+      buttons[(index + (e.shiftKey ? -1 : 1) + buttons.length) % buttons.length].focus();
     });
     box.addEventListener("click", e => {
       const arrow = e.target.closest(".step");
@@ -396,6 +478,7 @@
       if (e.key === "Escape") close();
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
+      if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key)) e.preventDefault();
     });
     // swiping with one finger; not while the image is enlarged with two fingers, then the finger moves the image
     let touch = null;
