@@ -19,7 +19,7 @@ window.PROJECTS = [
     en: { title: "Longhouse", type: "Residential", services: ["Exterior & interior views"], short: "exterior & interior",
           text: "A home for a couple, closely tied to the nature around it — shaped by natural materials, warm wood and soft daylight.",
           alts: ["Bright kitchen with an island of red-brown wood and a vase of branches, under a sloping roof", "Long timber house with a pitched roof in the mist, tall firs behind it, warm light in the windows, daisies in front"] },
-    photos: ["images/longhouse/scene-01.jpg", "images/longhouse/scene-02.jpg"], ratios: [0.7778, 1.5004], // scene-02 is a test render, to be replaced by the final one
+    photos: ["images/longhouse/scene-01.jpg", "images/longhouse/scene-02.jpg"], ratios: [0.7778, 1.5], // scene-02 is a test render, to be replaced by the final one
     drawings: [{ src: "images/longhouse/elevation-south.jpg", ratio: 5.2528, soft: true, de: "Ansicht Süd", en: "South elevation" },
                { src: "images/longhouse/topography.jpg", ratio: 1.1305, soft: true, de: "Topographie", en: "Topography" }] // drafts, to be replaced by the final drawings
   },
