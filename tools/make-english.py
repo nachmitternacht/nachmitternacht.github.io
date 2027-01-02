@@ -49,6 +49,8 @@ PAGES = {
    '<span>Free sample</span>'),
   ('>9 €</span>',
    '>€9</span>'),
+  ('<span>bald</span>',
+   '<span>soon</span>'),
   ('Preis frei wählbar',
    'Pay what you want'),
   ('Pinsel, Texturen und Overlays für die Nachbearbeitung, aus meinen eigenen Projekten.',
