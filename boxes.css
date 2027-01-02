@@ -1,0 +1,29 @@
+/* The boxes on the material page turn round and show what is inside (boxes.js builds the faces).
+   The faces are cut out of the photo and the camera below is the one of the photo, so at rest the box lies exactly on it.
+   --u: one unit of the photo; a tile is 1562.5 units wide */
+.tile { position: relative; container-type: inline-size; }
+.tile .photo { position: relative; transition: opacity .15s linear 1.3s; }
+.turn { --u: calc(100cqw / 1562.5); position: absolute; inset: 0; opacity: 0; transition: opacity .1s linear 1.3s; perspective: calc(var(--u) * 8547.0); perspective-origin: calc(var(--u) * 207.8) calc(var(--u) * 205.0); }
+.turn .cam, .turn .box { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.turn .cam { transform: translate3d(calc(var(--u) * 784.7), calc(var(--u) * 1273.3), calc(var(--u) * 239.9)) rotateZ(-1.457deg) rotateX(-19.949deg); }
+.turn .box { transform: rotateY(-27.040deg); transition: transform 1.3s cubic-bezier(.45, .05, .15, 1); will-change: transform; }
+.turn .box i { position: absolute; left: 0; top: 0; background-size: 100% 100%; backface-visibility: hidden; }
+.turn .shade { position: absolute; inset: 0; width: 100%; height: 100%; transition: opacity 1.3s; }
+.turn .a { transition: opacity .35s .95s; }
+.turn .b, .turn .box .floor { opacity: 0; transition: opacity .35s .95s; }
+.open .turn { opacity: 1; transition-delay: 0s; }
+.open .photo { opacity: 0; transition-delay: .05s; }
+.open .turn .box { transform: rotateY(-152.960deg); }
+.open .turn .a { opacity: 0; transition-delay: .1s; }
+.open .turn .b, .open .turn .box .floor { opacity: 1; transition-delay: 0s; }
+.turn .front { width: calc(var(--u) * 900.0); height: calc(var(--u) * 686.5); margin: calc(var(--u) * -849.1) 0 0 calc(var(--u) * -450.0); transform: translateZ(calc(var(--u) * 429.1)); }
+.turn .side { width: calc(var(--u) * 858.2); height: calc(var(--u) * 686.5); margin: calc(var(--u) * -849.1) 0 0 calc(var(--u) * -429.1); transform: rotateY(90deg) translateZ(calc(var(--u) * 450.0)); }
+.turn .back { width: calc(var(--u) * 900.0); height: calc(var(--u) * 686.5); margin: calc(var(--u) * -849.1) 0 0 calc(var(--u) * -450.0); transform: rotateY(180deg) translateZ(calc(var(--u) * 429.1)); }
+.turn .left { width: calc(var(--u) * 858.2); height: calc(var(--u) * 686.5); margin: calc(var(--u) * -849.1) 0 0 calc(var(--u) * -429.1); transform: rotateY(-90deg) translateZ(calc(var(--u) * 450.0)); }
+.turn .top { width: calc(var(--u) * 900.0); height: calc(var(--u) * 858.2); margin: calc(var(--u) * -1278.2) 0 0 calc(var(--u) * -450.0); transform: rotateX(90deg) translateZ(calc(var(--u) * 0.0)); }
+.turn .b1 { width: calc(var(--u) * 878.5); height: calc(var(--u) * 174.6); margin: calc(var(--u) * -174.6) 0 0 calc(var(--u) * -439.3); transform: translateZ(calc(var(--u) * 418.4)); }
+.turn .b2 { width: calc(var(--u) * 836.7); height: calc(var(--u) * 174.6); margin: calc(var(--u) * -174.6) 0 0 calc(var(--u) * -418.4); transform: rotateY(90deg) translateZ(calc(var(--u) * 439.3)); }
+.turn .b3 { width: calc(var(--u) * 878.5); height: calc(var(--u) * 174.6); margin: calc(var(--u) * -174.6) 0 0 calc(var(--u) * -439.3); transform: rotateY(180deg) translateZ(calc(var(--u) * 418.4)); }
+.turn .b4 { width: calc(var(--u) * 836.7); height: calc(var(--u) * 174.6); margin: calc(var(--u) * -174.6) 0 0 calc(var(--u) * -418.4); transform: rotateY(-90deg) translateZ(calc(var(--u) * 439.3)); }
+.turn .floor { width: calc(var(--u) * 1071.4); height: calc(var(--u) * 1029.8); margin: calc(var(--u) * -514.9) 0 0 calc(var(--u) * -535.7); transform: rotateX(90deg); backface-visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .turn .box { transition-duration: .01s; } }
