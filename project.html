@@ -208,8 +208,8 @@
   <button class="step on" type="button" aria-label="Nächstes Bild"><svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M0 31h76M48 3l29 28-29 28"/></svg></button>
   <button class="close" type="button">Schließen</button>
 </div>
-<script src="images/sizes.js?v=5"></script>
-<script src="projects.js?v=18"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
+<script src="images/sizes.js?v=6"></script>
+<script src="projects.js?v=19"></script> <!-- raise ?v= after changing projects.js, so browsers load the new list -->
 <script>
   // → as large as the title, in the weight of the letters (the font files on this site have no such arrow)
   const ARROW = `<svg viewBox="0 0 82 62" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="9"><path d="M0 31h74M46 3l29 28-29 28"/></svg>`;
@@ -241,9 +241,9 @@
             <svg class="sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.1 1.1M11.9 11.9 13 13M3 13l1.1-1.1M11.9 4.1 13 3"/></svg>
           </button></div>` : `<div class="shot soft-first ${cls}" style="${soft(p.photos[k])}--r:${p.ratios[k]}">${img}</div>`;
     };
-    // The further images arrange themselves by format: a square or portrait image waits for the next one of its kind, so both
+    // The further images arrange themselves by format: a portrait, square or nearly square image (up to 5:4) waits for the next one of its kind, so both
     // stand side by side, and a landscape image in between follows after them. With keepOrder in projects.js nothing changes places.
-    const rows = [], tall = k => p.ratios[k] <= 1.2, rest = p.photos.map((_, k) => k).slice(1);
+    const rows = [], tall = k => p.ratios[k] <= 1.3, rest = p.photos.map((_, k) => k).slice(1);
     while (rest.length) {
       const k = rest.shift();
       if (!tall(k)) { rows.push([k]); continue; }
