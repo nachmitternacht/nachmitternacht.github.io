@@ -28,7 +28,6 @@
 <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css?v=18">
-<link rel="stylesheet" href="boxes.css?v=1">
 <script src="lang.js?v=1"></script>
 <script src="night.js?v=11"></script>
 <!-- TEMPORARY until launch: password screen -->
@@ -38,7 +37,8 @@
   .boxes { --w: min(50% - .7vw, max(200px, (100vh - 195px - 3vw - 7.56vw - var(--under)) / 1.2)); display: grid; grid-template-columns: var(--w) var(--w); column-gap: 1.4vw; }
   @media (min-width: 1001px) { .statement { max-width: 24em; } } /* two lines in both languages */
   .tile { display: grid; place-items: center; aspect-ratio: 5 / 6; background: var(--tile); overflow: hidden; }
-  .tile img { display: block; width: 100%; height: auto; }
+  .tile img { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+  .shop a:hover .tile img { transform: scale(1.04); }
   .label { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 14px; font-weight: 400; }
   @media (max-width: 1000px) {
     .boxes { grid-template-columns: 1fr 1fr; column-gap: 2.4vw; }
@@ -64,10 +64,10 @@
   <p class="side">Bezahlung über Gumroad</p>
   <div class="boxes">
     <a href="https://owerts.gumroad.com/l/essentials-kit-vol01" target="_blank" rel="noopener">
-      <div class="tile" data-turn="essentials"><img class="photo" src="images/material/essentials.webp" width="1200" height="1440" alt=""></div>
+      <div class="tile"><img src="images/material/essentials.webp" width="1200" height="1440" alt=""></div>
       <p class="label"><span>Essentials Vol. 01</span><span class="ext">9 €</span></p></a>
     <a href="https://owerts.gumroad.com/l/essentials-kit-vol01-free" target="_blank" rel="noopener">
-      <div class="tile" data-turn="probe"><img class="photo" src="images/material/probe.webp?v=3" width="1200" height="1440" alt=""></div>
+      <div class="tile"><img src="images/material/probe.webp?v=3" width="1200" height="1440" alt=""></div>
       <p class="label"><span>Gratis-Probe</span><span class="ext">Preis frei wählbar</span></p></a>
   </div>
 </main>
@@ -83,7 +83,6 @@
 </footer>
 
 <script src="site.js?v=3"></script>
-<script src="boxes.js?v=1"></script>
 <script src="cursor.js?v=9"></script>
 
 </body>
