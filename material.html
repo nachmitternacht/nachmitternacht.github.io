@@ -38,7 +38,7 @@
   @media (min-width: 1001px) { .statement { max-width: 24em; } } /* two lines in both languages */
   .tile { display: grid; place-items: center; aspect-ratio: 5 / 6; background: var(--tile); overflow: hidden; }
   .tile img { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
-  .shop a:hover .tile img { transform: scale(1.04); }
+  @media (hover: hover) { .boxes > :hover .tile img { transform: scale(1.06); } }
   .label { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 14px; font-weight: 400; }
   .soon .label span + span { color: var(--muted); }
   @media (max-width: 1000px) {
@@ -72,10 +72,10 @@
       <p class="label"><span>Gratis-Probe</span><span class="ext">Preis frei wählbar</span></p></a>
     <!-- not for sale yet: once it is, turn each div.soon into a link to Gumroad like the ones above, with the price instead of "bald" -->
     <div class="soon">
-      <div class="tile"><img src="images/material/vegetation.webp" width="1200" height="1440" alt=""></div>
+      <div class="tile"><img src="images/material/vegetation.webp?v=2" width="1200" height="1440" alt=""></div>
       <p class="label"><span>Vegetation Vol. 01</span><span>bald</span></p></div>
     <div class="soon">
-      <div class="tile"><img src="images/material/vegetation-probe.webp" width="1200" height="1440" alt=""></div>
+      <div class="tile"><img src="images/material/vegetation-probe.webp?v=2" width="1200" height="1440" alt=""></div>
       <p class="label"><span>Gratis-Probe</span><span>bald</span></p></div>
   </div>
 </main>
